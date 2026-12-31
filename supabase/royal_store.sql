@@ -238,3 +238,46 @@ for select to authenticated using (user_id = auth.uid());
 
 -- No client-side INSERT/UPDATE/DELETE policies are intentionally created for
 -- wallets, ledger, orders, packages, catalog, or purchases. Trusted backend only.
+
+ 
+-- Create a pending QiCard order using server-owned package prices.
+-- The browser supplies only the package ID; coins and IQD are read from the
+-- active package row so clients cannot alter the amount or coin credit.
+create or replace function public.royal_create_coin_order(p_package_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user uuid := auth.uid();
+  v_package public.royal_coin_packages%rowtype;
+  v_order public.royal_coin_orders%rowtype;
+begin
+  if v_user is null then raise exception 'Sign in required'; end if;
+
+  select * into v_package
+  from public.royal_coin_packages
+  where id = p_package_id and active = true;
+
+  if not found then raise exception 'Package unavailable'; end if;
+
+  insert into public.royal_coin_orders
+    (user_id, package_id, coins, amount_iqd, provider, status)
+  values
+    (v_user, v_package.id, v_package.coins, v_package.price_iqd, 'qicard', 'pending')
+  returning * into v_order;
+
+  return jsonb_build_object(
+    'order_id', v_order.id,
+    'package_id', v_order.package_id,
+    'coins', v_order.coins,
+    'amount_iqd', v_order.amount_iqd,
+    'currency', 'IQD',
+    'status', v_order.status
+  );
+end;
+$$;
+
+revoke all on function public.royal_create_coin_order(text) from public, anon;
+grant execute on function public.royal_create_coin_order(text) to authenticated;
