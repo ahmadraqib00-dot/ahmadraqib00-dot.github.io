@@ -21,3 +21,20 @@
 .quick-modes button:active{border-color:var(--gold);color:var(--gold)}
 .game-card-copy{flex:1;min-width:0}
 @media(max-width:390px){.game-card{gap:9px;padding:12px}.game-icon{width:58px;height:58px;flex-basis:58px;font-size:38px}.quick-modes{gap:4px}.quick-modes button{font-size:9px;padding:8px 1px}}
+
+/* ROYAL KONKAN Erbil Classic */
+#konkanScreen{padding:22px 0 50px;max-width:900px;margin:auto}
+.konkan-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.konkan-table{background:radial-gradient(ellipse,#245b45,#123728 70%);border:8px solid #76542f;border-radius:22px;padding:16px;box-shadow:0 18px 40px #0008}
+.konkan-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#f6e6c3;font-size:13px;margin-bottom:14px}
+.konkan-hand{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;min-height:86px;padding:8px;background:#071b16a8;border-radius:12px}
+.ktile{width:39px;height:57px;border:1px solid #b8a98e;border-radius:6px;background:linear-gradient(145deg,#fffdf4,#ded5c1);color:#20252b;padding:2px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;box-shadow:0 2px 4px #0007}
+.ktile small{font-size:9px;font-weight:500}.ktile.sel{transform:translateY(-9px);border:2px solid #f2c66d;background:#fff4d7}.ktile.red{color:#bd3030}.ktile.blue{color:#2864b5}.ktile.black{color:#222}.ktile.yellow{color:#a87910}
+.konkan-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:13px 0}.konkan-controls button{padding:10px 13px}
+.konkan-log{background:#0b151d;border:1px solid #354452;border-radius:12px;padding:12px;margin-top:14px;min-height:54px;color:#d8c79e;line-height:1.8;font-size:13px}
+.konkan-bots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kbot{background:#101b25;border:1px solid #52624f;border-radius:10px;padding:9px;text-align:center;color:#eee3c9;font-size:12px}
+.kbot b{display:block;color:#e8c47e;font-size:15px;margin-top:4px}
+.konkan-rules{background:#101b25;border:1px solid #354452;border-radius:12px;padding:16px;line-height:1.9;margin-top:15px}
+.konkan-rules h3{color:var(--gold)}
+@media(max-width:500px){.ktile{width:32px;height:49px;font-size:14px}.konkan-table{padding:9px;border-width:5px}.konkan-bots{gap:4px}.kbot{font-size:10px;padding:7px 3px}}
