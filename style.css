@@ -64,3 +64,17 @@
 .ktile{flex:0 0 40px;height:60px;cursor:pointer}.ktile.antique{color:#75532a;background:linear-gradient(145deg,#f7e5bb,#cbb17e)}
 .konkan-controls{justify-content:flex-start}
 @media(max-width:600px){.konkan-board{min-height:430px;padding:7px;border-width:6px;grid-template-columns:53px minmax(0,1fr) 53px;grid-template-rows:60px minmax(235px,1fr) 60px;gap:5px}.seat{padding:6px 3px;font-size:10px}.seat span{font-size:9px}.konkan-center{padding:7px;gap:8px}.center-zones{gap:5px}.center-zones>div{padding:8px 2px}.center-zones button{font-size:9px;padding:7px 3px}.center-zones small,.meld-zone small{font-size:9px}.konkan-rack{padding:9px}.ktile{flex-basis:35px;width:35px;height:54px}.konkan-hand{min-height:75px}}
+
+
+/* KonKan: visible draw tiles, tactile pick, and hidden opponent racks */
+.draw-pile-zone{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.draw-pile{width:100%;min-height:78px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;padding:5px;border-radius:10px;background:#06170f88}
+.ktile.kback-tile{width:28px;flex:0 0 28px;height:45px;padding:3px;border:1px solid #d8bd82;background:repeating-linear-gradient(135deg,#214c3b 0 4px,#173b30 4px 8px);color:#f2d39a;display:flex;align-items:center;justify-content:center;gap:1px;cursor:pointer;box-shadow:0 2px 5px #0008;transition:transform .12s,border-color .12s}
+.ktile.kback-tile span{font-size:18px}.ktile.kback-tile small{font-size:6px;letter-spacing:.5px}
+.ktile.kback-tile:hover{transform:translateY(-5px);border-color:#ffe2a1}
+.ktile.kback-tile:active{transform:translateY(2px)}
+.pile-empty{font-size:12px;color:#d8c9a8;padding:10px}
+.opponent-rack{display:flex;justify-content:center;align-items:center;margin-top:6px;min-height:23px;max-width:100%;overflow:hidden}
+.opponent-tile{display:block;flex:0 0 13px;width:13px;height:22px;margin-inline-start:-3px;border:1px solid #d7c18f;border-radius:3px;background:repeating-linear-gradient(135deg,#315d4a 0 3px,#183d30 3px 6px);box-shadow:0 1px 3px #0008}
+#kjokerInfo{font-size:12px;color:#f0d49c}
+@media(max-width:600px){.draw-pile{gap:2px;padding:4px}.ktile.kback-tile{width:24px;flex-basis:24px;height:39px}.ktile.kback-tile span{font-size:15px}.opponent-tile{flex-basis:10px;width:10px;height:18px}}
