@@ -46,3 +46,21 @@
 /* ROYAL KONKAN artwork: one tile held by a player */
 .game-icon.konkan-art{overflow:hidden;padding:0;background:#10271f;border-color:#b58c4d88}
 .game-icon.konkan-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+/* Four-seat KonKan table and player's rack */
+.konkan-board{position:relative;min-height:510px;padding:12px;background:radial-gradient(ellipse,#286349,#123b2b 72%);border:10px solid #76542f;border-radius:28px;box-shadow:inset 0 0 0 2px #d0a96b66,0 18px 40px #0009;display:grid;grid-template-columns:86px minmax(0,1fr) 86px;grid-template-rows:72px minmax(260px,1fr) 72px;gap:8px}
+.seat-row{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.seat-row.top{grid-column:2;grid-row:1}.seat-row.bottom{grid-column:2;grid-row:3}
+.seat-row.side{flex-direction:column;grid-row:2}.seat-row.left{grid-column:1}.seat-row.right{grid-column:3}
+.seat{min-width:0;background:#0b211bdc;border:1px solid #d4b77b88;color:#f6e8ca;border-radius:10px;padding:8px 10px;text-align:center;font-size:12px;box-shadow:0 4px 12px #0005}
+.seat b,.seat span{display:block}.seat span{color:#c8d1c8;margin-top:4px;font-size:11px}.seat.you{border:2px solid #edc477;background:#273a2b}
+.konkan-center{grid-column:2;grid-row:2;align-self:stretch;display:flex;flex-direction:column;justify-content:space-around;gap:12px;background:#0b2a1e66;border:1px solid #c5a66d66;border-radius:16px;padding:12px;min-width:0}
+.center-zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.center-zones>div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 5px;background:#0a2018bb;border:1px solid #d3b77a55;border-radius:12px;color:#f4e5c3}
+.center-zones small,.meld-zone small{font-size:11px;color:#d7c69f}.center-zones b{font-size:25px;color:#f1d39a}.center-zones button{font-size:11px;padding:8px 10px}
+.meld-zone{min-height:80px;border:1px dashed #e4c78c77;border-radius:10px;padding:10px;text-align:center;color:#e6d8b8}.meld-zone div{margin-top:8px;font-size:12px;color:#c5d2c8}
+.konkan-rack{margin-top:14px;padding:14px;background:linear-gradient(145deg,#192632,#0d1720);border:1px solid #b58c4d88;border-radius:15px}
+.rack-title{display:flex;justify-content:space-between;align-items:center;color:#f2d9a8;margin-bottom:10px}.rack-title span{color:#c8d1d8;font-size:12px}
+.konkan-hand{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;min-height:90px;padding:12px 8px;background:#080f15;border:1px solid #394a51;border-radius:10px}
+.ktile{flex:0 0 40px;height:60px;cursor:pointer}.ktile.antique{color:#75532a;background:linear-gradient(145deg,#f7e5bb,#cbb17e)}
+.konkan-controls{justify-content:flex-start}
+@media(max-width:600px){.konkan-board{min-height:430px;padding:7px;border-width:6px;grid-template-columns:53px minmax(0,1fr) 53px;grid-template-rows:60px minmax(235px,1fr) 60px;gap:5px}.seat{padding:6px 3px;font-size:10px}.seat span{font-size:9px}.konkan-center{padding:7px;gap:8px}.center-zones{gap:5px}.center-zones>div{padding:8px 2px}.center-zones button{font-size:9px;padding:7px 3px}.center-zones small,.meld-zone small{font-size:9px}.konkan-rack{padding:9px}.ktile{flex-basis:35px;width:35px;height:54px}.konkan-hand{min-height:75px}}
