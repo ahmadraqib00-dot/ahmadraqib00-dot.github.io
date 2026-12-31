@@ -493,7 +493,7 @@
 #konkanScreen .wooden-rack .konkan-hand .ktile .tile-number{font-size:clamp(23px,2.4vw,32px)}
 @keyframes royal-tile-deal{0%{opacity:0;transform:translateY(-35px) scale(.72) rotate(-8deg)}65%{opacity:1;transform:translateY(5px) scale(1.04) rotate(1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
 #konkanScreen .tile-deal-in{animation:royal-tile-deal .42s cubic-bezier(.2,.8,.2,1) both}
-#konkanScreen .wooden-rack .konkan-hand .ktile{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#konkanScreen .wooden-rack .konkan-hand .ktile{touch-action:none;user-select:none;-webkit-user-select:none}
 #konkanScreen .seat{transition:box-shadow .2s,filter .2s}
 #konkanScreen .seat.seat-active{box-shadow:0 0 0 3px #ffe39a,0 0 22px #ffcb59aa,0 7px 18px #0009;filter:brightness(1.2)}
 #konkanScreen .konkan-log{min-height:44px;font-weight:700}
