@@ -873,3 +873,17 @@
 .coin-request input,.coin-request select{width:100%;min-height:44px;background:#080f16;border:1px solid #455563;color:#f4eee2;border-radius:9px;padding:10px}
 .coin-request .request-warning{padding:10px;border-radius:9px;background:#4b351d55;color:#e8c98e}
 #requestStatus{color:#e8d2a5;min-height:20px}
+
+
+/* ROYAL STORE — payment method selector */
+.payment-methods{display:grid;gap:11px;margin:8px 0}
+.payment-method{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #9b7b4d88;border-radius:13px;background:linear-gradient(110deg,#1a2830,#0d151d);min-width:0}
+.payment-method>div:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.payment-method b{color:#f3dfb6;font-size:14px}
+.payment-method small{color:#9eabb1;font-size:11px}
+.payment-brand{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:10px;font-size:23px;font-weight:900;background:#f4f1e9;color:#20252b}
+.payment-brand.google{font-family:Arial,sans-serif;color:#4285f4}
+.payment-brand.apple{background:#080b0e;color:#fff}
+.payment-brand.korek{background:linear-gradient(145deg,#f2c94c,#bb7b20);color:#172016;font-size:20px}
+.payment-status{font-size:10px;color:#e5c98f;text-align:end;max-width:105px;line-height:1.5}
+@media(max-width:390px){.payment-method{gap:8px;padding:10px}.payment-status{font-size:9px;max-width:88px}}
