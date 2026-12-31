@@ -14,11 +14,8 @@ function makeDeal(){
  for(let p=1;p<4;p++)players[p].hand=all.splice(0,14);
  cap=all.shift();
  const jn=cap.n===1?13:cap.n-1;joker={c:cap.c,n:jn};
- // The two natural joker tiles are replaced by the two antique tiles, remaining in the draw pile.
- let removed=0;all=all.filter(t=>{if(!t.antique&&t.c===joker.c&&t.n===joker.n&&removed<2){removed++;return false}return true});
- // Return two antique replacements to the draw pile; preserve 48-tile stock.
- const antiques=makeDeck().filter(t=>t.antique).slice(0,2).map((t,i)=>tile('antique','A',2000+i,true));
- all.push(...antiques);deck=shuffle(all);
+ // Keep the full 48-tile draw pile after dealing; the two antique tiles are included in the 106-tile set.
+ deck=shuffle(all);
  discard=[];turn=0;opened=false;finished=false;selected.clear();
 }
 function chosen(){return players[0].hand.filter(t=>selected.has(t.id))}
