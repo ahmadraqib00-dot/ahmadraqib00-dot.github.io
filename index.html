@@ -5,10 +5,20 @@
  <div class="shop-top"><button id="shopBack">← گەڕانەوە</button><span class="shop-kicker">ROYAL EXCLUSIVE STORE</span></div>
  <div class="shop-hero"><div><small>THE ROYAL TREASURY</small><h2>فرۆشگای پاشایان</h2><p>کۆین کۆبکەرەوە و تەختە و ڕووکارە تایبەتەکانت هەڵبژێرە.</p></div><div class="coin-wallet"><span>🪙</span><div><small>بەردەستی کۆین</small><strong>— — —</strong><em>پەیوەندی بە جزدانی کۆینەوە چالاک دەکرێت</em></div></div></div>
  <div class="shop-section"><div class="shop-section-head"><h3>🪙 پاکێجی کۆین</h3><span>TOP UP</span></div><div class="coin-packs">
-  <article class="coin-pack"><b>Starter</b><strong>500</strong><small>🪙 کۆین · ١,٠٠٠ د.ع*</small><button type="button" data-pack="starter" data-coins="500" data-price="1000">داواکاری کڕین</button></article>
-  <article class="coin-pack featured"><i>باشترین نرخ</i><b>Royal</b><strong>1,200</strong><small>🪙 کۆین · ٢,٠٠٠ د.ع*</small><button type="button" data-pack="royal" data-coins="1200" data-price="2000">داواکاری کڕین</button></article>
-  <article class="coin-pack"><b>Legend</b><strong>3,000</strong><small>🪙 کۆین · ٤,٥٠٠ د.ع*</small><button type="button" data-pack="legend" data-coins="3000" data-price="4500">داواکاری کڕین</button></article>
- </div><p class="shop-note">* نرخەکان نموونەن و پێش دەستپێکردنی فرۆشتن دەبێت پشتڕاست بکرێنەوە. هیچ پارەیەک مەگوازەرەوە تا ژمارەی هەژماری فەرمی لە ماڵپەڕەکەدا ڕابگەیەنرێت.</p><div id="coinRequest" class="coin-request hidden"><h4>داواکاری کڕینی کۆین</h4><p id="requestSummary">پاکێجەکەت هەڵبژێرە.</p><label for="payProvider">شێوازی پارەدان</label><select id="payProvider"><option value="fastpay">FastPay</option><option value="qicard">Qi Card</option><option value="fib">FIB</option></select><label for="buyerName">ناوی یاریزان / ناسنامەی هەژمار</label><input id="buyerName" maxlength="80" autocomplete="nickname" placeholder="ناوی یاریزان"><label for="transferRef">ژمارەی مامەڵە (دوای پارەدان)</label><input id="transferRef" maxlength="100" placeholder="Transaction ID / Reference"><button id="copyPaymentRequest" class="gold" type="button">کۆپیکردنی داواکاری</button><p class="request-warning">ئەمە تەنها داواکارییەکی ئامادەکراوە بۆ ناردن بۆ بەڕێوەبەر؛ پارەدان و زیادکردنی کۆین ئۆتۆماتیکی نییە. بەڵگەی پارەدان دەبێت لەلایەن بەڕێوەبەرەوە بپشکنرێت.</p><p id="requestStatus" aria-live="polite"></p></div></div>
+  <article class="coin-pack"><b>Starter</b><strong>500</strong><small>🪙 کۆین · ١,٠٠٠ د.ع*</small><button type="button" data-pack="starter" data-coins="500" data-price="1000">هەڵبژاردنی پارەدان</button></article>
+  <article class="coin-pack featured"><i>باشترین نرخ</i><b>Royal</b><strong>1,200</strong><small>🪙 کۆین · ٢,٠٠٠ د.ع*</small><button type="button" data-pack="royal" data-coins="1200" data-price="2000">هەڵبژاردنی پارەدان</button></article>
+  <article class="coin-pack"><b>Legend</b><strong>3,000</strong><small>🪙 کۆین · ٤,٥٠٠ د.ع*</small><button type="button" data-pack="legend" data-coins="3000" data-price="4500">هەڵبژاردنی پارەدان</button></article>
+ </div><p class="shop-note">* نرخەکان نموونەن و پێش دەستپێکردنی فرۆشتن دەبێت پشتڕاست بکرێنەوە. هیچ پارەیەک مەگوازەرەوە تا ژمارەی هەژماری فەرمی لە ماڵپەڕەکەدا ڕابگەیەنرێت.</p><div id="coinRequest" class="coin-request hidden">
+ <h4>شێوازی پارەدانی کۆین</h4>
+ <p id="requestSummary">پاکێجێک هەڵبژێرە.</p>
+ <div class="payment-methods">
+  <article class="payment-method"><div class="payment-brand google">G</div><div><b>Google Pay</b><small>پارەدان لە وێبسایت</small></div><span class="payment-status">چاوەڕێی چالاککردن</span></article>
+  <article class="payment-method"><div class="payment-brand apple">●</div><div><b>Apple Pay</b><small>پارەدان بە Apple</small></div><span class="payment-status">لە عێراق بەردەست نییە</span></article>
+  <article class="payment-method"><div class="payment-brand korek">K</div><div><b>Korek Balance</b><small>پارەدان لە باڵانسی کۆرەک</small></div><span class="payment-status">تەنها لە Google Play</span></article>
+ </div>
+ <p class="request-warning">ئەم شێوازانە لە ڕووکارەکەدا زیاد کراون، بەڵام هێشتا هیچ پارەدانێک چالاک نییە. Google Pay پێویستی بە گەیتوەی پارەدانی پشتگیریکەر هەیە؛ باڵانسی Korek تەنها بۆ کڕینە ناو ئەپی Google Play کار دەکات. هیچ کۆینێک تا پشتڕاستکردنەوەی پارەدان زیاد ناکرێت.</p>
+ <p id="requestStatus" aria-live="polite"></p>
+</div></div>
  <div class="shop-section"><div class="shop-section-head"><h3>♛ کەلوپەلی تایبەت</h3><span>ROYAL ITEMS</span></div><div class="store-items">
   <article class="store-item board-gold"><div class="item-art">♟</div><b>تەختەی زێڕین</b><small>Golden Board</small><strong>800 🪙</strong><button disabled>بەم زووانە</button></article>
   <article class="store-item board-emerald"><div class="item-art">♞</div><b>تەختەی زەمرەدی</b><small>Emerald Board</small><strong>1,000 🪙</strong><button disabled>بەم زووانە</button></article>
