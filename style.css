@@ -729,3 +729,57 @@
  #konkanScreen .ktile{border-radius:6px}
  #konkanScreen .seat{border-radius:8px 8px 12px 12px}
 }
+
+
+/* KURDISH HERITAGE — handwoven kilim accents and warm walnut table */
+#konkanScreen .konkan-board{
+  background:
+    radial-gradient(ellipse at 50% 45%,#286b4b 0%,#17452f 48%,#0c2c1d 100%);
+  border-color:#c18a35;
+  box-shadow:
+    inset 0 0 0 2px #f8dfa0,
+    inset 0 0 0 5px #6b3518,
+    inset 0 0 0 8px #d5a34c,
+    inset 0 0 38px #04170eaa,
+    0 5px 0 #3a210c,0 10px 0 #8c5a1c,0 15px 0 #291707,
+    0 28px 38px #000c;
+}
+#konkanScreen .konkan-board:before{
+  inset:16px;
+  border:2px solid #d5a34c;
+  border-radius:30px;
+  background:
+    repeating-linear-gradient(45deg,transparent 0 13px,#d8ad5b12 13px 15px,transparent 15px 28px),
+    repeating-linear-gradient(-45deg,transparent 0 13px,#f3d38b0c 13px 15px,transparent 15px 28px),
+    radial-gradient(ellipse at 50% 50%,transparent 48%,#07190d20 100%);
+  box-shadow:inset 0 0 0 4px #17432d,inset 0 0 0 6px #b87d2d,inset 0 0 30px #04170c66;
+}
+#konkanScreen .konkan-center{
+  background:
+    radial-gradient(ellipse at 50% 28%,#2c704e 0%,#17452f 52%,#0a281a 100%);
+  border-color:#e0b85f;
+}
+#konkanScreen .konkan-center:before{
+  content:"";
+  position:absolute;inset:7px;pointer-events:none;
+  border:1px solid #d9ad5d55;border-radius:15px;
+  background:
+    repeating-conic-gradient(from 45deg at 50% 50%,#d5a34c0a 0deg 8deg,transparent 8deg 16deg);
+}
+#konkanScreen .konkan-rack.wooden-rack{
+  border-color:#c18a35;
+  background:
+    repeating-linear-gradient(135deg,#d9ad5b0b 0 3px,transparent 3px 13px),
+    linear-gradient(115deg,#321b0a,#98602b 19%,#4a2a12 47%,#a56c31 78%,#321a09);
+}
+#konkanScreen .wooden-rack .konkan-hand{
+  border-color:#d6aa59;
+  background:
+    repeating-linear-gradient(45deg,#d5a34c0a 0 2px,transparent 2px 14px),
+    linear-gradient(180deg,#4a2a12,#74451e 50%,#3c210e);
+}
+#konkanScreen .rack-title{color:#f6d78e}
+@media(max-width:700px){
+  #konkanScreen .konkan-board:before{inset:8px;border-radius:15px}
+  #konkanScreen .konkan-center:before{inset:4px}
+}
