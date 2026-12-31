@@ -21,4 +21,4 @@ document.querySelectorAll('[data-pack]').forEach(btn=>btn.addEventListener('clic
  $('requestStatus').textContent='';
  $('coinRequest').scrollIntoView({behavior:'smooth',block:'center'});
 }));
-$('requestStatus').textContent='تکایە تێبینییەکانی هەر شێوازی پارەدان بخوێنەوە؛ هیچ یەکێک هێشتا چالاک نییە.';languageSet('ku');if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));})();
+languageSet('ku');if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));})();
