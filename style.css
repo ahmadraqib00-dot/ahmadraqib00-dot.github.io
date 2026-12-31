@@ -93,3 +93,21 @@
 .ktile:disabled{opacity:1}
 #kdrawPile.disabled{opacity:.55;pointer-events:none}
 @media(max-width:600px){.konkan-board{grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:58px minmax(250px,1fr) 58px;padding:6px;gap:4px;border-width:5px}.seat{padding:5px 3px;font-size:10px}.opponent-rack{display:none}.konkan-center{padding:6px;gap:7px}.center-zones{gap:5px}.center-zones>div{padding:7px 3px}.meld-group{padding:5px}.meld-tiles .ktile{width:25px;height:39px;flex-basis:25px;font-size:11px}}
+
+
+/* Real wooden two-row KonKan rack: all held tiles visible together */
+.konkan-rack.wooden-rack{background:linear-gradient(180deg,#9a6938 0%,#704522 16%,#4b2d19 100%);border:8px solid #b9854b;border-radius:13px;box-shadow:inset 0 0 0 2px #e0b87866,inset 0 8px 14px #2c160d99,0 10px 24px #0009;padding:12px}
+.wooden-rack .rack-title{color:#fff0d0;text-shadow:0 1px 2px #321b0b}
+.wooden-rack .rack-title span{color:#f8e2bb}
+.wooden-rack .konkan-hand{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:58px;gap:5px;overflow:visible;min-height:0;padding:9px;background:repeating-linear-gradient(0deg,#6b4327 0 9px,#76502f 9px 18px);border:3px solid #3d2415;border-radius:7px;box-shadow:inset 0 2px 9px #281507}
+.wooden-rack .konkan-hand .ktile{width:100%;min-width:0;max-width:none;flex:initial;height:56px;cursor:grab;touch-action:pan-y;box-shadow:0 2px 5px #1e120b99}
+.wooden-rack .konkan-hand .ktile:active{cursor:grabbing}
+.wooden-rack .konkan-hand .ktile.sel{transform:translateY(-5px);outline:2px solid #ffdc8a}
+.center-zones>div.drop-target{outline:2px dashed #f3cf83;background:#315b42}
+.wooden-rack .konkan-controls{margin-bottom:0}
+@media(max-width:600px){
+ .konkan-rack.wooden-rack{padding:8px;border-width:6px}
+ .wooden-rack .konkan-hand{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:49px;gap:3px;padding:6px}
+ .wooden-rack .konkan-hand .ktile{height:47px;min-width:0;font-size:13px;padding:1px}
+ .wooden-rack .konkan-hand .ktile small{font-size:7px}
+}
