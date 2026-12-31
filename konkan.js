@@ -43,7 +43,7 @@ function render(){
  root.querySelector('#kjoker').textContent=fmt(joker)+' '+symbols[joker.c];
  root.querySelector('#kopen').textContent=opened?'دەستت کراوەتەوە':'کردنەوە: ٨١ خاڵ';
  root.querySelector('#klog').textContent=log;
- root.querySelector('#kplayers').replaceChildren(...players.map((p,i)=>{const box=el('div','seat seat-'+i);box.append(el('b','',p.name),el('span','',p.hand.length+' پارچە'));if(i===0)box.classList.add('you');return box}));
+ const seatBox=(p,i)=>{const box=el('div','seat seat-'+i);box.append(el('b','',p.name),el('span','',p.hand.length+' پارچە'));if(i===0)box.classList.add('you');return box};root.querySelector('#seatTop').replaceChildren(seatBox(players[2],2));root.querySelector('#seatLeft').replaceChildren(seatBox(players[1],1));root.querySelector('#seatRight').replaceChildren(seatBox(players[3],3));root.querySelector('#kplayers').replaceChildren(seatBox(players[0],0));
 }
 function say(s){log=s;render()}
 function deal(){makeDeal();say('دابەشکردن تەواو بوو. ١٥ پارچە بۆ تۆ و ١٤ پارچە بۆ هەر یاریزانێکی تر. کاپ و جوکەر دیاریکران.');}
