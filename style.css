@@ -831,3 +831,9 @@
  #konkanScreen .konkan-board:before{inset:6px;border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){#konkanScreen .tile-deal-in{animation:none!important}}
+
+/* Direct-touch tile handling: pick up and move immediately, no long press */
+#konkanScreen .wooden-rack .konkan-hand .ktile{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#konkanScreen .ktile-being-dragged{opacity:.22;transform:scale(.96)!important}
+#konkanScreen .tile-drag-ghost{filter:drop-shadow(0 14px 12px #0009);border-color:#e4b95f;will-change:transform}
+#konkanScreen .konkan-board .drop-target{outline:2px solid #e8c16f;outline-offset:3px}
