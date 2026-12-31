@@ -161,3 +161,39 @@
  .konkan-board{min-height:760px}
  .konkan-rack.wooden-rack{padding:20px}
 }
+
+
+/* Tile-face polish: crisp ivory faces and unmistakable suit-coloured values */
+.ktile:not(.kback-tile){
+ position:relative;isolation:isolate;
+ background:linear-gradient(145deg,#fffefa 0%,#f7f3e9 58%,#e6dfcf 100%);
+ border:1px solid #b8ad98;border-bottom:3px solid #a99b82;
+ border-radius:7px;color:#242424;
+ box-shadow:0 3px 6px #160e0877,inset 0 1px 0 #fff;
+}
+.ktile:not(.kback-tile)::before{
+ content:"";position:absolute;inset:3px;border:1px solid #d8d0c0;border-radius:4px;pointer-events:none;opacity:.65;
+}
+.ktile .tile-number{
+ display:grid;place-items:center;position:relative;z-index:1;
+ width:100%;height:100%;font-family:Inter,Amiri,sans-serif;
+ font-size:clamp(17px,2vw,25px);font-weight:800;line-height:1;
+ text-shadow:0 1px 0 #fff;
+}
+.ktile.red .tile-number{color:#c62f36}
+.ktile.blue .tile-number{color:#2366bd}
+.ktile.black .tile-number{color:#20252a}
+.ktile.yellow .tile-number{color:#b17b08}
+.ktile.antique{background:linear-gradient(145deg,#fff1cb,#dfc28a);color:#76532a}
+.ktile.antique .tile-number{color:#76532a}
+.ktile.sel{border-color:#d8a43f;box-shadow:0 7px 12px #0008,inset 0 0 0 2px #ffe3a0}
+#kcap .ktile,#kdiscard .discard-face{box-shadow:0 5px 10px #0008}
+.meld-tiles .ktile .tile-number{font-size:16px}
+@media(max-width:700px){
+ .wooden-rack .konkan-hand .ktile .tile-number{font-size:clamp(13px,4vw,18px)}
+ .meld-tiles .ktile .tile-number{font-size:12px}
+}
+@media(min-width:701px){
+ .wooden-rack .konkan-hand{grid-template-columns:repeat(8,minmax(0,1fr));max-width:1200px;margin:auto}
+ .wooden-rack .konkan-hand .ktile .tile-number{font-size:clamp(18px,2vw,26px)}
+}
