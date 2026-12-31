@@ -823,7 +823,7 @@
 #konkanScreen .wooden-rack .konkan-hand .ktile.sel{transform:translateY(-5px)}
 #konkanScreen .tile-deal-in{animation:konkan-soft-deal .24s cubic-bezier(.2,.7,.25,1) both}
 @keyframes konkan-soft-deal{from{opacity:.35;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-#konkanScreen .discard-face{transform:none!important;transition:none!important}
+#konkanScreen .discard-face{transform:none;transition:none}
 #konkanScreen .draw-pile .kback-tile{transition:filter .12s ease,box-shadow .12s ease}
 #konkanScreen .draw-pile .kback-tile:hover{transform:translateY(-2px);filter:brightness(1.06)}
 @media(max-width:700px){
