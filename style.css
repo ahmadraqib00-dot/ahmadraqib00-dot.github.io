@@ -14,3 +14,10 @@
 .mode-grid .mode small{display:block;font-size:clamp(8px,2vw,10px)!important;line-height:1.3}
 .mode-grid .mode.active{border-color:var(--gold);color:var(--gold)}
 .mode-grid .public-online{opacity:.55;cursor:not-allowed;border-style:dashed}
+
+/* Quick game mode buttons directly under ROYAL CHESS title */
+.quick-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0 12px;width:100%}
+.quick-modes button{min-width:0;padding:8px 3px;font-size:clamp(9px,2.5vw,12px);line-height:1.25;border-radius:8px;white-space:nowrap}
+.quick-modes button:active{border-color:var(--gold);color:var(--gold)}
+.game-card-copy{flex:1;min-width:0}
+@media(max-width:390px){.game-card{gap:9px;padding:12px}.game-icon{width:58px;height:58px;flex-basis:58px;font-size:38px}.quick-modes{gap:4px}.quick-modes button{font-size:9px;padding:8px 1px}}
