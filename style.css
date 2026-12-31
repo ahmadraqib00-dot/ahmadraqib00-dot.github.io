@@ -359,3 +359,114 @@
  .konkan-rules{padding:12px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#meldGroups .meld-group,.wooden-rack .konkan-hand .ktile{animation:none;transition:none}}
+
+
+/* ROYAL KONKAN — dark antique-gold curved playing table */
+#konkanScreen .konkan-board{
+  border:12px solid #9a6a22;
+  border-radius:52px 52px 42px 42px / 38px 38px 34px 34px;
+  background:
+    linear-gradient(135deg,#3b250d 0%,#a87425 12%,#4c2d0d 25%,#b7832f 49%,#4b2b0b 72%,#8b5b19 88%,#2b1909 100%);
+  box-shadow:
+    inset 0 0 0 2px #f7d98b,
+    inset 0 0 0 7px #4a2b0b,
+    inset 0 0 28px #160b03,
+    0 20px 45px #000b,0 3px 0 #e3b85b;
+}
+#konkanScreen .konkan-board:after{
+  content:"";position:absolute;inset:10px;z-index:0;pointer-events:none;
+  border:1px solid #f4d58a99;border-radius:38px 38px 30px 30px / 28px 28px 24px 24px;
+  box-shadow:inset 0 0 22px #1b0d0480;
+}
+#konkanScreen .konkan-center{
+  position:relative;z-index:1;
+  border:7px solid #c08a32;border-radius:34px;
+  background:
+    radial-gradient(ellipse at 50% 42%,#276247 0%,#17432f 58%,#092719 100%);
+  box-shadow:inset 0 0 0 2px #f6d88b,inset 0 12px 35px #06170fbb,0 7px 18px #160b04aa;
+}
+#konkanScreen .konkan-center:before{
+  content:"";position:absolute;inset:7px;pointer-events:none;border:1px solid #eac87966;border-radius:25px;
+}
+#konkanScreen .seat{
+  position:relative;z-index:2;
+  background:linear-gradient(145deg,#49300f,#1e160c 65%,#5a3b12);
+  border:1px solid #e3bd68;border-bottom:3px solid #9b681d;
+  box-shadow:0 5px 14px #0009,inset 0 1px #fff3;
+}
+#konkanScreen .seat.you{
+  background:linear-gradient(145deg,#78501b,#34220d 68%,#6b4818);
+  border-color:#ffe09a;box-shadow:0 0 0 2px #edc46a44,0 6px 16px #000a;
+}
+#konkanScreen .seat b{color:#ffe8b2}
+#konkanScreen .seat span{color:#dfc58e}
+#konkanScreen .center-zones>div{
+  background:linear-gradient(145deg,#102f20,#0b2117 70%,#173b28);
+  border:1px solid #e4bf70;
+  box-shadow:inset 0 1px #fff2,0 5px 14px #0006;
+}
+#konkanScreen .center-zones>div:first-child{
+  background:linear-gradient(145deg,#1a4931,#0a2619 72%);
+}
+#konkanScreen .center-zones b{color:#ffdfa0;text-shadow:0 2px 6px #000}
+#konkanScreen .draw-pile{
+  background:radial-gradient(ellipse,#214d34,#071a11);
+  border:1px solid #e9c878;box-shadow:inset 0 0 0 2px #ffffff12,0 4px 10px #0008;
+}
+#konkanScreen .ktile.kback-tile{
+  border:1px solid #f2d58d;
+  background:
+    repeating-linear-gradient(45deg,#8b5b19 0 4px,#3b2a12 4px 8px),
+    linear-gradient(145deg,#b57b22,#3a230d);
+  box-shadow:inset 0 0 0 2px #f7d88c66,0 3px 7px #000a;
+  color:#ffdf9b;
+}
+#konkanScreen .opponent-tile{
+  border-color:#f2d58d;
+  background:repeating-linear-gradient(135deg,#9a681e 0 4px,#3c2b12 4px 8px);
+  box-shadow:inset 0 0 0 1px #f7d88c55,0 2px 4px #0009;
+}
+#konkanScreen .meld-zone{
+  background:linear-gradient(145deg,#0c2a1dce,#153d29d9);
+  border:1px dashed #e6c47b;box-shadow:inset 0 0 20px #0005;
+}
+#konkanScreen .meld-group{
+  background:linear-gradient(145deg,#183c28,#092317);
+  border:1px solid #e0bd73;box-shadow:0 5px 12px #0007;
+}
+#konkanScreen .konkan-rack.wooden-rack{
+  background:linear-gradient(125deg,#39220b 0%,#9a651d 18%,#50300e 48%,#a87527 78%,#321d09 100%);
+  border:9px solid #bd8730;
+  border-radius:20px;
+  box-shadow:inset 0 0 0 2px #f7d78b,inset 0 8px 22px #1c0e05cc,0 13px 30px #000b;
+}
+#konkanScreen .wooden-rack .konkan-hand{
+  background:
+    repeating-linear-gradient(0deg,#56320f 0 9px,#70471a 9px 18px),
+    linear-gradient(90deg,#38200b,#89571b);
+  border:3px solid #d3a34d;
+  box-shadow:inset 0 3px 15px #1b0d05cc,0 1px 0 #ffe2a066;
+}
+#konkanScreen .wooden-rack .konkan-hand .ktile{
+  border-color:#d1c4aa;
+  box-shadow:0 4px 8px #170d07aa,inset 0 1px #fff;
+}
+#konkanScreen .wooden-rack .konkan-hand .ktile.red .tile-number{color:#d51f35}
+#konkanScreen .wooden-rack .konkan-hand .ktile.blue .tile-number{color:#1769d0}
+#konkanScreen .wooden-rack .konkan-hand .ktile.black .tile-number{color:#171b20}
+#konkanScreen .wooden-rack .konkan-hand .ktile.yellow .tile-number{color:#bd7900}
+#konkanScreen .konkan-controls button{
+  background:linear-gradient(145deg,#ffe4a0,#bd8128 58%,#8a5517);
+  color:#241506;border:1px solid #ffdf91;
+  box-shadow:inset 0 1px #fff9,0 4px 10px #0007;
+}
+#konkanScreen .konkan-log{
+  background:linear-gradient(120deg,#1d160d,#2b1c0b);
+  border:1px solid #b9822e;color:#f5d99f;
+}
+@media(max-width:700px){
+ #konkanScreen .konkan-board{border-width:7px;border-radius:25px 25px 20px 20px}
+ #konkanScreen .konkan-center{border-width:4px;border-radius:18px}
+ #konkanScreen .konkan-rack.wooden-rack{border-width:6px;border-radius:14px}
+ #konkanScreen .konkan-center:before{border-radius:12px}
+}
