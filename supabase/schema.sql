@@ -54,6 +54,23 @@ create trigger royal_game_rooms_touch
 before update on public.game_rooms
 for each row execute function public.royal_game_touch_updated_at();
 
+-- SECURITY DEFINER helper avoids recursive RLS checks between room and player tables.
+create or replace function public.royal_game_is_room_member(p_room_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1 from public.game_room_players p
+    where p.room_id = p_room_id and p.user_id = auth.uid()
+  );
+$;
+
+revoke all on function public.royal_game_is_room_member(uuid) from public;
+grant execute on function public.royal_game_is_room_member(uuid) to authenticated;
+
 alter table public.game_rooms enable row level security;
 alter table public.game_room_players enable row level security;
 alter table public.game_room_events enable row level security;
@@ -64,10 +81,7 @@ create policy "royal rooms readable" on public.game_rooms
 for select to authenticated
 using (
   status = 'waiting'
-  or exists (
-    select 1 from public.game_room_players p
-    where p.room_id = game_rooms.id and p.user_id = auth.uid()
-  )
+  or public.royal_game_is_room_member(game_rooms.id)
 );
 
 drop policy if exists "royal room host creates" on public.game_rooms;
@@ -95,10 +109,7 @@ drop policy if exists "royal room players readable" on public.game_room_players;
 create policy "royal room players readable" on public.game_room_players
 for select to authenticated
 using (
-  exists (
-    select 1 from public.game_room_players mine
-    where mine.room_id = game_room_players.room_id and mine.user_id = auth.uid()
-  )
+  public.royal_game_is_room_member(game_room_players.room_id)
   or exists (
     select 1 from public.game_rooms r
     where r.id = game_room_players.room_id and r.status = 'waiting'
@@ -119,10 +130,7 @@ drop policy if exists "royal events readable by players" on public.game_room_eve
 create policy "royal events readable by players" on public.game_room_events
 for select to authenticated
 using (
-  exists (
-    select 1 from public.game_room_players p
-    where p.room_id = game_room_events.room_id and p.user_id = auth.uid()
-  )
+  public.royal_game_is_room_member(game_room_events.room_id)
 );
 
 drop policy if exists "royal players append events" on public.game_room_events;
