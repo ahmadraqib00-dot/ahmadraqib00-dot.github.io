@@ -1,0 +1,12 @@
+{
+  "name": "ROYAL GAME KURDISTAN",
+  "short_name": "ROYAL GAME",
+  "description": "Chess, KonKan, Dominoes and Dama in one Kurdish game hub.",
+  "lang": "ku",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d13",
+  "theme_color": "#090d13"
+}
