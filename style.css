@@ -38,3 +38,7 @@
 .konkan-rules{background:#101b25;border:1px solid #354452;border-radius:12px;padding:16px;line-height:1.9;margin-top:15px}
 .konkan-rules h3{color:var(--gold)}
 @media(max-width:500px){.ktile{width:32px;height:49px;font-size:14px}.konkan-table{padding:9px;border-width:5px}.konkan-bots{gap:4px}.kbot{font-size:10px;padding:7px 3px}}
+
+.konkan-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.konkan-choices button{width:100%;min-height:48px;padding:9px 5px;font-size:clamp(10px,2.7vw,13px);border-color:#b58c4d88;color:#f1d7a2;white-space:normal}
+.konkan-choices button:hover{background:#293b46;border-color:var(--gold)}
