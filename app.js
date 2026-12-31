@@ -26,7 +26,7 @@ $('copyPaymentRequest').onclick=async()=>{
  if(!selectedPack){$('requestStatus').textContent='سەرەتا پاکێجێک هەڵبژێرە.';return}
  if(!name||!ref){$('requestStatus').textContent='ناوی یاریزان و ژمارەی مامەڵە پڕ بکەرەوە.';return}
  const labels={fastpay:'FastPay',qicard:'Qi Card',fib:'FIB'};
- const msg='ROYAL GAME — داواکاری کڕینی کۆین\\nپاکێج: '+selectedPack.id+'\\nکۆین: '+selectedPack.coins+'\\nبڕ: '+selectedPack.price+' IQD (نرخی کاتی)\\nشێوازی پارەدان: '+labels[provider]+'\\nناوی یاریزان: '+name+'\\nژمارەی مامەڵە: '+ref+'\\nتکایە مامەڵەکە پشتڕاست بکەنەوە.';
+ const msg='ROYAL GAME — داواکاری کڕینی کۆین\nپاکێج: '+selectedPack.id+'\nکۆین: '+selectedPack.coins+'\nبڕ: '+selectedPack.price+' IQD (نرخی کاتی)\nشێوازی پارەدان: '+labels[provider]+'\nناوی یاریزان: '+name+'\nژمارەی مامەڵە: '+ref+'\nتکایە مامەڵەکە پشتڕاست بکەنەوە.';
  try{await navigator.clipboard.writeText(msg);$('requestStatus').textContent='داواکارییەکە کۆپی کرا. بۆ بەڕێوەبەر بینێرە بۆ پشکنین.'}
  catch(e){$('requestStatus').textContent='کۆپی ئۆتۆماتیکی کار نەکرد؛ تکایە دووبارە هەوڵ بدەرەوە.'}
 };languageSet('ku');if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));})();
