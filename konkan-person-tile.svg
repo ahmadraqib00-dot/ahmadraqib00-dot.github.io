@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-label="A man holding one Konkan tile">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#173c31"/><stop offset="1" stop-color="#07151b"/></linearGradient>
+ <linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#f2c49e"/><stop offset="1" stop-color="#b87956"/></linearGradient>
+ <linearGradient id="tile" x2="1" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#d8c7a1"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="420" height="300" rx="24" fill="url(#bg)"/>
+<circle cx="320" cy="48" r="92" fill="#43815a" opacity=".22" filter="url(#shadow)"/>
+<path d="M132 300c7-70 38-111 91-124 49-12 105 10 143 54l28 70z" fill="#101820"/>
+<path d="M190 123c-5-53 20-91 65-91 48 0 75 36 65 91l-14 47-99 1z" fill="#251d1a"/>
+<ellipse cx="257" cy="103" rx="59" ry="72" fill="url(#skin)"/>
+<path d="M198 93c4-58 37-77 76-67 26 7 43 26 47 53-20-13-42-20-65-19-23 1-41 13-58 33z" fill="#211916"/>
+<path d="M229 122q27 18 54 0" fill="none" stroke="#754936" stroke-width="5" stroke-linecap="round"/>
+<path d="M205 167q52 25 104-2l25 48-129 5z" fill="#171d22"/>
+<!-- forearm and hand -->
+<path d="M38 267c20-49 51-85 91-108 22-13 44-13 60 1 11 10 10 27-3 39l-44 37c-16 14-29 34-40 64H28z" fill="url(#skin)"/>
+<path d="M79 221c26-32 49-49 68-53 14-3 24 4 25 15 1 10-10 19-25 28l-39 27" fill="none" stroke="#9e6249" stroke-width="7" stroke-linecap="round"/>
+<!-- single tile -->
+<rect x="151" y="111" width="91" height="122" rx="12" fill="#000" opacity=".28" filter="url(#shadow)"/>
+<rect x="145" y="103" width="91" height="122" rx="10" fill="url(#tile)" stroke="#b79d70" stroke-width="2"/>
+<rect x="153" y="111" width="75" height="106" rx="6" fill="none" stroke="#c9b58d" stroke-width="1.5"/>
+<text x="190.5" y="178" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="800" fill="#bd2525">7</text>
+<path d="M181 190c-8-12-25-1-12 12l21 18 21-18c13-13-4-24-12-12l-9 10z" fill="#bd2525" transform="translate(0 -2) scale(.75) translate(63 63)"/>
+<!-- fingers holding tile -->
+<path d="M109 146c8-17 24-28 39-24 12 3 17 15 12 26l-11 24c-5 11-18 16-29 10-12-7-17-23-11-36z" fill="url(#skin)"/>
+<path d="M218 198c18-5 30 2 31 14 1 12-11 20-26 20h-18" fill="url(#skin)"/>
+<path d="M119 143q13-13 26-9" fill="none" stroke="#f8d7b9" stroke-width="4" stroke-linecap="round"/>
+<circle cx="348" cy="235" r="2" fill="#e7c47e" opacity=".7"/><circle cx="372" cy="213" r="1.5" fill="#e7c47e" opacity=".6"/>
+</svg>
