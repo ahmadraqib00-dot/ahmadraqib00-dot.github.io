@@ -517,3 +517,69 @@
  #konkanScreen .wooden-rack .konkan-hand{gap:3px;padding:5px}
 }
 @media(prefers-reduced-motion:reduce){#konkanScreen .tile-deal-in{animation:none}}
+
+
+/* ROYAL KONKAN — dimensional 3D tabletop finish */
+#konkanScreen{perspective:1500px;perspective-origin:50% 42%}
+#konkanScreen .konkan-board{
+ transform:rotateX(4deg);
+ transform-style:preserve-3d;
+ box-shadow:
+  inset 0 0 0 2px #f7d98b,
+  inset 0 0 0 7px #4a2b0b,
+  inset 0 0 34px #160b03,
+  0 30px 0 -12px #281707,
+  0 38px 24px -12px #000b,
+  0 48px 48px -18px #000c;
+}
+#konkanScreen .konkan-center,
+#konkanScreen .seat,
+#konkanScreen .draw-pile,
+#konkanScreen .meld-group{transform-style:preserve-3d}
+#konkanScreen .konkan-center{
+ box-shadow:inset 0 0 0 2px #f6d88b,inset 0 12px 35px #06170fbb,
+ 0 9px 0 -3px #5b3a13,0 13px 20px #160b04aa;
+}
+#konkanScreen .ktile{
+ position:relative;isolation:isolate;
+ transform:translateZ(5px);
+ box-shadow:0 2px 0 #a99d86,0 4px 0 #81745e,0 7px 10px #0009,
+ inset 0 1px 0 #fff;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+#konkanScreen .ktile:before{
+ content:"";position:absolute;z-index:-1;left:3px;right:-4px;bottom:-6px;height:7px;
+ border-radius:0 0 5px 5px;
+ background:linear-gradient(90deg,#8d8069,#c0b49a 55%,#625741);
+ transform:skewX(-12deg);
+ box-shadow:0 3px 5px #0008;
+}
+#konkanScreen .ktile:after{
+ content:"";position:absolute;z-index:-2;top:3px;right:-6px;bottom:-3px;width:7px;
+ border-radius:0 4px 4px 0;
+ background:linear-gradient(180deg,#b7aa8d,#74664e);
+ transform:skewY(-12deg);
+}
+#konkanScreen .wooden-rack .konkan-hand .ktile:hover{
+ transform:translateY(-5px) translateZ(12px) rotateX(-3deg);
+ box-shadow:0 3px 0 #a99d86,0 6px 0 #81745e,0 13px 16px #000a,inset 0 1px #fff;
+}
+#konkanScreen .wooden-rack .konkan-hand .ktile.sel{
+ transform:translateY(-10px) translateZ(16px) rotateX(-4deg);
+}
+#konkanScreen .ktile.kback-tile{
+ box-shadow:0 2px 0 #57370e,0 5px 0 #34210b,0 8px 12px #000a,inset 0 0 0 2px #f7d88c66;
+}
+#konkanScreen .opponent-tile{box-shadow:0 2px 0 #57370e,0 4px 0 #34210b,0 6px 8px #0009}
+#konkanScreen .konkan-rack.wooden-rack{
+ transform:translateZ(12px);
+ box-shadow:inset 0 0 0 2px #f7d78b,inset 0 8px 22px #1c0e05cc,
+ 0 8px 0 -2px #3a210b,0 17px 30px #000b;
+}
+@media(max-width:700px){
+ #konkanScreen .konkan-board{transform:rotateX(2deg);box-shadow:inset 0 0 0 2px #f7d98b,0 16px 0 -7px #281707,0 24px 25px -10px #000c}
+ #konkanScreen .ktile:before{right:-3px;bottom:-4px;height:5px}
+ #konkanScreen .ktile:after{right:-4px;width:5px}
+ #konkanScreen .wooden-rack .konkan-hand .ktile:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){#konkanScreen .ktile{transition:none}}
