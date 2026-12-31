@@ -1,4 +1,4 @@
-const CACHE_NAME='royal-game-kurdistan-v16';
+const CACHE_NAME='royal-game-kurdistan-v17';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./konkan.js'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE_NAME);await Promise.all(ASSETS.map(async url=>{try{await c.add(url)}catch(e){}}));await self.skipWaiting()})())});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('royal-chess-kurdistan-')||k.startsWith('royal-game-kurdistan-'))&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})())});
