@@ -38,3 +38,26 @@ Never send:
 - Verify webhooks and payment status server-side before crediting coins.
 - Connect wallet/catalog UI to authenticated Supabase reads and RPC.
 - Test duplicate callbacks, failed payments, refunds, insufficient balance, and account ownership before launch.
+
+ 
+## QiCard integration plan (ROYAL GAME)
+QiCard's official gateway uses a hosted payment page. The merchant backend creates a payment with `POST /api/v1/payment`, receives a `formUrl`, and redirects the customer there. The browser redirect is not proof of payment: only a verified QiCard webhook plus a server-side status check may call `royal_finalize_coin_order`.
+
+Official developer references:
+- Introduction and requirements: https://developers-gate.qi.iq/docs/getting-started/payment-gateway-intro
+- Create Payment: https://developers-gate.qi.iq/docs/api-endpoints/create-payment
+- Webhook setup and signature verification: https://developers-gate.qi.iq/docs/webhook-guide/webhook-setup
+
+The QiCard backend requires a Merchant Terminal ID and API credentials from the acquirer. Webhook signature verification requires QiCard's RSA public key. Store all of these as Supabase Edge Function secrets only; never in `index.html` or `app.js`.
+
+### Order creation
+After applying this SQL update, an authenticated player can call `royal_create_coin_order(package_id)`. The database selects the package's active coin quantity and IQD price and creates a pending QiCard order. The client cannot set its own amount or coin count. A trusted Edge Function must then create the QiCard payment and associate the returned `paymentId` with that order.
+
+### Still required before real purchases
+1. A dedicated ROYAL GAME Supabase project, with `schema.sql` and `royal_store.sql` executed.
+2. Supabase project URL and public anon/publishable key for the website.
+3. QiCard merchant onboarding and sandbox credentials (Terminal ID, API username/password).
+4. QiCard RSA public key for webhook verification.
+5. Deployed Edge Functions for create-payment and webhook handling, followed by sandbox tests and live approval.
+
+Until these are supplied and tested, the store must continue to show that payments are not active. Do not accept transfers or credit coins manually based only on screenshots or customer-submitted transaction IDs.
