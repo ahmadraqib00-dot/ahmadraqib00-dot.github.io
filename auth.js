@@ -293,10 +293,11 @@ async function royalVoiceAcceptCall(){
  }catch(e){royalVoiceCleanup(e.message||'مایکرۆفۆن بەردەست نییە.')}
 }
 function royalVoiceCleanup(message){
- try{royalVoiceCall?.close()}catch(e){}
- try{royalVoicePeer?.destroy()}catch(e){}
- royalVoiceStream?.getTracks().forEach(t=>t.stop());
+ const oldCall=royalVoiceCall,oldPeer=royalVoicePeer,oldStream=royalVoiceStream;
  royalVoiceCall=null;royalVoicePeer=null;royalVoiceStream=null;royalVoiceIncoming=null;
+ try{oldCall?.close()}catch(e){}
+ try{oldPeer?.destroy()}catch(e){}
+ oldStream?.getTracks().forEach(t=>t.stop());
  if(royalVoiceAudio){royalVoiceAudio.pause();royalVoiceAudio.srcObject=null}
  const p=$('royalVoicePanel');if(p){$('royalVoiceStatus').textContent=message;$('royalVoiceControls').classList.add('hidden');$('royalVoiceIncomingActions').classList.add('hidden');}
 }
