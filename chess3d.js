@@ -4,7 +4,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/exampl
 export function initRoyalChess3D(container,onSquareClick){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x29262a);
  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||Math.min(innerWidth,innerHeight)<700;
- const camera=new THREE.PerspectiveCamera(isMobile?39:32,1,.1,120);camera.position.set(isMobile?9.5:8.2,isMobile?12.5:11,isMobile?15.2:13.2);
+ const camera=new THREE.PerspectiveCamera(isMobile?39:32,1,.1,120);camera.position.set(isMobile?8.1:8.2,isMobile?10.5:11,isMobile?13:13.2);
  const qualityCaps={high:isMobile?2.25:2.75,balanced:isMobile?1.75:2,low:isMobile?1.2:1.5};let pixelRatioCap=qualityCaps.high;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',precision:'highp'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
@@ -20,21 +20,25 @@ export function initRoyalChess3D(container,onSquareClick){
  const darkTile=new THREE.MeshPhysicalMaterial({map:darkMap,bumpMap:darkMap,bumpScale:.045,roughness:.43,clearcoat:.18,clearcoatRoughness:.3});
  const gold=new THREE.MeshStandardMaterial({color:0xc69b55,metalness:.82,roughness:.23});
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x373238,roughness:.94}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.52;floor.receiveShadow=true;scene.add(floor);
- // Large, clearly visible stone floor slabs with dark grout: the room now reads as a spacious hall.\n const grout=new THREE.Mesh(new THREE.PlaneGeometry(32,32),new THREE.MeshStandardMaterial({color:0x17191b,roughness:.98}));grout.rotation.x=-Math.PI/2;grout.position.set(0,-3.505,-1);grout.receiveShadow=true;scene.add(grout);\n const stoneMats=[0x625b55,0x71685f,0x554f4b,0x68615a].map(color=>new THREE.MeshStandardMaterial({color,roughness:.82,metalness:.025}));\n const slabGeo=new THREE.BoxGeometry(2.92,.055,2.92);\n for(let ix=0;ix<10;ix++)for(let iz=0;iz<10;iz++){const slab=new THREE.Mesh(slabGeo,stoneMats[(ix+iz*3)%stoneMats.length]);slab.position.set(-13.5+ix*3,-3.475,-14.5+iz*3);slab.receiveShadow=true;slab.castShadow=false;scene.add(slab)}
+ // Large, clearly visible stone floor slabs with dark grout: the room now reads as a spacious hall.
+ const grout=new THREE.Mesh(new THREE.PlaneGeometry(32,32),new THREE.MeshStandardMaterial({color:0x17191b,roughness:.98}));grout.rotation.x=-Math.PI/2;grout.position.set(0,-3.505,-1);grout.receiveShadow=true;scene.add(grout);
+ const stoneMats=[0x625b55,0x71685f,0x554f4b,0x68615a].map(color=>new THREE.MeshStandardMaterial({color,roughness:.82,metalness:.025}));
+ const slabGeo=new THREE.BoxGeometry(2.92,.055,2.92);
+ for(let ix=0;ix<10;ix++)for(let iz=0;iz<10;iz++){const slab=new THREE.Mesh(slabGeo,stoneMats[(ix+iz*3)%stoneMats.length]);slab.position.set(-13.5+ix*3,-3.475,-14.5+iz*3);slab.receiveShadow=true;slab.castShadow=false;scene.add(slab)}
  // Open-front royal interior: the chess table sits naturally inside a room.
  const wallMat=new THREE.MeshStandardMaterial({color:0x514a43,roughness:.92});
  const panelMat=new THREE.MeshStandardMaterial({color:0x302a28,roughness:.78});
  const roomTrim=new THREE.MeshStandardMaterial({color:0x806344,metalness:.28,roughness:.42});
- const backWall=new THREE.Mesh(new THREE.PlaneGeometry(31,18),wallMat);backWall.position.set(0,5.48,-15.5);backWall.receiveShadow=true;scene.add(backWall);
- const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(25.5,18),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-15.5,5.48,-2.75);leftWall.receiveShadow=true;scene.add(leftWall);
- const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(25.5,18),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(15.5,5.48,-2.75);rightWall.receiveShadow=true;scene.add(rightWall);
- const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(30.2,4.2),panelMat);backPanel.position.set(0,-1.35,-15.43);scene.add(backPanel);
- const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(25.5,4.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-15.43,-1.35,-2.75);scene.add(leftPanel);
- const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(25.5,4.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(15.43,-1.35,-2.75);scene.add(rightPanel);
- const backRail=new THREE.Mesh(new THREE.BoxGeometry(30.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-15.38);scene.add(backRail);
- for(const x of [-15.38,15.38]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,25.5),roomTrim);sideRail.position.set(x,-2.62,-2.75);scene.add(sideRail)}
+ const backWall=new THREE.Mesh(new THREE.PlaneGeometry(25,17),wallMat);backWall.position.set(0,4.98,-12.8);backWall.receiveShadow=true;scene.add(backWall);
+ const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(22,17),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-12.3,4.98,-1.8);leftWall.receiveShadow=true;scene.add(leftWall);
+ const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(22,17),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(12.3,4.98,-1.8);rightWall.receiveShadow=true;scene.add(rightWall);
+ const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(24.2,4.2),panelMat);backPanel.position.set(0,-1.35,-12.73);scene.add(backPanel);
+ const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(22,4.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-12.23,-1.35,-1.8);scene.add(leftPanel);
+ const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(22,4.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(12.23,-1.35,-1.8);scene.add(rightPanel);
+ const backRail=new THREE.Mesh(new THREE.BoxGeometry(24.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-12.68);scene.add(backRail);
+ for(const x of [-12.18,12.18]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,22),roomTrim);sideRail.position.set(x,-2.62,-1.8);scene.add(sideRail)}
  const sconceMat=new THREE.MeshStandardMaterial({color:0xd2a76c,emissive:0x9c5f24,emissiveIntensity:.65,roughness:.35});
- for(const x of [-13.7,13.7]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),sconceMat);sconce.position.set(x,4.25,-15.2);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,22,10);glow.position.set(x,4.25,-14.45);scene.add(glow)}
+ for(const x of [-10.7,10.7]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),sconceMat);sconce.position.set(x,3.75,-12.5);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,22,10);glow.position.set(x,3.75,-11.75);scene.add(glow)}
 
  // A solid, premium table beneath the existing chessboard; the board design itself stays untouched.
  const tableTopMat=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.055,roughness:.28,clearcoat:.5,clearcoatRoughness:.2});
@@ -121,10 +125,10 @@ export function initRoyalChess3D(container,onSquareClick){
   for(const [sq,m] of highlights){scene.remove(m);highlights.delete(sq)}
   const legalSet=new Set(legal||[]),marks=new Set([...legalSet,...(selected?[selected]:[]),...(last?[last.from,last.to]:[])]);
   for(const sq of marks){const r=8-Number(sq[1]),c=sq.charCodeAt(0)-97;const mat=sq===selected?highlightMaterials.selected:(legalSet.has(sq)?(board[r][c]?highlightMaterials.capture:highlightMaterials.legal):highlightMaterials.last);const h=new THREE.Mesh(highlightGeo,mat);h.rotation.x=-Math.PI/2;const p=pos(sq,flipped);h.position.set(p.x,.17,p.z);scene.add(h);highlights.set(sq,h)}
-  if(flipped!==cameraFlipped){camera.position.set(flipped?-(isMobile?9.5:8.2):(isMobile?9.5:8.2),isMobile?12.5:11,flipped?-(isMobile?15.2:13.2):(isMobile?15.2:13.2));cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
+  if(flipped!==cameraFlipped){camera.position.set(flipped?-(isMobile?8.1:8.2):(isMobile?8.1:8.2),isMobile?10.5:11,flipped?-(isMobile?13:13.2):(isMobile?13:13.2));cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
  }
  let frame;function render(){frame=requestAnimationFrame(render);controls.update();renderer.render(scene,camera)}render();
- const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap))};const observer=new ResizeObserver(resize);observer.observe(container);resize();
+ const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;if(isMobile&&w>h){const horizontalFov=58*Math.PI/180;camera.fov=2*Math.atan(Math.tan(horizontalFov/2)/camera.aspect)*180/Math.PI}else camera.fov=39;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap))};const observer=new ResizeObserver(resize);observer.observe(container);resize();
  function setQuality(level){level=['high','balanced','low'].includes(level)?level:'high';pixelRatioCap=qualityCaps[level];renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap));renderer.shadowMap.enabled=level!=='low';const size=level==='high'?(isMobile?2048:3072):level==='balanced'?1536:1024;sun.shadow.map?.dispose();sun.shadow.map=null;sun.shadow.mapSize.set(size,size);sun.shadow.needsUpdate=true;resize();}
  return{update,setQuality,dispose(){cancelAnimationFrame(frame);observer.disconnect();controls.dispose();for(const m of pieces.values())disposePiece(m);pieces.clear();for(const m of highlights.values())scene.remove(m);highlights.clear();highlightGeo.dispose();Object.values(highlightMaterials).forEach(m=>m.dispose());renderer.dispose()}}
 }
