@@ -1,7 +1,7 @@
 {
-  "name": "ROYAL GAME KURDISTAN",
-  "short_name": "ROYAL GAME",
-  "description": "Chess, KonKan, Dominoes and Dama in one Kurdish game hub.",
+  "name": "ROYAL CHESS",
+  "short_name": "ROYAL CHESS",
+  "description": "ROYAL CHESS — Kurdish chess, dominoes and dama games.",
   "lang": "ku",
   "dir": "rtl",
   "start_url": "./",
