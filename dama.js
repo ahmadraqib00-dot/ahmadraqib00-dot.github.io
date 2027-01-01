@@ -134,7 +134,7 @@ function render(){
   if(selected&&selected[0]===r&&selected[1]===c)cell.classList.add('chosen');
   if(p){if(p.c===turn&&legal.some(m=>m.from[0]===r&&m.from[1]===c))cell.classList.add('dama-selectable');
    const piece=document.createElement('span');piece.className='dama-piece '+(p.c==='r'?'red-piece':'black-piece')+(p.k?' king-piece':'');
-   piece.textContent=p.k?'♛':'';if(lastMove&&lastMove.to[0]===r&&lastMove.to[1]===c)piece.classList.add('dama-piece-land');cell.append(piece)}
+   piece.innerHTML=p.k?'<span class="dama-coin-crown">♛</span>':'';if(lastMove&&lastMove.to[0]===r&&lastMove.to[1]===c)piece.classList.add('dama-piece-land');cell.append(piece)}
   if(selected&&legal.some(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]&&m.to[0]===r&&m.to[1]===c))cell.classList.add('dama-target');
   cell.onclick=()=>tap(r,c);root.append(cell);
  }
