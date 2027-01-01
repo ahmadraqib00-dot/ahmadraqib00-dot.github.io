@@ -40,6 +40,9 @@ html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
 html=html.replace('</head>','<link rel="stylesheet" href="./mobile.css"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
 html=html.replace('</body>','<script type="module" src="./mobile-shell.js"></script></body>');
 await fs.copyFile(path.join(mobile,'mobile.css'),path.join(out,'mobile.css'));
+await fs.mkdir(path.join(out,'assets'),{recursive:true});
+await fs.copyFile(path.join(mobile,'assets','royalchess-icon.svg'),path.join(out,'assets','royalchess-icon.svg'));
+html=html.replace('</head>','<link rel="icon" type="image/svg+xml" href="./assets/royalchess-icon.svg"><link rel="apple-touch-icon" href="./assets/royalchess-icon.svg"></head>');
 await fs.copyFile(path.join(mobile,'mobile-shell.js'),path.join(out,'mobile-shell.js'));
 await fs.writeFile(path.join(out,'index.html'),html);
 let app=await fs.readFile(path.join(root,'app.js'),'utf8');
