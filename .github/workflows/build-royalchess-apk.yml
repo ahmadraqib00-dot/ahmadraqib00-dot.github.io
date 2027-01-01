@@ -29,7 +29,9 @@ jobs:
           java-version: "17"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ""
 
       - name: Install Android SDK packages
         run: |
@@ -48,10 +50,11 @@ jobs:
         working-directory: android
         env:
           KEYSTORE_B64: ${{ secrets.ROYALCHESS_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ROYALCHESS_KEYSTORE_PASSWORD }}
         run: |
           printf '%s' "$KEYSTORE_B64" | base64 --decode > royalchess-upload-key.keystore
           chmod 600 royalchess-upload-key.keystore
-          keytool -list -keystore royalchess-upload-key.keystore -storepass "${{ secrets.ROYALCHESS_KEYSTORE_PASSWORD }}" -alias royalchess >/dev/null
+          keytool -list -keystore royalchess-upload-key.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess >/dev/null
 
       - name: Install Bubblewrap
         run: npm install --global @bubblewrap/cli
