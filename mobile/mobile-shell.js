@@ -3,10 +3,11 @@ async function bootRoyalMobile(){
   const card=$('accountPanel')?.querySelector('.account-card');
   if(card && !card.querySelector('.account-brand-panel')){
     const close=card.querySelector('.account-close');
+    card.querySelector('.account-crown')?.remove();
     const brand=document.createElement('div'); brand.className='account-brand-panel';
     brand.innerHTML='<div class="account-brand-crown"><span>♛</span></div><h2>ROYALCHESS KURDSTAN</h2><p>شانشینی شەترەنج<br>یاری بکە، پاڵەوان ببە</p><div class="brand-kurdish">بە ڕۆحی کوردستان</div><div class="flag-mini"><i></i><i></i><i></i></div>';
     const form=document.createElement('div'); form.className='account-form-panel';
-    const brandNodes=new Set([card.querySelector('.account-crown'),card.querySelector('small'),card.querySelector('h2'),card.querySelector('p:not(#accountStatus)'),card.querySelector('.account-profile-pick')].filter(Boolean));
+    const brandNodes=new Set([card.querySelector('.account-profile-pick')].filter(Boolean));
     const nodes=[...card.children];
     for(const node of nodes){if(node===close)continue;(brandNodes.has(node)?brand:form).append(node);}
     card.replaceChildren(...[close,brand,form].filter(Boolean));
