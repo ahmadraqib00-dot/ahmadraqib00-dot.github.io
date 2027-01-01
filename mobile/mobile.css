@@ -735,3 +735,5 @@ body.royal-mobile-ready #setup .online-panel button{min-height:38px;border-radiu
  body.royal-mobile-ready #setup:has(#matchmakingPanel:not(.hidden)) .times,
  body.royal-mobile-ready #setup:has(#matchmakingPanel:not(.hidden)) #start{display:none!important}
 }
+
+/* Native rebuild: expanded 3D room framing for common 6.1–6.8 inch phones. */
