@@ -5,6 +5,15 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true
 window.ROYAL_HAS_SESSION=async()=>{const {data:{session}}=await supabase.auth.getSession();return !!session?.user};
 window.ROYAL_REQUIRE_AUTH=async()=>{const {data:{session}}=await supabase.auth.getSession();if(session?.user)return true;const shop=document.getElementById('shopOpen');if(shop)shop.click();setTimeout(()=>{document.getElementById('royalAuth')?.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('authStatus').textContent='بۆ یاریکردن، سەرەتا بە Google یان ئیمەیڵ یان ژمارەی مۆبایل بچۆ ژوورەوە.';},120);return false};
 const $=id=>document.getElementById(id);
+async function royalGoogleSignIn(show){
+ const redirectTo='https://ahmadraqib00-dot.github.io/';
+ show('پەیوەندی بە Google دەکرێت...');
+ try{
+  const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo,queryParams:{prompt:'select_account'}}});
+  if(error)show('چوونەژوورەوە بە Google سەرکەوتوو نەبوو: '+error.message+'؛ ڕێکخستنی Google Provider و Redirect URL لە Supabase بپشکنە.');
+ }catch(e){show('هەڵەی پەیوەندی بە Google: '+(e?.message||'دووبارە هەوڵ بدە.'))}
+}
+
 const accountStatus=(s)=>{const el=$('accountStatus');if(el)el.textContent=s;status(s)};
 $('accountOpen')?.addEventListener('click',()=>{$('accountPanel')?.classList.remove('hidden');$('accountEmail')?.focus()});
 $('accountClose')?.addEventListener('click',()=>{$('accountPanel')?.classList.add('hidden')});
@@ -65,7 +74,7 @@ $('accountLogin')?.addEventListener('click',async()=>{
  window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:true}}));
  refresh();
 });
-$('accountGoogle')?.addEventListener('click',async()=>{accountStatus('دەچیتە Google...');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
+$('accountGoogle')?.addEventListener('click',()=>royalGoogleSignIn(accountStatus));
 $('accountApple')?.addEventListener('click',async()=>{accountStatus('دەچیتە Apple...');const {error}=await supabase.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
 
 const status=(s)=>{const el=$('authStatus');if(el)el.textContent=s};
@@ -125,7 +134,7 @@ async function refresh(){
  if(error){status('هەژمارەکەت پەیوەستە؛ بۆ دروستبوونی جزدان SQL ـی ROYAL GAME پێویستە.');balance('—');}
  else balance(data?.balance??0);
 }
-$('googleSignIn')?.addEventListener('click',async()=>{status('دەچیتە Google...');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)status(error.message)});
+$('googleSignIn')?.addEventListener('click',()=>royalGoogleSignIn(status));
 $('appleSignIn')?.addEventListener('click',async()=>{status('دەچیتە Apple...');const {error}=await supabase.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)status(error.message)});
 $('emailSignIn')?.addEventListener('click',async()=>{const email=$('authEmail').value.trim();if(!email){status('ئیمەیڵەکەت بنووسە.');return}status('کۆدی چوونەژوورەوە دەنێردرێت...');const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});status(error?error.message:'لینکی چوونەژوورەوە بۆ ئیمەیڵەکەت نێردرا.')});
 $('phoneSend')?.addEventListener('click',async()=>{const phone=$('authPhone').value.trim();if(!/^\+[1-9]\d{7,14}$/.test(phone)){status('ژمارەکە بە کۆدی وڵات بنووسە، وەک +964...');return}const {error}=await supabase.auth.signInWithOtp({phone});status(error?error.message:'کۆدی SMS نێردرا.')});
