@@ -3,15 +3,15 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/exampl
 
 export function initRoyalChess3D(container,onSquareClick){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x101821);
- const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(8.8,10.8,12.5);
+ const camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(7.4,9.6,10.6);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',precision:'highp'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  container.innerHTML='';container.style.display='block';container.style.position='relative';container.style.overflow='hidden';container.style.touchAction='none';renderer.domElement.style.cssText='display:block;width:100%;height:100%;min-height:280px;touch-action:none;';renderer.domElement.setAttribute('aria-label','Interactive 3D chessboard');container.appendChild(renderer.domElement);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.3,0);controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.enableRotate=false;controls.enableZoom=false;controls.minDistance=9;controls.maxDistance=17;controls.minPolarAngle=.45;controls.maxPolarAngle=1.25;
  scene.add(new THREE.HemisphereLight(0xffe8c8,0x27313b,2));
- const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
  const fill=new THREE.PointLight(0x9bbde0,38,24);fill.position.set(7,7,-6);scene.add(fill);
- function texture(base,grain){const c=document.createElement('canvas');c.width=c.height=2048;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);for(let i=0;i<1100;i++){const y=Math.random()*512;x.strokeStyle=grain+(0.018+Math.random()*.065)+')';x.lineWidth=.5+Math.random()*2.2;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(120,y+Math.random()*10-5,360,y+Math.random()*12-6,512,y+Math.random()*10-5);x.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+ function texture(base,grain){const c=document.createElement('canvas');c.width=c.height=2048;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,2048,2048);for(let i=0;i<1400;i++){const y=Math.random()*2048;x.strokeStyle=grain+(0.018+Math.random()*.065)+')';x.lineWidth=.5+Math.random()*2.2;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(480,y+Math.random()*24-12,1440,y+Math.random()*28-14,2048,y+Math.random()*24-12);x.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
  const walnut=new THREE.MeshPhysicalMaterial({map:texture('#684126','rgba(25,10,3,'),roughness:.28,clearcoat:.6});
  const ivoryTile=new THREE.MeshPhysicalMaterial({map:texture('#dfc18d','rgba(255,240,205,'),roughness:.35,clearcoat:.3});
  const darkTile=new THREE.MeshPhysicalMaterial({map:texture('#30241d','rgba(255,220,170,'),roughness:.27,clearcoat:.55,clearcoatRoughness:.2});
@@ -82,9 +82,9 @@ export function initRoyalChess3D(container,onSquareClick){
   for(const [sq,m] of highlights){scene.remove(m);highlights.delete(sq)}
   const marks=new Set([...(legal||[]),...(selected?[selected]:[]),...(last?[last.from,last.to]:[])]);
   for(const sq of marks){const r=8-Number(sq[1]),c=sq.charCodeAt(0)-97;let mat=sq===selected?new THREE.MeshBasicMaterial({color:0xf0c66f,transparent:true,opacity:.34,depthWrite:false}):(legal.includes(sq)?new THREE.MeshBasicMaterial({color:board[r][c]?0xe29a54:0x9ee0a9,transparent:true,opacity:.32,depthWrite:false}):new THREE.MeshBasicMaterial({color:0xf0c66f,transparent:true,opacity:.14,depthWrite:false}));const h=new THREE.Mesh(new THREE.PlaneGeometry(.94,.94),mat);h.rotation.x=-Math.PI/2;const p=pos(sq,flipped);h.position.set(p.x,.17,p.z);scene.add(h);highlights.set(sq,h)}
-  if(flipped!==cameraFlipped){camera.position.set(flipped?-8.8:8.8,10.8,flipped?-12.5:12.5);cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
+  if(flipped!==cameraFlipped){camera.position.set(flipped?-7.4:7.4,9.6,flipped?-10.6:10.6);cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
  }
  let frame;function render(){frame=requestAnimationFrame(render);controls.update();renderer.render(scene,camera)}render();
- const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5))};const observer=new ResizeObserver(resize);observer.observe(container);resize();
+ const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2))};const observer=new ResizeObserver(resize);observer.observe(container);resize();
  return{update,dispose(){cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.dispose()}}
 }
