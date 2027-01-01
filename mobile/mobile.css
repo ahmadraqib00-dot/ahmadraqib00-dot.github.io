@@ -492,3 +492,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
   min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
   touch-action:none!important}
 }
+
+/* Build trigger for the updated native 3D chess scene in ../chess3d.js. */
