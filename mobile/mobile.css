@@ -365,3 +365,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 /* Trigger native rebuild with final call cleanup and chess board styling. */
 
 /* Build revision: realistic walnut board and sculpted chess set 2027-01-01. */
+
+/* Build revision: board edge initialization fix for realistic set. */
