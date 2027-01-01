@@ -25,3 +25,16 @@ create index if not exists royal_friendships_addressee_idx on public.royal_frien
 alter table public.royal_friendships enable row level security;
 revoke all on public.royal_friendships from anon, authenticated;
 grant all on public.royal_friendships to service_role;
+
+create table if not exists public.royal_chess_invites (
+ id uuid primary key default gen_random_uuid(),
+ room_id uuid not null references public.royal_chess_rooms(id) on delete cascade,
+ sender_id uuid not null references auth.users(id) on delete cascade,
+ recipient_id uuid not null references auth.users(id) on delete cascade,
+ status text not null default 'pending' check (status in ('pending','accepted','declined')),
+ created_at timestamptz not null default now()
+);
+create index if not exists royal_chess_invites_recipient_idx on public.royal_chess_invites(recipient_id,status,created_at desc);
+alter table public.royal_chess_invites enable row level security;
+revoke all on public.royal_chess_invites from anon, authenticated;
+grant all on public.royal_chess_invites to service_role;
