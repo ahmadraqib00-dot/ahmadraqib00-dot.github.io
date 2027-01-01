@@ -5,6 +5,30 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 window.ROYAL_HAS_SESSION=async()=>{const {data:{session}}=await supabase.auth.getSession();return !!session?.user};
 window.ROYAL_REQUIRE_AUTH=async()=>{const {data:{session}}=await supabase.auth.getSession();if(session?.user)return true;const shop=document.getElementById('shopOpen');if(shop)shop.click();setTimeout(()=>{document.getElementById('royalAuth')?.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('authStatus').textContent='بۆ یاریکردن، سەرەتا بە Google یان ئیمەیڵ یان ژمارەی مۆبایل بچۆ ژوورەوە.';},120);return false};
 const $=id=>document.getElementById(id);
+const accountStatus=(s)=>{const el=$('accountStatus');if(el)el.textContent=s;status(s)};
+$('accountOpen')?.addEventListener('click',()=>{$('accountPanel')?.classList.remove('hidden');$('accountEmail')?.focus()});
+$('accountClose')?.addEventListener('click',()=>{$('accountPanel')?.classList.add('hidden')});
+$('accountCreate')?.addEventListener('click',async()=>{
+ const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
+ if(!email||!password){accountStatus('ئیمەیڵ و وشەی نهێنی پڕ بکەرەوە.');return}
+ if(password.length<6){accountStatus('وشەی نهێنی دەبێت لانیکەم ٦ پیت بێت.');return}
+ accountStatus('هەژمارەکەت دروست دەکرێت...');
+ const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+ if(error){accountStatus('هەڵە: '+error.message);return}
+ if(data.session){accountStatus('هەژمارەکەت دروست بوو و چوویتە ژوورەوە.');$('accountPanel').classList.add('hidden');setGameLock(false);refresh()}
+ else accountStatus('هەژمارەکەت دروست بوو. ئیمەیڵەکەت بپشکنە بۆ پشتڕاستکردنەوە، پاشان بچۆ ژوورەوە.');
+});
+$('accountLogin')?.addEventListener('click',async()=>{
+ const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
+ if(!email||!password){accountStatus('ئیمەیڵ و وشەی نهێنی بنووسە.');return}
+ accountStatus('چوونەژوورەوە...');
+ const {data,error}=await supabase.auth.signInWithPassword({email,password});
+ if(error){accountStatus('چوونەژوورەوە سەرکەوتوو نەبوو: '+error.message);return}
+ accountStatus('بە سەرکەوتوویی چوویتە ژوورەوە.');$('accountPanel').classList.add('hidden');setGameLock(false);refresh();
+});
+$('accountGoogle')?.addEventListener('click',async()=>{accountStatus('دەچیتە Google...');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
+$('accountApple')?.addEventListener('click',async()=>{accountStatus('دەچیتە Apple...');const {error}=await supabase.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
+
 const status=(s)=>{const el=$('authStatus');if(el)el.textContent=s};
 const balance=(n)=>{const el=document.querySelector('.coin-wallet strong');if(el)el.textContent=Number(n||0).toLocaleString('en-US')+' 🪙'};
 async function refresh(){
