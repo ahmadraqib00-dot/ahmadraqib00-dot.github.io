@@ -1091,3 +1091,9 @@ button:hover{border-color:#c51f35;color:#a51429}
 footer{background:#fff!important;color:#5d5960!important;border-top:1px solid #c51f3540!important}
 footer span:first-child{color:#a51429!important}
 @media(max-width:600px){.account-panel{align-items:flex-start!important}.account-card{margin:6px auto!important;max-height:calc(100dvh - 24px);padding:18px 15px!important}.forgot-password{font-size:13px!important}}
+
+
+/* Six-pip ivory domino tile */
+.domino-symbol{display:grid!important;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;gap:2px;width:42px!important;height:68px!important;padding:7px 6px!important;border:2px solid #a51b30!important;border-radius:8px!important;background:linear-gradient(145deg,#fff 0%,#f8e9eb 100%)!important;box-shadow:0 5px 14px #65111c25,inset 0 0 0 1px #fff!important}
+.domino-symbol i{display:block;width:7px;height:7px;border-radius:50%;background:#c51f35;box-shadow:0 1px 2px #600b18}
+@media(max-width:600px){.domino-symbol{width:29px!important;height:49px!important;padding:5px 4px!important;gap:1px}.domino-symbol i{width:5px;height:5px}}
