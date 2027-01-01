@@ -224,7 +224,7 @@ window.addEventListener('royal-friend-room',e=>{
  const status=$('friendsStatus');if(status)status.textContent='پەیوەندی بە یاری دەکرێت...';
  window.dispatchEvent(new CustomEvent('royal-start-friend-game',{detail:room}));
 });
-supabase.auth.onAuthStateChange((event,session)=>{setTimeout(refresh,0);if(event==='PASSWORD_RECOVERY'){$('accountPanel')?.classList.remove('hidden');$('recoveryBox')?.classList.remove('hidden');accountStatus('وشەی نهێنیی نوێ بنووسە و پاشەکەوتی بکە.');}else if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
+supabase.auth.onAuthStateChange((event,session)=>{setTimeout(refresh,0);if(session?.user&&window.ROYAL_VOICE_READY)window.ROYAL_VOICE_READY(session.user).catch(()=>{});if(event==='PASSWORD_RECOVERY'){$('accountPanel')?.classList.remove('hidden');$('recoveryBox')?.classList.remove('hidden');accountStatus('وشەی نهێنیی نوێ بنووسە و پاشەکەوتی بکە.');}else if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
 refresh();
 
 window.ROYAL_REFRESH=refresh;
@@ -300,6 +300,7 @@ function royalVoiceCleanup(message){
  if(royalVoiceAudio){royalVoiceAudio.pause();royalVoiceAudio.srcObject=null}
  const p=$('royalVoicePanel');if(p){$('royalVoiceStatus').textContent=message;$('royalVoiceControls').classList.add('hidden');$('royalVoiceIncomingActions').classList.add('hidden');}
 }
+window.ROYAL_VOICE_READY=async user=>{try{await royalVoiceEnsureChannel(user)}catch(e){console.warn('ROYAL voice signaling unavailable',e)}};
 window.ROYAL_VOICE_INVITE=async targetId=>{
  const {data:{user}}=await supabase.auth.getUser();
  if(!user)throw new Error('بۆ بانگهێشتکردنی دەنگی بچۆ ژوورەوە.');
