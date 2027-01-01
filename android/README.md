@@ -18,12 +18,13 @@ Requirements: Node.js 18+, Java 17, Android SDK command-line tools, and Bubblewr
    npm install --global @bubblewrap/cli
    ```
 2. Confirm the website manifest and icon are publicly available over HTTPS.
-3. Generate the Android project if it has not been generated yet:
+3. Copy the separately supplied `royalchess-upload-key.keystore` file into this folder. Its alias is `royalchess`. Keep the password privately; it is not stored in this repository.
+4. Generate the Android project if it has not been generated yet:
    ```bash
    bubblewrap init --manifest=https://ahmadraqib00-dot.github.io/manifest.webmanifest --directory=.
    ```
-   In the prompts, keep the fixed package ID above and use the existing icon. Generate a new upload keystore when asked, with a strong password that you keep privately and back up in at least two safe places.
-4. Build:
+   In the prompts, keep the fixed package ID above and use the existing icon and the supplied keystore. If the wizard regenerates `twa-manifest.json`, preserve the committed package ID, signing-key path/alias and fingerprint values.
+5. Build:
    ```bash
    bubblewrap build --manifest=./twa-manifest.json
    ```
@@ -31,16 +32,8 @@ Requirements: Node.js 18+, Java 17, Android SDK command-line tools, and Bubblewr
 
 **Never commit or send the keystore or its passwords.** The `.gitignore` in this folder excludes keystores and generated build output. Losing the keystore can prevent publishing updates under the same app identity.
 
-## Required Digital Asset Links step
-A TWA is only verified as full-screen when the website proves ownership of the Android app using Digital Asset Links. After creating the signing key, obtain its SHA-256 certificate fingerprint from Bubblewrap or Android signing tools. Generate an `assetlinks.json` entry with:
-- package name: `io.github.ahmadraqib00dot.royalchess`
-- relation: `delegate_permission/common.handle_all_urls`
-- sha256_cert_fingerprints: the real SHA-256 fingerprint of the release signing certificate
-
-Publish that exact JSON at:
-`https://ahmadraqib00-dot.github.io/.well-known/assetlinks.json`
-
-Do not publish a placeholder fingerprint. The APK can still open the website if verification fails, but it may fall back to a browser custom tab instead of a trusted full-screen activity.
+## Digital Asset Links
+The website now contains `/.well-known/assetlinks.json` for the supplied release keystore fingerprint. The Android package ID and fingerprint are also recorded in `twa-manifest.json`. Do not replace the keystore: if you sign with a different key, this verification file must be updated to that key's real SHA-256 fingerprint.
 
 ## Test before distribution
 - Install the signed APK on a real Android phone.
