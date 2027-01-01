@@ -19,7 +19,9 @@ function movesFor(r,c){
  const out=[];
  if(!p.k){
   const dr=p.c==='r'?-1:1,nr=r+dr;
+  // Ordinary pieces may move one square forward, left, or right if empty.
   if(inside(nr,c)&&!board[nr][c])out.push({from:[r,c],to:[nr,c],cap:null});
+  for(const dc of [-1,1])if(inside(r,c+dc)&&!board[r][c+dc])out.push({from:[r,c],to:[r,c+dc],cap:null});
   const cr=r+2*dr,mr=r+dr;
   if(inside(cr,c)&&board[mr][c]&&board[mr][c].c!==p.c&&!board[cr][c])
    out.push({from:[r,c],to:[cr,c],cap:[mr,c]});
