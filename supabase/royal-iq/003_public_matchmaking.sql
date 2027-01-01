@@ -88,6 +88,11 @@ grant execute on function public.royal_matchmake_chess(uuid) to service_role;
 revoke all on function public.royal_ack_chess_match(uuid,uuid) from public, anon, authenticated;
 grant execute on function public.royal_ack_chess_match(uuid,uuid) to service_role;
 
+-- Expired matchmaking tickets are safe to remove; game rooms remain intact.
+-- The RPC also expires stale queue entries during normal matchmaking.
+delete from public.royal_chess_queue where status='matched' and updated_at < now() - interval '30 seconds';
+delete from public.royal_chess_queue where status='waiting' and updated_at < now() - interval '15 seconds';
+
 create or replace function public.royal_cancel_chess_matchmaking(p_user_id uuid)
 returns boolean
 language plpgsql
