@@ -936,3 +936,63 @@
 .account-profile-pick input{display:none}
 .account-profile-pick small{color:#9eabb1;font-size:11px}
 #accountDisplayName{direction:rtl!important;text-align:right!important}
+
+/* ROYAL GAME — console-style home and horizontal game selector */
+.royal-header{height:76px;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,4vw,54px);gap:12px;background:linear-gradient(180deg,#111a20,#080c12);border-bottom:1px solid #d5ad6640}
+.royal-header .brand{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(12px,2vw,18px);letter-spacing:1.5px}
+.header-account,.header-shop{z-index:1;min-width:112px;padding:11px 15px;border:1px solid #caa45d77;border-radius:12px;font-size:13px;font-weight:700;background:linear-gradient(145deg,#1c2a2d,#101820);color:#f2d9a8}
+.header-account{margin-right:auto}
+.header-shop{margin-left:auto}
+.hero-actions{display:flex;justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.play-main{min-width:210px;font-size:17px;letter-spacing:1px;box-shadow:0 10px 30px #d4a95625}
+.settings-main{min-width:170px;padding:15px 20px;border:1px solid #b9955a;color:#f0d7a4;background:linear-gradient(145deg,#172720,#10171b);font-weight:700}
+.hero-help{margin-top:12px}
+#gamehub{padding:28px 0 60px;min-height:70vh}
+.hub-heading{position:relative;padding-top:12px}
+.games-back{position:absolute;right:0;top:8px;border-color:#b58c4d88;color:#e8cc98}
+.game-grid{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:10px 4px 24px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a9874d #101820;-webkit-overflow-scrolling:touch}
+.game-card{flex:0 0 calc((100% - 32px)/3);min-width:280px;scroll-snap-align:start;min-height:230px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:20px}
+.game-icon{width:74px;height:74px;flex-basis:74px;font-size:48px;border-radius:17px}
+.game-card-copy{width:100%}
+.game-card h3{font-size:18px}
+.quick-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-modes button{font-size:11px}
+@media(max-width:900px){.game-card{flex-basis:42%;min-width:260px}}
+@media(max-width:600px){
+ .royal-header{height:66px;padding:0 10px;gap:5px}
+ .royal-header .brand{font-size:10px;letter-spacing:.4px}
+ .header-account,.header-shop{min-width:0;padding:9px 9px;font-size:11px}
+ .header-account span,.header-shop span{display:none}
+ .hero{padding:22px 0}
+ .hero-actions{justify-content:center}
+ .play-main,.settings-main{width:min(100%,280px)}
+ .hero-help{width:100%}
+ .game-grid{gap:12px;margin-inline:-4vw;padding-inline:4vw}
+ .game-card{flex:0 0 84%;min-width:84%;min-height:225px}
+ .hub-heading{padding-top:46px}
+ .games-back{top:0}
+}
+.settings-overlay{position:fixed;z-index:11000;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#05090eeb;backdrop-filter:blur(9px)}
+.settings-overlay.hidden{display:none!important}
+.settings-card{position:relative;width:min(470px,100%);padding:28px 22px;background:linear-gradient(145deg,#1b2b30,#0b141c);border:1px solid #d9b36c;border-radius:20px;box-shadow:0 22px 80px #000c}
+.settings-close{position:absolute;left:12px;top:12px}
+.settings-crown{text-align:center;color:#edcf98;font-size:38px}
+.settings-card>small{display:block;text-align:center;color:#d9b36c;letter-spacing:2px}
+.settings-card h2{text-align:center;color:#f2d9a8;font:700 27px Amiri,serif;margin:7px 0 20px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid #ffffff16}
+.setting-row>div{display:grid;gap:4px}
+.setting-row b{color:#f1dfbd;font-size:14px}
+.setting-row small{color:#9eabb1;font-size:11px}
+.setting-row select{min-width:110px;padding:9px}
+.setting-note{color:#d9b36c;font-size:12px}
+.settings-done{width:100%;margin-top:20px}
+.switch-control{position:relative;width:48px;height:27px;flex:0 0 48px}
+.switch-control input{opacity:0;width:0;height:0}
+.switch-control span{position:absolute;inset:0;border-radius:20px;background:#34414a;cursor:pointer;transition:.2s}
+.switch-control span:before{content:'';position:absolute;width:19px;height:19px;left:4px;top:4px;background:#f2eadb;border-radius:50%;transition:.2s}
+.switch-control input:checked+span{background:#9a7841}
+.switch-control input:checked+span:before{transform:translateX(21px)}
+body[data-graphics="low"] .art .ring{box-shadow:none}
+body[data-graphics="low"] .queen{animation:none;text-shadow:none}
+body[data-graphics="balanced"] .queen{animation-duration:7s}
+body[data-graphics="low"] .account-panel,body[data-graphics="low"] .settings-overlay{backdrop-filter:none}
