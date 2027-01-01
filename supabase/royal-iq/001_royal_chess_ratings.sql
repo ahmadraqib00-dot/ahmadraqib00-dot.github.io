@@ -77,3 +77,28 @@ order by rating desc, games_played desc
 limit 100;
 
 grant select on public.royal_chess_leaderboard to anon, authenticated;
+
+-- Keep leaderboard names aligned with the account's public display name.
+create or replace function public.royal_sync_chess_rating_name()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  update public.royal_chess_ratings
+  set display_name = coalesce(
+    nullif(new.raw_user_meta_data ->> 'display_name', ''),
+    nullif(new.raw_user_meta_data ->> 'full_name', ''),
+    display_name
+  ),
+  updated_at = now()
+  where user_id = new.id;
+  return new;
+end;
+$$;
+
+drop trigger if exists royal_sync_chess_rating_name_on_profile_update on auth.users;
+create trigger royal_sync_chess_rating_name_on_profile_update
+  after update of raw_user_meta_data on auth.users
+  for each row execute function public.royal_sync_chess_rating_name();
