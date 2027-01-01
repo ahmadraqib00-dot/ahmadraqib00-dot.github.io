@@ -36,14 +36,19 @@ html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<script type="module" src="\.\/app\.js[^>]*><\/script>/,'<script type="module" src="./peer.bundle.js"></script><script type="module" src="./app.bundle.js"></script>')
  .replace(/<script type="module" src="\.\/auth\.js[^>]*><\/script>/,'<script type="module" src="./bridge.bundle.js"></script><script type="module" src="./auth.bundle.js"></script>')
  .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="ROYALCHESS — ئەپی سەربەخۆی شەترەنجی ئۆنلاین">')
- .replace(/<title>[^<]*<\/title>/,'<title>ROYALCHESS | شەترەنجی پاشایان</title>');
-html=html.replace('</head>','<style>.ad-home{display:none!important}</style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
+ .replace(/<title>[^<]*<\/title>/,'<title>ROYALCHESS KURDSTAN</title>');
+html=html.replace('</head>','<link rel="stylesheet" href="./mobile.css"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
+html=html.replace('</body>','<script type="module" src="./mobile-shell.js"></script></body>');
+await fs.copyFile(path.join(mobile,'mobile.css'),path.join(out,'mobile.css'));
+await fs.copyFile(path.join(mobile,'mobile-shell.js'),path.join(out,'mobile-shell.js'));
 await fs.writeFile(path.join(out,'index.html'),html);
 let app=await fs.readFile(path.join(root,'app.js'),'utf8');
 app=app.replace("https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js","chess.js");
+app=app.replace("if(!window.royalChess3D)window.royalChess3D=initRoyalChess3D($('board'),tap);","if(!window.royalChess3D)window.royalChess3D=initRoyalChess3D($('board'),tap);window.royalChess3D.setQuality?.($('graphicsQuality')?.value||'high');");
 await fs.writeFile(path.join(mobile,'app.mobile.entry.js'),app);
 let chess3d=await fs.readFile(path.join(root,'chess3d.js'),'utf8');
 chess3d=chess3d.replace("https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/controls/OrbitControls.js","three/addons/controls/OrbitControls.js");
+chess3d=chess3d.replace('return{update,dispose(){cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.dispose()}}','return{update,setQuality(level){const dpr=window.devicePixelRatio||1;const ratio=level===\'low\'?Math.min(dpr,1):level===\'balanced\'?Math.min(dpr,1.45):Math.min(dpr,2.15);renderer.setPixelRatio(ratio);renderer.shadowMap.enabled=level!==\'low\';renderer.shadowMap.type=level===\'high\'?THREE.PCFSoftShadowMap:THREE.BasicShadowMap;renderer.setSize(Math.max(280,container.clientWidth||320),Math.max(280,container.clientHeight||container.clientWidth||320),false)},dispose(){cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.dispose()}}');
 await fs.writeFile(path.join(mobile,'chess3d.js'),chess3d);
 let auth=await fs.readFile(path.join(root,'auth.js'),'utf8');
 auth=auth.replace("https://esm.sh/@supabase/supabase-js@2","@supabase/supabase-js")
