@@ -4,7 +4,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/exampl
 export function initRoyalChess3D(container,onSquareClick){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x29262a);
  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||Math.min(innerWidth,innerHeight)<700;
- const camera=new THREE.PerspectiveCamera(isMobile?35:29,1,.1,100);camera.position.set(7.4,9.8,11.4);
+ const camera=new THREE.PerspectiveCamera(isMobile?35:29,1,.1,100);camera.position.set(isMobile?8.25:7.4,isMobile?10.9:9.8,isMobile?12.7:11.4);
  const qualityCaps={high:isMobile?2.25:2.75,balanced:isMobile?1.75:2,low:isMobile?1.2:1.5};let pixelRatioCap=qualityCaps.high;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',precision:'highp'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
@@ -24,16 +24,16 @@ export function initRoyalChess3D(container,onSquareClick){
  const wallMat=new THREE.MeshStandardMaterial({color:0x514a43,roughness:.92});
  const panelMat=new THREE.MeshStandardMaterial({color:0x302a28,roughness:.78});
  const roomTrim=new THREE.MeshStandardMaterial({color:0x806344,metalness:.28,roughness:.42});
- const backWall=new THREE.Mesh(new THREE.PlaneGeometry(18,14),wallMat);backWall.position.set(0,3.48,-8.6);backWall.receiveShadow=true;scene.add(backWall);
- const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(15,14),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-8.6,3.48,-1.1);leftWall.receiveShadow=true;scene.add(leftWall);
- const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(15,14),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(8.6,3.48,-1.1);rightWall.receiveShadow=true;scene.add(rightWall);
- const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(17.2,4.2),panelMat);backPanel.position.set(0,-1.35,-8.53);scene.add(backPanel);
- const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(15,4.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-8.53,-1.35,-1.1);scene.add(leftPanel);
- const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(15,4.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(8.53,-1.35,-1.1);scene.add(rightPanel);
- const backRail=new THREE.Mesh(new THREE.BoxGeometry(17.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-8.48);scene.add(backRail);
- for(const x of [-8.48,8.48]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,15),roomTrim);sideRail.position.set(x,-2.62,-1.1);scene.add(sideRail)}
+ const backWall=new THREE.Mesh(new THREE.PlaneGeometry(23,15),wallMat);backWall.position.set(0,3.98,-11.1);backWall.receiveShadow=true;scene.add(backWall);
+ const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(19,15),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-11.1,3.98,-1.1);leftWall.receiveShadow=true;scene.add(leftWall);
+ const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(19,15),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(11.1,3.98,-1.1);rightWall.receiveShadow=true;scene.add(rightWall);
+ const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(22.2,4.2),panelMat);backPanel.position.set(0,-1.35,-11.03);scene.add(backPanel);
+ const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(19,4.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-11.03,-1.35,-1.1);scene.add(leftPanel);
+ const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(19,4.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(11.03,-1.35,-1.1);scene.add(rightPanel);
+ const backRail=new THREE.Mesh(new THREE.BoxGeometry(22.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-10.98);scene.add(backRail);
+ for(const x of [-10.98,10.98]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,19),roomTrim);sideRail.position.set(x,-2.62,-1.1);scene.add(sideRail)}
  const sconceMat=new THREE.MeshStandardMaterial({color:0xd2a76c,emissive:0x9c5f24,emissiveIntensity:.65,roughness:.35});
- for(const x of [-7.35,7.35]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),sconceMat);sconce.position.set(x,2.5,-8.35);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,18,8);glow.position.set(x,2.5,-7.65);scene.add(glow)}
+ for(const x of [-9.7,9.7]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),sconceMat);sconce.position.set(x,2.95,-10.85);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,18,8);glow.position.set(x,2.95,-10.15);scene.add(glow)}
 
  // A solid, premium table beneath the existing chessboard; the board design itself stays untouched.
  const tableTopMat=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.055,roughness:.28,clearcoat:.5,clearcoatRoughness:.2});
@@ -120,7 +120,7 @@ export function initRoyalChess3D(container,onSquareClick){
   for(const [sq,m] of highlights){scene.remove(m);highlights.delete(sq)}
   const legalSet=new Set(legal||[]),marks=new Set([...legalSet,...(selected?[selected]:[]),...(last?[last.from,last.to]:[])]);
   for(const sq of marks){const r=8-Number(sq[1]),c=sq.charCodeAt(0)-97;const mat=sq===selected?highlightMaterials.selected:(legalSet.has(sq)?(board[r][c]?highlightMaterials.capture:highlightMaterials.legal):highlightMaterials.last);const h=new THREE.Mesh(highlightGeo,mat);h.rotation.x=-Math.PI/2;const p=pos(sq,flipped);h.position.set(p.x,.17,p.z);scene.add(h);highlights.set(sq,h)}
-  if(flipped!==cameraFlipped){camera.position.set(flipped?-7.4:7.4,9.8,flipped?-11.4:11.4);cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
+  if(flipped!==cameraFlipped){camera.position.set(flipped?-(isMobile?8.25:7.4):(isMobile?8.25:7.4),isMobile?10.9:9.8,flipped?-(isMobile?12.7:11.4):(isMobile?12.7:11.4));cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
  }
  let frame;function render(){frame=requestAnimationFrame(render);controls.update();renderer.render(scene,camera)}render();
  const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap))};const observer=new ResizeObserver(resize);observer.observe(container);resize();
