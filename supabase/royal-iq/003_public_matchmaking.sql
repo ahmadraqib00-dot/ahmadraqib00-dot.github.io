@@ -43,7 +43,7 @@ begin
 
   insert into public.royal_chess_queue(user_id,status,room_id,created_at,updated_at)
   values(p_user_id,'waiting',null,now(),now())
-  on conflict(user_id) do update set status='waiting',room_id=null,created_at=now(),updated_at=now();
+  on conflict(user_id) do nothing;
 
   select * into opponent
   from public.royal_chess_queue
