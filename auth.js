@@ -40,6 +40,7 @@ $('accountCreate')?.addEventListener('click',async()=>{
  const displayName=$('accountDisplayName').value.trim();
  const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:displayName?{display_name:displayName}:{}}});
  if(error){accountStatus('هەڵە: '+error.message);return}
+ if(data.user&&!data.session&&Array.isArray(data.user.identities)&&data.user.identities.length===0){accountStatus('ئەم ئیمەیڵە پێشتر هەژماری هەیە. هەژمارێکی تر دروست مەکە؛ هەمان ئیمەیڵ و وشەی نهێنی بنووسە و دوگمەی «چوونەژوورەوە» دابگرە.');return}
  if(data.session&&data.user){
   try{await saveAccountPhoto(data.user)}catch(e){accountStatus(e.message);return}
   accountStatus('هەژمارەکەت دروست بوو؛ وێنە و زانیارییەکان پاشەکەوت کران.');
