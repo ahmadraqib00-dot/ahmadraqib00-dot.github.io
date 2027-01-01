@@ -69,7 +69,7 @@ $('accountGoogle')?.addEventListener('click',async()=>{accountStatus('دەچیت
 $('accountApple')?.addEventListener('click',async()=>{accountStatus('دەچیتە Apple...');const {error}=await supabase.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
 
 const status=(s)=>{const el=$('authStatus');if(el)el.textContent=s};
-const balance=(n)=>{const el=document.querySelector('.coin-wallet strong');if(el)el.textContent=Number(n||0).toLocaleString('en-US')+' 🪙'};
+const balance=(n)=>{const value=Number.isFinite(Number(n))?Number(n).toLocaleString('en-US')+' 🪙':'—';const el=document.querySelector('.coin-wallet strong');if(el)el.textContent=value;const head=document.getElementById('headerCoinBalance');if(head)head.textContent=value};
 async function refresh(){
  const {data:{session}}=await supabase.auth.getSession();
  const box=$('royalAuth'); if(!box)return;
