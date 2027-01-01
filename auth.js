@@ -8,6 +8,8 @@ const $=id=>document.getElementById(id);
 const accountStatus=(s)=>{const el=$('accountStatus');if(el)el.textContent=s;status(s)};
 $('accountOpen')?.addEventListener('click',()=>{$('accountPanel')?.classList.remove('hidden');$('accountEmail')?.focus()});
 $('accountClose')?.addEventListener('click',()=>{$('accountPanel')?.classList.add('hidden')});
+$('forgotPassword')?.addEventListener('click',async()=>{const email=$('accountEmail')?.value.trim();if(!email){accountStatus('سەرەتا ئیمەیڵەکەت بنووسە، پاشان دوگمەی بیرچوونەوە دابگرە.');$('accountEmail')?.focus();return}accountStatus('لینکی گۆڕینی وشەی نهێنی دەنێردرێت...');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});accountStatus(error?'ناردنی لینک سەرکەوتوو نەبوو: '+error.message:'ئەگەر ئەم ئیمەیڵە هەژماری هەبێت، لینکی گۆڕینی وشەی نهێنی بۆی نێردرا. inbox و spam بپشکنە.');});
+$('saveNewPassword')?.addEventListener('click',async()=>{const password=$('newAccountPassword')?.value||'';if(password.length<6){accountStatus('وشەی نهێنیی نوێ دەبێت لانیکەم ٦ پیت بێت.');return}accountStatus('وشەی نهێنی نوێ پاشەکەوت دەکرێت...');const {error}=await supabase.auth.updateUser({password});if(error){accountStatus('گۆڕینی وشەی نهێنی سەرکەوتوو نەبوو: '+error.message);return}$('newAccountPassword').value='';$('recoveryBox')?.classList.add('hidden');accountStatus('وشەی نهێنیی نوێت بە سەرکەوتوویی پاشەکەوت کرا. ئێستا دەتوانیت بەو وشەیە بچیتە ژوورەوە.');});
 async function saveAccountPhoto(user){
  const file=$('accountPhoto')?.files?.[0];
  const displayName=$('accountDisplayName')?.value.trim();
@@ -113,5 +115,5 @@ $('saveProfile')?.addEventListener('click',async()=>{
  status('پڕۆفایلەکەت پاشەکەوت کرا.');$('profilePhoto').value='';
 });
 
-supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(refresh,0);if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
+supabase.auth.onAuthStateChange((event,session)=>{setTimeout(refresh,0);if(event==='PASSWORD_RECOVERY'){$('accountPanel')?.classList.remove('hidden');$('recoveryBox')?.classList.remove('hidden');accountStatus('وشەی نهێنیی نوێ بنووسە و پاشەکەوتی بکە.');}else if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
 refresh();
