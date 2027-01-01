@@ -26,7 +26,6 @@ html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<script[^>]+dama\.js[^>]*><\/script>/gi,'')
  .replace(/<script>\s*\(adsbygoogle[\s\S]*?<\/script>/gi,'')
  .replace(/<section id="damaScreen"[\s\S]*?<\/section>/i,'')
- .replace(/<section class="ad-home"[\s\S]*?<\/section>/i,'')
  .replace(/<article class="game-card">[\s\S]*?ROYAL DOMINOS[\s\S]*?<\/article>/i,'')
  .replace(/<article class="game-card dama-card">[\s\S]*?<\/article>/i,'')
  .replace(/<article class="orbit-game orbit-domino">[\s\S]*?<\/article>/i,'')
@@ -38,7 +37,7 @@ html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<script type="module" src="\.\/auth\.js[^>]*><\/script>/,'<script type="module" src="./bridge.bundle.js"></script><script type="module" src="./auth.bundle.js"></script>')
  .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="ROYALCHESS — ئەپی سەربەخۆی شەترەنجی ئۆنلاین">')
  .replace(/<title>[^<]*<\/title>/,'<title>ROYALCHESS | شەترەنجی پاشایان</title>');
-html=html.replace('</head>','<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
+html=html.replace('</head>','<style>.ad-home{display:none!important}</style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
 await fs.writeFile(path.join(out,'index.html'),html);
 let app=await fs.readFile(path.join(root,'app.js'),'utf8');
 app=app.replace("https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js","chess.js");
