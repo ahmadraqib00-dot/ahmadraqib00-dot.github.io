@@ -71,7 +71,7 @@ jobs:
           if 'royalchess://auth/callback' not in s:
               s=s[:end+1]+'''\n            <intent-filter android:autoVerify="false">\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="royalchess" android:host="auth" android:path="/callback" />\n            </intent-filter>'''+s[end+1:]
           if 'android:screenOrientation=' not in activity:
-              s=s.replace('<activity', '<activity android:screenOrientation="landscape"', 1)
+              s=s.replace('<activity', '<activity android:screenOrientation="unspecified"', 1)
           p.write_text(s)
           # Native immersive mode hides Android status and navigation bars.
           java_dir=Path('android/app/src/main/java/io/github/ahmadraqib00dot/royalchess')
