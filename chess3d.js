@@ -56,7 +56,8 @@ export function initRoyalChess3D(container,onSquareClick){
  function moveAnim(mesh,target){const from=mesh.position.clone(),start=performance.now(),duration=260;function tick(now){const t=Math.min(1,(now-start)/duration),ease=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;mesh.position.x=THREE.MathUtils.lerp(from.x,target.x,ease);mesh.position.z=THREE.MathUtils.lerp(from.z,target.z,ease);mesh.position.y=.16+Math.sin(Math.PI*t)*.42;if(t<1)requestAnimationFrame(tick);else mesh.position.copy(target)}requestAnimationFrame(tick)}
  function update(board,selected,legal,last,flip){
   flipped=!!flip;const key=last?last.from+'-'+last.to:'';
-  const justMoved=!!(key&&key!==lastKey);\n  if(justMoved){const moving=pieces.get(last.from),captured=pieces.get(last.to);if(captured){scene.remove(captured);pieces.delete(last.to)}if(moving){pieces.delete(last.from);pieces.set(last.to,moving);moveAnim(moving,pos(last.to,flipped))}sound(!!captured)}
+  const justMoved=!!(key&&key!==lastKey);
+  if(justMoved){const moving=pieces.get(last.from),captured=pieces.get(last.to);if(captured){scene.remove(captured);pieces.delete(last.to)}if(moving){pieces.delete(last.from);pieces.set(last.to,moving);moveAnim(moving,pos(last.to,flipped))}sound(!!captured)}
   lastKey=key;const present=new Set();
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=board[r][c];if(!p)continue;const sq=String.fromCharCode(97+c)+(8-r);present.add(sq);let m=pieces.get(sq);if(m&&(m.userData.type!==p.type||m.userData.color!==p.color)){scene.remove(m);pieces.delete(sq);m=null}if(!m){m=makePiece(p.type,p.color);m.position.copy(pos(sq,flipped));scene.add(m);pieces.set(sq,m)}else if(!(justMoved&&last&&sq===last.to))m.position.copy(pos(sq,flipped))}
   for(const [sq,m] of [...pieces])if(!present.has(sq)){scene.remove(m);pieces.delete(sq)}
