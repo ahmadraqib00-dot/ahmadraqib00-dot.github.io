@@ -85,6 +85,6 @@ export function initRoyalChess3D(container,onSquareClick){
   if(flipped!==cameraFlipped){camera.position.set(flipped?-8.8:8.8,10.8,flipped?-12.5:12.5);cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
  }
  let frame;function render(){frame=requestAnimationFrame(render);controls.update();renderer.render(scene,camera)}render();
- const resize=()=>{const w=Math.max(280,container.clientWidth||320),h=Math.max(280,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};const observer=new ResizeObserver(resize);observer.observe(container);resize();
+ const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};const observer=new ResizeObserver(resize);observer.observe(container);resize();
  return{update,dispose(){cancelAnimationFrame(frame);observer.disconnect();controls.dispose();renderer.dispose()}}
 }
