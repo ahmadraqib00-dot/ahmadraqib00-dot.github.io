@@ -35,7 +35,7 @@ async function checkRandomMatch(){
   if(result.status==='matched'&&result.room_id){
    const state=await onlineRequest({action:'state',room_id:result.room_id});
    const room=state?.room;
-   if(room?.status!=='active'||!room?.white_player||!room?.black_player||!['w','b'].includes(state.color)){
+   if(room?.status!=='active'||!room?.white_player||!room?.black_player||room.white_player===room.black_player||!['w','b'].includes(state.color)){
     await onlineRequest({action:'match_ack',room_id:result.room_id}).catch(()=>{});
     matchmakingStatus('هاوبەشی چالاک نەدۆزرایەوە؛ بەردەوامین لە گەڕان بەدوای یاریزانێکی ڕاستەقینە...');
     return;
@@ -43,7 +43,7 @@ async function checkRandomMatch(){
    if(matchmakingPoll)clearInterval(matchmakingPoll);matchmakingPoll=null;
    await onlineRequest({action:'match_ack',room_id:result.room_id}).catch(()=>{});
    onlineRoomId=result.room_id;onlineColor=state.color;mode='online';
-   matchmakingStatus('یاریزان دۆزرایەوە؛ یاری دەست پێدەکات.');
+   matchmakingStatus('دوو یاریزان لە سێرڤەر پشتڕاست کرانەوە؛ یاری دەست پێدەکات.');
    beginOnline(state.color);startOnlinePolling();return;
   }
   matchmakingStatus('لە ڕیزی چاوەڕوانیدایت؛ بەدوای یاریزانێکی تر دەگەڕێین...');
