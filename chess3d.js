@@ -22,7 +22,7 @@ export function initRoyalChess3D(container,onSquareClick){
  const lowerBand=new THREE.Mesh(new THREE.BoxGeometry(8.84,.055,8.84),gold);lowerBand.position.y=-.405;lowerBand.castShadow=true;scene.add(lowerBand);
  const trim=new THREE.Mesh(new THREE.BoxGeometry(8.86,.07,8.86),gold);trim.position.y=-.045;trim.castShadow=true;scene.add(trim);
  const surface=new THREE.Mesh(new THREE.BoxGeometry(8.55,.1,8.55),walnut);surface.position.y=.015;surface.castShadow=true;surface.receiveShadow=true;scene.add(surface);
- const edgeBead=new THREE.Mesh(new THREE.BoxGeometry(8.68,.025,8.68),frameWood);edgeBead.position.y=.065;scene.add(edgeBead);
+ const edgeBead=new THREE.Mesh(new THREE.BoxGeometry(8.68,.025,8.68),walnut);edgeBead.position.y=.065;scene.add(edgeBead);
  const frameWood=new THREE.MeshPhysicalMaterial({map:texture('#3b2416','rgba(230,175,100,'),roughness:.24,clearcoat:.72,clearcoatRoughness:.18});
  const frameGold=new THREE.MeshStandardMaterial({color:0xe0bd78,metalness:.88,roughness:.2});
  const boardFrame=new THREE.Group();
