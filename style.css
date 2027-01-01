@@ -996,3 +996,6 @@ body[data-graphics="low"] .art .ring{box-shadow:none}
 body[data-graphics="low"] .queen{animation:none;text-shadow:none}
 body[data-graphics="balanced"] .queen{animation-duration:7s}
 body[data-graphics="low"] .account-panel,body[data-graphics="low"] .settings-overlay{backdrop-filter:none}
+
+/* Password recovery */
+.forgot-password{width:100%;margin-top:10px;background:transparent!important;border:0!important;color:#e8c98e!important;text-decoration:underline;font-size:12px;padding:8px!important}.recovery-box{margin-top:14px;padding:14px;border:1px solid #d9b36c88;border-radius:12px;background:#080f16;text-align:right}.recovery-box label{display:block;color:#e6d3ad;font-size:13px;margin:0 0 7px}.recovery-box input{width:100%;margin-bottom:10px}.recovery-box button{width:100%}
