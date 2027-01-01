@@ -415,3 +415,24 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
  #game #board,#game #board canvas{touch-action:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-tap-highlight-color:transparent!important}
  body.royal-mobile-ready:has(#game:not(.hidden)){overscroll-behavior:none!important}
 }
+
+/* Final native immersive layout: full-screen WebGL scene; square chess geometry stays undistorted. */
+@media(max-width:900px){
+ html,body{width:100%;min-width:0;overscroll-behavior:none}
+ body.royal-mobile-ready:has(#game:not(.hidden)){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ body.royal-mobile-ready:has(#game:not(.hidden)) main{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden){position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;display:block!important}
+ #game .gamehead{position:absolute!important;inset:0 0 auto!important;width:100%!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;z-index:30!important;pointer-events:none!important}
+ #game .gamehead #exit{position:absolute!important;top:12px!important;right:12px!important;z-index:31!important;pointer-events:auto!important}
+ #game .gamehead #flip{display:none!important}
+ #game .layout{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;display:block!important;overflow:hidden!important}
+ #game .playarea{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;display:block!important;overflow:hidden!important;background:#080f0d!important}
+ #game #board{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;aspect-ratio:auto!important;box-shadow:none!important;flex:none!important;background:#080f0d!important}
+ #game #board canvas{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;touch-action:none!important}
+ #game .playarea>.player{position:absolute!important;z-index:25!important;left:12px!important;right:12px!important;width:auto!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:5px 10px!important;border:1px solid #c8a45f77!important;border-radius:9px!important;background:#07130fdb!important;font-size:11px!important}
+ #game .playarea>.player:first-child{top:12px!important}
+ #game .playarea>.player:last-of-type{bottom:54px!important}
+ #game .playarea>.actions{position:absolute!important;z-index:26!important;left:50%!important;bottom:12px!important;transform:translateX(-50%)!important;display:flex!important;gap:6px!important;width:max-content!important}
+ #game .layout>aside{position:absolute!important;z-index:27!important;right:8px!important;bottom:12px!important;left:auto!important;transform:none!important;opacity:.92!important}
+ #game #status{position:absolute!important;z-index:28!important;top:52px!important;left:12px!important;right:12px!important;width:auto!important;text-align:center!important;pointer-events:none!important}
+}
