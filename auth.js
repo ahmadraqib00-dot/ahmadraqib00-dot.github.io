@@ -101,10 +101,11 @@ async function loadRoyalIq(user){
   const list=$('royalIqLeaderboard');if(list){list.replaceChildren();const li=document.createElement('li');li.textContent='لیستی یاریزانان دوای دامەزراندنی بنکەدراوە دەردەکەوێت.';list.append(li)}
  }
 }
+const ROYAL_ONLINE_FUNCTION='clever-handler';
 window.ROYAL_ONLINE_REQUEST=async(payload)=>{
  const {data:{session}}=await supabase.auth.getSession();
  if(!session?.access_token)throw new Error('بۆ یاری ئۆنلاین بچۆ ژوورەوە.');
- const {data,error}=await supabase.functions.invoke('clever-handler',{body:payload});
+ const {data,error}=await supabase.functions.invoke(ROYAL_ONLINE_FUNCTION,{body:payload});
  if(error)throw new Error(error.message||'پەیوەندی بە سێرڤەر سەرکەوتوو نەبوو.');
  if(data?.error)throw new Error(data.error);
  return data;
