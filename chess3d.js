@@ -24,16 +24,16 @@ export function initRoyalChess3D(container,onSquareClick){
  const wallMat=new THREE.MeshStandardMaterial({color:0x343239,roughness:.92});
  const panelMat=new THREE.MeshStandardMaterial({color:0x242329,roughness:.78});
  const roomTrim=new THREE.MeshStandardMaterial({color:0x806344,metalness:.28,roughness:.42});
- const backWall=new THREE.Mesh(new THREE.PlaneGeometry(30,14),wallMat);backWall.position.set(0,3.48,-10.2);backWall.receiveShadow=true;scene.add(backWall);
- const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(30,14),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-10.2,3.48,0);leftWall.receiveShadow=true;scene.add(leftWall);
- const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(30,14),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(10.2,3.48,0);rightWall.receiveShadow=true;scene.add(rightWall);
- const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(26,4.2),panelMat);backPanel.position.set(0,-1.35,-10.13);scene.add(backPanel);
- const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(26,4.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-10.13,-1.35,0);scene.add(leftPanel);
- const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(26,4.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(10.13,-1.35,0);scene.add(rightPanel);
- const backRail=new THREE.Mesh(new THREE.BoxGeometry(29.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-10.08);scene.add(backRail);
- for(const x of [-10.08,10.08]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,29.2),roomTrim);sideRail.position.set(x,-2.62,0);scene.add(sideRail)}
+ const backWall=new THREE.Mesh(new THREE.PlaneGeometry(18,14),wallMat);backWall.position.set(0,3.48,-8.6);backWall.receiveShadow=true;scene.add(backWall);
+ const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(15,14),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-8.6,3.48,-1.1);leftWall.receiveShadow=true;scene.add(leftWall);
+ const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(15,14),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(8.6,3.48,-1.1);rightWall.receiveShadow=true;scene.add(rightWall);
+ const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(17.2,4.2),panelMat);backPanel.position.set(0,-1.35,-8.53);scene.add(backPanel);
+ const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(15,4.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-8.53,-1.35,-1.1);scene.add(leftPanel);
+ const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(15,4.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(8.53,-1.35,-1.1);scene.add(rightPanel);
+ const backRail=new THREE.Mesh(new THREE.BoxGeometry(17.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-8.48);scene.add(backRail);
+ for(const x of [-8.48,8.48]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,15),roomTrim);sideRail.position.set(x,-2.62,-1.1);scene.add(sideRail)}
  const sconceMat=new THREE.MeshStandardMaterial({color:0xd2a76c,emissive:0x9c5f24,emissiveIntensity:.65,roughness:.35});
- for(const x of [-8.8,8.8]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),sconceMat);sconce.position.set(x,2.5,-9.95);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,18,8);glow.position.set(x,2.5,-9.25);scene.add(glow)}
+ for(const x of [-7.35,7.35]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),sconceMat);sconce.position.set(x,2.5,-8.35);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,18,8);glow.position.set(x,2.5,-7.65);scene.add(glow)}
 
  // A solid, premium table beneath the existing chessboard; the board design itself stays untouched.
  const tableTopMat=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.055,roughness:.28,clearcoat:.5,clearcoatRoughness:.2});
