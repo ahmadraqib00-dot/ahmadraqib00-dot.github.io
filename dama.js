@@ -132,7 +132,7 @@ function render(){
   if(selected&&selected[0]===r&&selected[1]===c)cell.classList.add('chosen');
   if(p){if(p.c===turn&&legal.some(m=>m.from[0]===r&&m.from[1]===c))cell.classList.add('dama-selectable');
    const piece=document.createElement('span');piece.className='dama-piece '+(p.c==='r'?'red-piece':'black-piece')+(p.k?' king-piece':'');
-   piece.textContent=p.k?'♛':'●';cell.append(piece)}
+   piece.textContent=p.k?'ئ':'●';cell.append(piece)}
   if(selected&&legal.some(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]&&m.to[0]===r&&m.to[1]===c))cell.classList.add('dama-target');
   cell.onclick=()=>tap(r,c);root.append(cell);
  }
@@ -167,7 +167,7 @@ function play(m){
    chain={from:[nr,nc],captured:[...capSet],visited:[...visited],lastDir:m.dir};
    const max=bestCaptureDepth(board,nr,nc,capSet,m.dir,visited);
    chainMoves=nextCaps.filter(x=>1+bestCaptureDepth(applyCaptureState(board,x),x.to[0],x.to[1],new Set([...capSet,...x.cap.map(([a,b])=>a+','+b])),x.dir,new Set([...visited,x.to[0]+','+x.to[1]]))===max);
-   selected=[nr,nc];render();status('خواردنی زنجیرەیی ناچارییە؛ هەمان مۆرە بەکاربهێنە.');return;
+   selected=[nr,nc];render();status('خواردنی زنجیرەیی ناچارییە؛ هەمان مۆرە بەکاربهێنە.');if(mode==='ai'&&turn==='b')aiTimer=setTimeout(aiTurn,500);return;
   }
  }
  chain=null;chainMoves=[];selected=null;
@@ -182,7 +182,7 @@ function play(m){
 }
 function aiTurn(){
  aiTimer=null;if(over||turn!=='b')return;thinking=true;
- const ms=allLegalMoves('b');if(!ms.length){thinking=false;over=true;status('سوور بردییەوە!');return}
+ const ms=chain?chainMoves:allLegalMoves('b');if(!ms.length){thinking=false;over=true;status('سوور بردییەوە!');return}
  // Prefer captures, promotions, safe advances, and Aga mobility.
  let best=-Infinity,choices=[];
  for(const m of ms){
