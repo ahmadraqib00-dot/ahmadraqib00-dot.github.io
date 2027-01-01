@@ -49,5 +49,5 @@ $('saveProfile')?.addEventListener('click',async()=>{
  status('پڕۆفایلەکەت پاشەکەوت کرا.');$('profilePhoto').value='';
 });
 
-supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
+supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(refresh,0);window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
 refresh();
