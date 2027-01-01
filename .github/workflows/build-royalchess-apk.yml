@@ -89,7 +89,9 @@ jobs:
       - name: Generate Android project
         working-directory: android
         run: |
-          mkdir -p "$HOME/.bubblewrap"
+          mkdir -p "$ANDROID_HOME/bin" "$HOME/.bubblewrap"
+          ln -sf "$(command -v sdkmanager)" "$ANDROID_HOME/bin/sdkmanager"
+          test -x "$ANDROID_HOME/bin/sdkmanager"
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
           bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
 
