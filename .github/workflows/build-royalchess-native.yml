@@ -71,9 +71,9 @@ jobs:
               match=re.search(r'(buildTypes\\s*\\{[\\s\\S]*?release\\s*\\{)',s)
               if match:
                   pos=match.end()
-                  s=s[:pos]+'\\n            signingConfig signingConfigs.release'+s[pos:]
+                  s=s[:pos]+'\n            signingConfig signingConfigs.release'+s[pos:]
               else:
-                  s=s.replace('buildTypes {','buildTypes {\\n        release { signingConfig signingConfigs.release }',1)
+                  s=s.replace('buildTypes {','buildTypes {\n        release { signingConfig signingConfigs.release }',1)
           p.write_text(s)
           PY
       - name: Build signed APK and AAB
