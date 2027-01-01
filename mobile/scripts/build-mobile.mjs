@@ -32,7 +32,7 @@ html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<div class="stage-footer">[\s\S]*?<\/div>/,'<div class="stage-footer">✦ شەترەنجی پاشایان • بە ڕۆحی کوردی ✦</div>')
  .replace(/<script type="module" src="\.\/app\.js[^>]*><\/script>/,'<script type="module" src="./peer.bundle.js"></script><script type="module" src="./app.bundle.js"></script>')
  .replace(/<script type="module" src="\.\/auth\.js[^>]*><\/script>/,'<script type="module" src="./bridge.bundle.js"></script><script type="module" src="./auth.bundle.js"></script>')
- .replace(/<script src="\\.\\/dama\\.js[^"]*"><\\/script>/,'<script src="./dama.bundle.js"></script>')
+ .replace(/<script src="\.\/dama\.js[^"]*"><\/script>/,'<script src="./dama.bundle.js"></script>')
  .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="ROYALCHESS — ئەپی سەربەخۆی شەترەنجی ئۆنلاین">')
  .replace(/<title>[^<]*<\/title>/,'<title>ROYALCHESS KURDSTAN</title>');
 html=html.replace('</head>','<link rel="stylesheet" href="./mobile.css"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
