@@ -46,7 +46,7 @@ function render(){
   const b=document.createElement('button');b.type='button';b.className='dama-cell '+((r+c)%2?'dama-dark':'dama-light');b.setAttribute('aria-label',(r+1)+','+(c+1));
   const p=board[r][c];
   if(selected&&selected[0]===r&&selected[1]===c)b.classList.add('chosen');
-  if(p){const s=document.createElement('span');s.className='dama-piece '+(p.c==='r'?'red-piece':'black-piece')+(p.k?' king-piece':'');s.textContent=p.k?'♛':'●';b.append(s)}
+  if(p){if(p.c===turn&&legalFrom(r,c).length)b.classList.add('dama-selectable');const s=document.createElement('span');s.className='dama-piece '+(p.c==='r'?'red-piece':'black-piece')+(p.k?' king-piece':'');s.textContent=p.k?'♛':'●';b.append(s)}
   if(selected&&legalFrom(selected[0],selected[1]).some(m=>m.to[0]===r&&m.to[1]===c))b.classList.add('dama-target');
   b.onclick=()=>tap(r,c);root.append(b);
  }
@@ -57,7 +57,7 @@ function tap(r,c){
  if(over||thinking||(mode==='ai'&&turn==='b'))return;
  const p=board[r][c];
  if(selected){const m=legalFrom(selected[0],selected[1]).find(x=>x.to[0]===r&&x.to[1]===c);if(m){play(m);return}}
- if(p?.c===turn){selected=[r,c];render();status(p.k?'ئاغا: خانەی مەبەست هەڵبژێرە.':'یەک خانە بەرەو پێشەوە یان مۆرەی بەرامبەر بخۆ.')}
+ if(p?.c===turn){selected=[r,c];const available=legalFrom(r,c);render();status(!available.length?'ئەم مۆرەیە لەبەر مۆرەکانی خۆی گیرساوەتەوە؛ مۆرەیەکی تر هەڵبژێرە.':p.k?'ئاغا: خانەی زێڕینی مەبەست هەڵبژێرە.':'خانە زێڕینییەکان شوێنی جوڵەی ئەم مۆرەن.')}
  else{selected=null;render()}
 }
 function play(m){
