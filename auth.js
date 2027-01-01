@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://yljtcuinqwtdmjvywvkx.supabase.co';
 const SUPABASE_KEY='sb_publishable_Gw1Tp2xut_FtJNmaLIB-Ew_uxCryKMD';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+window.ROYAL_REQUIRE_AUTH=async()=>{const {data:{session}}=await supabase.auth.getSession();if(session?.user)return true;const shop=document.getElementById('shopOpen');if(shop)shop.click();setTimeout(()=>{document.getElementById('royalAuth')?.scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('authStatus').textContent='بۆ یاریکردن، سەرەتا بە Google یان ئیمەیڵ یان ژمارەی مۆبایل بچۆ ژوورەوە.';},120);return false};
 const $=id=>document.getElementById(id);
 const status=(s)=>{const el=$('authStatus');if(el)el.textContent=s};
 const balance=(n)=>{const el=document.querySelector('.coin-wallet strong');if(el)el.textContent=Number(n||0).toLocaleString('en-US')+' 🪙'};
