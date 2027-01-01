@@ -66,6 +66,8 @@ Deno.serve(async (req) => {
     }
 
     if (action === "friends_list") {
+      const { data: me, error: meError } = await admin.from("royal_player_profiles").select("username").eq("user_id", user.id).maybeSingle();
+      if (meError) throw meError;
       const { data: rows, error } = await admin.from("royal_friendships").select("id,requester_id,addressee_id,status,created_at").or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`).order("created_at", { ascending: false });
       if (error) throw error;
       const ids = [...new Set((rows || []).flatMap((r: any) => [r.requester_id, r.addressee_id]).filter((id: string) => id !== user.id))];
@@ -74,7 +76,7 @@ Deno.serve(async (req) => {
         admin.from("royal_chess_invites").select("id,room_id,sender_id,recipient_id,status,created_at").eq("recipient_id", user.id).eq("status", "pending").order("created_at", { ascending: false })
       ]);
       if (pe) throw pe; if (ie) throw ie;
-      return json({ friends: (rows || []).map((r: any) => ({ ...r, player: (profiles || []).find((x: any) => x.user_id === (r.requester_id === user.id ? r.addressee_id : r.requester_id)) || null })), invites: invites || [] });
+      return json({ my_username: me?.username || null, friends: (rows || []).map((r: any) => ({ ...r, player: (profiles || []).find((x: any) => x.user_id === (r.requester_id === user.id ? r.addressee_id : r.requester_id)) || null })), invites: invites || [] });
     }
 
     if (action === "friend_invite") {
