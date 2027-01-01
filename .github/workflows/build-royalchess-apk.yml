@@ -88,7 +88,10 @@ jobs:
 
       - name: Generate Android project
         working-directory: android
-        run: printf 'n\n' | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+        run: |
+          mkdir -p "$HOME/.bubblewrap"
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
+          bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
 
       - name: Build signed APK and App Bundle
         working-directory: android
