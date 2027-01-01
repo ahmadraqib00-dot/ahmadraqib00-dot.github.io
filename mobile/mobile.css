@@ -467,9 +467,28 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 }
 
 
-/* Landscape native correction: preserve a true square board while filling the available height. */
-@media(max-width:900px) and (orientation:landscape){
- #game .playarea{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;overflow:hidden!important}
- #game #board{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:min(100vw,100dvh)!important;height:min(100vw,100dvh)!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important;aspect-ratio:1/1!important}
- #game #board canvas{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;touch-action:none!important}
+/* Responsive native viewport: use every available pixel on short, tall and wide phones.
+   The 3D camera keeps the board geometry square; only the viewport adapts. */
+@media(max-width:900px){
+ html,body{width:100%;min-width:0;min-height:100%;margin:0;overscroll-behavior:none}
+ body.royal-mobile-ready:has(#game:not(.hidden)),
+ body.royal-mobile-ready:has(#game:not(.hidden)) main,
+ body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden),
+ #game .layout,#game .playarea{
+  width:100vw!important;height:100vh!important;min-height:100vh!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+ }
+ @supports(height:100dvh){
+  body.royal-mobile-ready:has(#game:not(.hidden)),
+  body.royal-mobile-ready:has(#game:not(.hidden)) main,
+  body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden),
+  #game .layout,#game .playarea{height:100dvh!important;min-height:0!important}
+ }
+ #game .layout,#game .playarea{position:absolute!important;inset:0!important;display:block!important}
+ #game #board{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;transform:none!important;aspect-ratio:auto!important;overflow:hidden!important}
+ #game #board canvas{display:block!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  touch-action:none!important}
 }
