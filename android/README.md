@@ -10,30 +10,45 @@ This project wraps the live PWA at https://ahmadraqib00-dot.github.io/ as an And
 
 Do not change the application ID after publishing. Keep the same signing key for every future update.
 
-## Build a signed APK
+## Automated signed APK build (GitHub Actions)
+
+The workflow is `.github/workflows/build-royalchess-apk.yml`. It creates a signed APK and AAB and uploads them as a downloadable workflow artifact.
+
+Before the first build, add these two **repository Actions secrets**:
+1. `ROYALCHESS_KEYSTORE_BASE64`: the complete one-line Base64 text of `royalchess-upload-key.keystore`.
+2. `ROYALCHESS_KEYSTORE_PASSWORD`: the private password supplied with the keystore.
+
+Add them at:
+https://github.com/ahmadraqib00-dot/ahmadraqib00-dot.github.io/settings/secrets/actions
+
+Do not paste the keystore or password into source files, issues, chat, or commits. The workflow restores the keystore only for the build and removes it at the end.
+
+After adding the secrets, open:
+https://github.com/ahmadraqib00-dot/ahmadraqib00-dot.github.io/actions/workflows/build-royalchess-apk.yml
+
+Choose **Run workflow**. When the run succeeds, open the run and download the `ROYALCHESS-Android-release` artifact. It contains `app-release-signed.apk` and `app-release-bundle.aab`.
+
+## Local build alternative
 Requirements: Node.js 18+, Java 17, Android SDK command-line tools, and Bubblewrap.
 
 1. From this folder, install Bubblewrap:
    ```bash
    npm install --global @bubblewrap/cli
    ```
-2. Confirm the website manifest and icon are publicly available over HTTPS.
-3. Copy the separately supplied `royalchess-upload-key.keystore` file into this folder. Its alias is `royalchess`. Keep the password privately; it is not stored in this repository.
-4. Generate the Android project if it has not been generated yet:
+2. Copy the separately supplied `royalchess-upload-key.keystore` file into this folder. Its alias is `royalchess`. Keep the password privately.
+3. Generate/update the Android project from the committed configuration:
    ```bash
-   bubblewrap init --manifest=https://ahmadraqib00-dot.github.io/manifest.webmanifest --directory=.
+   bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
    ```
-   In the prompts, keep the fixed package ID above and use the existing icon and the supplied keystore. If the wizard regenerates `twa-manifest.json`, preserve the committed package ID, signing-key path/alias and fingerprint values.
-5. Build:
+4. Build:
    ```bash
-   bubblewrap build --manifest=./twa-manifest.json
+   BUBBLEWRAP_KEYSTORE_PASSWORD='[private password]' BUBBLEWRAP_KEY_PASSWORD='[private password]' bubblewrap build --manifest=./twa-manifest.json --signingKeyPath=./royalchess-upload-key.keystore --signingKeyAlias=royalchess
    ```
-   The signed output is normally `app-release-signed.apk`.
 
 **Never commit or send the keystore or its passwords.** The `.gitignore` in this folder excludes keystores and generated build output. Losing the keystore can prevent publishing updates under the same app identity.
 
 ## Digital Asset Links
-The website now contains `/.well-known/assetlinks.json` for the supplied release keystore fingerprint. The Android package ID and fingerprint are also recorded in `twa-manifest.json`. Do not replace the keystore: if you sign with a different key, this verification file must be updated to that key's real SHA-256 fingerprint.
+The website contains `/.well-known/assetlinks.json` for the supplied release keystore fingerprint. The Android package ID and fingerprint are also recorded in `twa-manifest.json`. Do not replace the keystore: if you sign with a different key, this verification file must be updated to that key's real SHA-256 fingerprint.
 
 ## Test before distribution
 - Install the signed APK on a real Android phone.
