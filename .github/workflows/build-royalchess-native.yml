@@ -70,8 +70,16 @@ jobs:
           activity=s[start:end+1]
           if 'royalchess://auth/callback' not in s:
               s=s[:end+1]+'''\n            <intent-filter android:autoVerify="false">\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="royalchess" android:host="auth" android:path="/callback" />\n            </intent-filter>'''+s[end+1:]
-          if 'android:screenOrientation=' not in activity:
-              s=s.replace('<activity', '<activity android:screenOrientation="landscape"', 1)
+          import re
+          activity_match=re.search(r'<activity\\b[^>]*>',s)
+          if not activity_match:
+              raise SystemExit('Main activity tag not found in generated manifest')
+          activity=activity_match.group(0)
+          if re.search(r'android:screenOrientation="[^"]+"',activity):
+              activity=re.sub(r'android:screenOrientation="[^"]+"','android:screenOrientation="landscape"',activity)
+          else:
+              activity=activity[:-1]+' android:screenOrientation="landscape">'
+          s=s[:activity_match.start()]+activity+s[activity_match.end():]
           p.write_text(s)
           # Native immersive mode hides Android status and navigation bars.
           java_dir=Path('android/app/src/main/java/io/github/ahmadraqib00dot/royalchess')
