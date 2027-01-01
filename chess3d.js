@@ -5,13 +5,13 @@ export function initRoyalChess3D(container,onSquareClick){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x101821);
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(8.8,10.8,12.5);
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.85));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  container.innerHTML='';container.style.display='block';container.style.position='relative';container.style.overflow='hidden';container.style.touchAction='pan-y';renderer.domElement.style.cssText='display:block;width:100%;height:100%;min-height:280px;touch-action:pan-y;';renderer.domElement.setAttribute('aria-label','Interactive 3D chessboard');container.appendChild(renderer.domElement);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.3,0);controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.minDistance=9;controls.maxDistance=17;controls.minPolarAngle=.45;controls.maxPolarAngle=1.25;
  scene.add(new THREE.HemisphereLight(0xffe8c8,0x27313b,2));
- const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
  const fill=new THREE.PointLight(0x9bbde0,38,24);fill.position.set(7,7,-6);scene.add(fill);
- function texture(base,grain){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);for(let i=0;i<180;i++){let y=Math.random()*512;x.strokeStyle=grain+(0.025+Math.random()*.075)+')';x.lineWidth=.6+Math.random()*2.5;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(140,y+Math.random()*12-6,360,y+Math.random()*15-7,512,y+Math.random()*12-6);x.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+ function texture(base,grain){const c=document.createElement('canvas');c.width=c.height=768;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);for(let i=0;i<180;i++){let y=Math.random()*512;x.strokeStyle=grain+(0.025+Math.random()*.075)+')';x.lineWidth=.6+Math.random()*2.5;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(140,y+Math.random()*12-6,360,y+Math.random()*15-7,512,y+Math.random()*12-6);x.stroke()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
  const walnut=new THREE.MeshPhysicalMaterial({map:texture('#684126','rgba(25,10,3,'),roughness:.28,clearcoat:.6});
  const ivoryTile=new THREE.MeshPhysicalMaterial({map:texture('#dfc18d','rgba(255,240,205,'),roughness:.35,clearcoat:.3});
  const darkTile=new THREE.MeshPhysicalMaterial({color:0x453022,roughness:.3,clearcoat:.4});
@@ -35,7 +35,7 @@ export function initRoyalChess3D(container,onSquareClick){
  k:[[.25,.1],[.34,.15],[.31,.23],[.2,.29],[.17,.43],[.24,.58],[.29,.84]]
  };
  const pieces=new Map(),highlights=new Map(),sphere=new THREE.SphereGeometry(1,32,24);
- function lathe(g,pts,mat){const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),48),mat);m.castShadow=true;m.receiveShadow=true;g.add(m)}
+ function lathe(g,pts,mat){const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),64),mat);m.castShadow=true;m.receiveShadow=true;g.add(m)}
  function ring(g,y,r,mat){const m=new THREE.Mesh(new THREE.TorusGeometry(r,.022,10,40),mat);m.rotation.x=Math.PI/2;m.position.y=y;g.add(m)}
  function makePiece(type,color){
   const g=new THREE.Group(),main=color==='w'?ivory:onyx,accent=color==='w'?ivoryGold:onyxGold;
