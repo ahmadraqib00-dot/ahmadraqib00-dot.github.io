@@ -40,7 +40,7 @@ export function initRoyalChess3D(container,onSquareClick){
  const sconceMat=new THREE.MeshStandardMaterial({color:0xd2a76c,emissive:0x9c5f24,emissiveIntensity:.65,roughness:.35});
  for(const x of [-10.7,10.7]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.19,24,18),sconceMat);sconce.position.set(x,3.75,-12.5);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,22,10);glow.position.set(x,3.75,-11.75);scene.add(glow)}
 
- // A solid, premium table beneath the existing chessboard; the board design itself stays untouched.
+ // A solid, premium table beneath the existing chessboard; fullscreen framing is handled by the native mobile layout.
  const tableTopMat=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.055,roughness:.28,clearcoat:.5,clearcoatRoughness:.2});
  const tableTrimMat=new THREE.MeshStandardMaterial({color:0x9a7542,metalness:.78,roughness:.26});
  const tableTop=new THREE.Mesh(new THREE.BoxGeometry(10.7,.18,10.7),tableTopMat);
