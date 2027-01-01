@@ -75,7 +75,7 @@ jobs:
           fi
           rm -f key-check.txt
           ACTUAL_FP=$(keytool -list -v -keystore royalchess-upload-key.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess | awk -F': ' '/SHA256:/{print $2; exit}')
-          EXPECTED_FP="D5:34:EF:A3:F7:75:4E:73:59:13:17:C4:AD:42:4F:6F:E5:00:2D:D2:F8:5B:D1:E6:29:27:54:A6:FA:49:D4:B2"
+          EXPECTED_FP="70:00:F3:5C:DE:27:C9:DE:BA:96:23:8D:2A:3D:16:CE:65:5E:BB:0A:A8:68:89:1D:F2:FF:F2:7B:DF:10:B8:11"
           if [ "$ACTUAL_FP" != "$EXPECTED_FP" ]; then
             echo "::error::The keystore opens, but its SHA-256 fingerprint does not match the website signing fingerprint."
             echo "Actual fingerprint: $ACTUAL_FP"
