@@ -208,6 +208,7 @@ $('friendSearchBtn')?.addEventListener('click',async()=>{
   out.append(label,btn);
  }catch(e){out.textContent=e.message||'گەڕان سەرکەوتوو نەبوو.'}
 });
+$('refreshRoyalFriends')?.addEventListener('click',royalFriendsRefresh);
 window.ROYAL_FRIENDS_REFRESH=royalFriendsRefresh;
 window.addEventListener('royal-friend-room',e=>{
  const room=e.detail;if(!room?.room?.id)return;
