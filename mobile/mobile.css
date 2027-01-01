@@ -549,3 +549,26 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 }
 
 /* Native camera rotation compatibility rebuild trigger. */
+
+/* Native Android: settings overlay must remain vertically scrollable on short screens. */
+#settingsPanel{
+ position:fixed!important;inset:0!important;z-index:10000!important;
+ display:flex!important;align-items:flex-start!important;justify-content:center!important;
+ box-sizing:border-box!important;padding: max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+ touch-action:pan-y!important;
+}
+#settingsPanel.hidden{display:none!important}
+#settingsPanel .settings-card{
+ position:relative!important;flex:0 0 auto!important;
+ width:min(470px,100%)!important;max-width:100%!important;
+ max-height:none!important;height:auto!important;min-height:0!important;
+ margin:auto 0!important;box-sizing:border-box!important;
+ overflow:visible!important;touch-action:pan-y!important;
+}
+#settingsPanel .settings-card *{touch-action:pan-y}
+@supports(height:100dvh){
+ #settingsPanel{max-height:100dvh!important}
+ #settingsPanel .settings-card{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+}
