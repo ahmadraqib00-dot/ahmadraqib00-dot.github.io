@@ -156,6 +156,66 @@ $('saveProfile')?.addEventListener('click',async()=>{
  status('پڕۆفایلەکەت پاشەکەوت کرا.');$('profilePhoto').value='';
 });
 
+async function royalFriendsAction(payload){return await window.ROYAL_ONLINE_REQUEST(payload)}
+async function royalFriendsRefresh(){
+ const statusEl=$('friendsStatus');const say=s=>{if(statusEl)statusEl.textContent=s};
+ try{
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user){say('سەرەتا بچۆ ژوورەوە.');return}
+  const {data:profile,error:profileError}=await supabase.from('royal_player_profiles').select('username').eq('user_id',user.id).maybeSingle();
+  if(profileError)throw profileError;
+  if($('royalUsername')&&profile?.username)$('royalUsername').value=profile.username;
+  const data=await royalFriendsAction({action:'friends_list'});
+  const list=$('royalFriendsList');if(list)list.replaceChildren();
+  (data.friends||[]).forEach(item=>{
+   const row=document.createElement('div');row.className='royal-friend-row';
+   const name=document.createElement('b');name.textContent='@'+(item.player?.username||'یاریزان');
+   const info=document.createElement('span');info.textContent=item.status==='accepted'?'هاوڕێ':'داوای نێردراو';
+   row.append(name,info);
+   if(item.status==='accepted'){
+    const invite=document.createElement('button');invite.textContent='بانگهێشت بۆ شەترەنج';
+    invite.onclick=async()=>{try{await royalFriendsAction({action:'friend_invite',user_id:item.player.user_id});say('بانگهێشتەکە نێردرا.');}catch(e){say(e.message)}};
+    row.append(invite);
+   }else if(item.addressee_id===user.id){
+    const accept=document.createElement('button');accept.textContent='قبوڵکردن';
+    accept.onclick=async()=>{try{await royalFriendsAction({action:'friend_request',user_id:item.requester_id});await royalFriendsRefresh();say('هاوڕێیەتی قبوڵ کرا.')}catch(e){say(e.message)}};
+    row.append(accept);
+   }
+   list?.append(row);
+  });
+  const invites=$('royalFriendInvites');if(invites)invites.replaceChildren();
+  (data.invites||[]).forEach(inv=>{
+   const row=document.createElement('div');row.className='royal-friend-row';
+   const label=document.createElement('b');label.textContent='بانگهێشتی یاریی شەترەنج';
+   const accept=document.createElement('button');accept.textContent='قبوڵکردن و دەستپێکردن';
+   accept.onclick=async()=>{try{const result=await royalFriendsAction({action:'friend_invite_accept',invite_id:inv.id});window.ROYAL_FRIEND_ROOM=result;window.dispatchEvent(new CustomEvent('royal-friend-room',{detail:result}));say('بانگهێشت قبوڵ کرا.');}catch(e){say(e.message)}};
+   const decline=document.createElement('button');decline.textContent='ڕەتکردنەوە';
+   decline.onclick=async()=>{try{await royalFriendsAction({action:'friend_invite_decline',invite_id:inv.id});await royalFriendsRefresh()}catch(e){say(e.message)}};
+   row.append(label,accept,decline);invites?.append(row);
+  });
+ }catch(e){say(e.message||'بارکردنی هاوڕێکان سەرکەوتوو نەبوو.')}
+}
+$('saveRoyalUsername')?.addEventListener('click',async()=>{
+ const username=$('royalUsername')?.value.trim()||'';
+ try{const r=await royalFriendsAction({action:'username_set',username});$('royalUsername').value=r.username;$('friendsStatus').textContent='Username ـەکەت پاشەکەوت کرا: @'+r.username;await royalFriendsRefresh()}
+ catch(e){$('friendsStatus').textContent=e.message==='USERNAME_TAKEN'?'ئەم Username ـە پێشتر گیراوە.':e.message==='USERNAME_FORMAT'?'٣ تا ٢٠ پیت؛ تەنها A-Z، 0-9 و _ بەکاربهێنە.':e.message}
+});
+$('friendSearchBtn')?.addEventListener('click',async()=>{
+ const username=$('friendUsernameSearch')?.value.trim()||'',out=$('friendSearchResult');out.textContent='گەڕان...';
+ try{const r=await royalFriendsAction({action:'friend_search',username});out.replaceChildren();
+  if(!r.player){out.textContent='هیچ یاریزانێک بەو Username ـە نەدۆزرایەوە.';return}
+  const label=document.createElement('b');label.textContent='@'+r.player.username+' ';
+  const btn=document.createElement('button');btn.textContent='ناردنی داوای هاوڕێیەتی';
+  btn.onclick=async()=>{try{await royalFriendsAction({action:'friend_request',user_id:r.player.user_id});out.textContent='داوای هاوڕێیەتی نێردرا.';await royalFriendsRefresh()}catch(e){out.textContent=e.message}};
+  out.append(label,btn);
+ }catch(e){out.textContent=e.message||'گەڕان سەرکەوتوو نەبوو.'}
+});
+window.ROYAL_FRIENDS_REFRESH=royalFriendsRefresh;
+window.addEventListener('royal-friend-room',e=>{
+ const room=e.detail;if(!room?.room?.id)return;
+ const status=$('friendsStatus');if(status)status.textContent='پەیوەندی بە یاری دەکرێت...';
+ window.dispatchEvent(new CustomEvent('royal-start-friend-game',{detail:room}));
+});
 supabase.auth.onAuthStateChange((event,session)=>{setTimeout(refresh,0);if(event==='PASSWORD_RECOVERY'){$('accountPanel')?.classList.remove('hidden');$('recoveryBox')?.classList.remove('hidden');accountStatus('وشەی نهێنیی نوێ بنووسە و پاشەکەوتی بکە.');}else if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
 refresh();
 
