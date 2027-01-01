@@ -64,7 +64,8 @@ jobs:
           activity=s[start:end+1]
           if 'royalchess://auth/callback' not in s:
               s=s[:end+1]+'''\n            <intent-filter android:autoVerify="false">\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="royalchess" android:host="auth" android:path="/callback" />\n            </intent-filter>'''+s[end+1:]
-          s=re.sub(r'<activity\\b(?![^>]*android:screenOrientation=)', '<activity android:screenOrientation="landscape"', s, count=1)
+          if 'android:screenOrientation=' not in activity:
+              s=s.replace('<activity', '<activity android:screenOrientation="landscape"', 1)
           p.write_text(s)
           p=Path('android/app/build.gradle')
           s=p.read_text()
