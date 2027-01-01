@@ -110,3 +110,4 @@ jobs:
       - name: Remove private signing key
         if: always()
         run: rm -f android/royalchess-upload-key.keystore
+# Recheck release signing secrets after refresh
