@@ -436,3 +436,32 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
  #game .layout>aside{position:absolute!important;z-index:27!important;right:8px!important;bottom:12px!important;left:auto!important;transform:none!important;opacity:.92!important}
  #game #status{position:absolute!important;z-index:28!important;top:52px!important;left:12px!important;right:12px!important;width:auto!important;text-align:center!important;pointer-events:none!important}
 }
+
+
+/* ROYALCHESS landscape match HUD: player clocks are compact and controls stay minimal. */
+@media(max-width:900px) and (orientation:landscape){
+ body.royal-mobile-ready:has(#game:not(.hidden)),
+ body.royal-mobile-ready:has(#game:not(.hidden)) main,
+ body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden){
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ }
+ #game .gamehead{position:absolute!important;inset:0!important;height:0!important;min-height:0!important;z-index:40!important;pointer-events:none!important}
+ #game .gamehead b,#game .gamehead #flip{display:none!important}
+ #game .gamehead #exit{position:absolute!important;top:8px!important;right:10px!important;left:auto!important;min-height:25px!important;padding:3px 9px!important;font-size:9px!important;pointer-events:auto!important}
+ #game .layout{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;display:block!important;overflow:hidden!important}
+ #game .playarea{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#080f0d!important;display:block!important;overflow:hidden!important}
+ #game #board{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;aspect-ratio:auto!important;box-shadow:none!important}
+ #game #board canvas{display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;touch-action:none!important}
+ #game .playarea>.player{position:absolute!important;z-index:35!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:max-content!important;max-width:42vw!important;min-height:0!important;margin:0!important;padding:3px 7px!important;border:1px solid #d7b66f99!important;border-radius:7px!important;background:#07130fe8!important;box-shadow:0 3px 12px #0009!important;font-size:9px!important;line-height:1.2!important}
+ #game .playarea>.player:first-child{top:8px!important;left:10px!important;right:auto!important;bottom:auto!important}
+ #game .playarea>.player:last-of-type{right:10px!important;left:auto!important;bottom:8px!important;top:auto!important;justify-content:flex-end!important}
+ #game .playarea>.player b{min-width:42px!important;padding:2px 5px!important;border:1px solid #d2ad6b55!important;border-radius:5px!important;background:#101c17!important;color:#f5dca7!important;font-size:9px!important;font-weight:700!important;line-height:1.2!important;text-align:center!important}
+ #game .playarea>.actions{display:none!important}
+ #game .layout>aside{position:absolute!important;z-index:36!important;left:10px!important;right:auto!important;bottom:8px!important;top:auto!important;width:auto!important;max-width:42vw!important;min-height:0!important;margin:0!important;padding:0!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;background:transparent!important;border:0!important;opacity:1!important}
+ #game .layout>aside .panel:first-child{display:none!important}
+ #game .layout>aside .panel:last-child{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:0!important;min-height:25px!important;margin:0!important;padding:2px 6px!important;border:1px solid #c9a56899!important;border-radius:7px!important;background:#07130fee!important;box-shadow:0 3px 12px #0009!important}
+ #radiohead{font-size:9px!important;white-space:nowrap!important;margin:0!important;color:#f0d59a!important}
+ #radionote,#stream,#audio{display:none!important}
+ #listen,#stop{margin:0!important;min-height:20px!important;padding:2px 6px!important;font-size:8px!important;border-radius:5px!important}
+ #game #status{position:absolute!important;z-index:38!important;top:38px!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;width:max-content!important;max-width:70vw!important;margin:0!important;font-size:9px!important;text-shadow:0 2px 5px #000!important;pointer-events:none!important}
+}

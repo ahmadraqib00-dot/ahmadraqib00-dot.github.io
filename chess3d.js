@@ -14,10 +14,10 @@ export function initRoyalChess3D(container,onSquareClick){
  const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(isMobile?2048:3072,isMobile?2048:3072);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
  const fill=new THREE.PointLight(0x9bbde0,38,24);fill.position.set(7,7,-6);scene.add(fill);
  function texture(base,grain){const c=document.createElement('canvas');c.width=c.height=2048;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,2048,2048);for(let i=0;i<1400;i++){const y=Math.random()*2048;x.strokeStyle=grain+(0.018+Math.random()*.065)+')';x.lineWidth=.5+Math.random()*2.2;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(480,y+Math.random()*24-12,1440,y+Math.random()*28-14,2048,y+Math.random()*24-12);x.stroke()}for(let i=0;i<7;i++){const kx=180+Math.random()*1680,ky=140+Math.random()*1760;x.save();x.translate(kx,ky);x.rotate((Math.random()-.5)*.18);for(let j=0;j<5;j++){x.beginPath();x.ellipse(0,0,18+j*11,5+j*3,0,0,Math.PI*2);x.strokeStyle='rgba(20,8,2,'+(.055-j*.006)+')';x.lineWidth=2;x.stroke()}x.restore()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
- const walnutMap=texture('#684126','rgba(25,10,3,'),ivoryMap=texture('#dfc18d','rgba(255,240,205,'),darkMap=texture('#30241d','rgba(255,220,170,');
+ const walnutMap=texture('#684126','rgba(25,10,3,'),ivoryMap=texture('#eee0bf','rgba(255,248,226,'),darkMap=texture('#285640','rgba(175,225,190,');
  const walnut=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.075,roughness:.3,clearcoat:.48,clearcoatRoughness:.22});
- const ivoryTile=new THREE.MeshPhysicalMaterial({map:ivoryMap,bumpMap:ivoryMap,bumpScale:.035,roughness:.38,clearcoat:.22});
- const darkTile=new THREE.MeshPhysicalMaterial({map:darkMap,bumpMap:darkMap,bumpScale:.045,roughness:.3,clearcoat:.42,clearcoatRoughness:.24});
+ const ivoryTile=new THREE.MeshPhysicalMaterial({map:ivoryMap,bumpMap:ivoryMap,bumpScale:.035,roughness:.48,clearcoat:.12});
+ const darkTile=new THREE.MeshPhysicalMaterial({map:darkMap,bumpMap:darkMap,bumpScale:.045,roughness:.43,clearcoat:.18,clearcoatRoughness:.3});
  const gold=new THREE.MeshStandardMaterial({color:0xc69b55,metalness:.82,roughness:.23});
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x101821,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.52;floor.receiveShadow=true;scene.add(floor);
  const base=new THREE.Mesh(new THREE.BoxGeometry(8.8,.42,8.8),walnut);base.position.y=-.27;base.castShadow=true;base.receiveShadow=true;scene.add(base);
@@ -32,7 +32,7 @@ export function initRoyalChess3D(container,onSquareClick){
  for(const x of [-4.16,4.16]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.16,.095,8.36),frameWood);rail.position.set(x,.135,0);boardFrame.add(rail);const inlay=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,8.28),frameGold);inlay.position.set(x,.188,0);boardFrame.add(inlay)}
  for(const x of [-4.16,4.16])for(const z of [-4.16,4.16]){const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,18,14),frameGold);stud.position.set(x,.205,z);boardFrame.add(stud);const rosette=new THREE.Mesh(new THREE.TorusGeometry(.085,.012,10,40),frameGold);rosette.rotation.x=Math.PI/2;rosette.position.set(x,.195,z);boardFrame.add(rosette)}
  boardFrame.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(boardFrame);
- const tiles=[],tileGeo=new THREE.BoxGeometry(1.06,.075,1.06);
+ const tiles=[],tileGeo=new THREE.BoxGeometry(1,.085,1);
  for(let rank=1;rank<=8;rank++)for(let file=0;file<8;file++){const tile=new THREE.Mesh(tileGeo,(file+rank)%2===0?ivoryTile:darkTile);tile.position.set(file-3.5,.105,4.5-rank);tile.receiveShadow=true;tile.userData.square=String.fromCharCode(97+file)+rank;scene.add(tile);tiles.push(tile)}
  const ivory=new THREE.MeshPhysicalMaterial({color:0xf4e6c8,metalness:.06,roughness:.19,clearcoat:1,clearcoatRoughness:.12,ior:1.48});
  const ivoryGold=new THREE.MeshPhysicalMaterial({color:0xc5a16a,metalness:.78,roughness:.2,clearcoat:.55});
