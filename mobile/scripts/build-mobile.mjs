@@ -68,7 +68,9 @@ await fs.writeFile(path.join(mobile,'bridge.mobile.entry.js'),`import { Capacito
 import { App } from '@capacitor/app';
 window.ROYAL_AUTH_REDIRECT = Capacitor.isNativePlatform() ? 'royalchess://auth/callback' : 'https://ahmadraqib00-dot.github.io/';
 if (Capacitor.isNativePlatform()) {
-  App.addListener('appUrlOpen', ({url}) => { window.dispatchEvent(new CustomEvent('royal-native-auth-url',{detail:{url}})); });
+  const deliver = (url) => window.dispatchEvent(new CustomEvent('royal-native-auth-url',{detail:{url}}));
+  App.addListener('appUrlOpen', ({url}) => deliver(url));
+  App.getLaunchUrl().then((launch) => { if (launch?.url) deliver(launch.url); }).catch(() => {});
 }
 `);
 await build({entryPoints:[path.join(mobile,'app.mobile.entry.js')],outfile:path.join(out,'app.bundle.js'),bundle:true,format:'esm',target:'es2022',minify:true});
