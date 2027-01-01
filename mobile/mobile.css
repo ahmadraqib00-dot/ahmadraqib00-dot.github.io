@@ -291,3 +291,33 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 }
 
 /* Build revision: 2027-01-01 royal dama polish + full-screen boards. */
+
+/* ROYALCHESS: dedicated full-screen chess match. Dama is intentionally not shown in the game hub. */
+.game-card.dama-card{display:none!important}
+@media(max-width:900px){
+ body.royal-mobile-ready:has(#game:not(.hidden)){position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none;touch-action:pan-x pan-y}
+ body.royal-mobile-ready:has(#game:not(.hidden)) main{position:fixed;inset:0;width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;overflow:hidden!important}
+ body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden){position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column;gap:0;overflow:hidden!important;background:radial-gradient(ellipse at 50% 45%,#173c2d,#07110e 72%)}
+ #game .gamehead{flex:0 0 42px;min-height:42px;margin:0;padding:3px 10px;display:flex;align-items:center;justify-content:space-between}
+ #game .gamehead #flip{display:none!important}
+ #game .layout{display:flex;flex:1;min-height:0;min-width:0;overflow:hidden;align-items:center;justify-content:center;padding:0 0 5px}
+ #game .playarea{width:100%;height:100%;min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr);align-content:center;justify-items:center;gap:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden}
+ #game .playarea>.player,#game .playarea>.actions{display:none!important}
+ #game #board{width:min(100vw,calc(100dvh - 112px));height:auto;max-width:100vw;max-height:calc(100dvh - 112px);aspect-ratio:1/1;min-height:0!important;flex:none;margin:auto;border:2px solid #d7b66f;border-radius:5px;box-shadow:0 12px 40px #000b,0 0 0 5px #cba65b18}
+ #game #board canvas{display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;touch-action:none!important}
+ #game .layout>aside{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 7px);transform:translateX(-50%);z-index:5;width:max-content;max-width:calc(100vw - 18px);display:flex;align-items:center;justify-content:center;min-height:30px;padding:0;margin:0;background:transparent;border:0;overflow:visible}
+ #game .layout>aside .panel:first-child{display:none!important}
+ #game .layout>aside .panel:last-child{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;min-height:30px;margin:0;padding:3px 8px;border:1px solid #c9a56888;border-radius:9px;background:#091712ed;box-shadow:0 5px 20px #0008;overflow:hidden}
+ #radiohead{font-size:10px;white-space:nowrap;margin:0!important;color:#f0d59a!important}
+ #radionote,#stream,#audio{display:none!important}
+ #listen,#stop{margin:0!important;padding:4px 9px!important;min-height:23px;font-size:10px;border-radius:6px}
+ #game #status{position:absolute;top:calc(env(safe-area-inset-top) + 42px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;min-height:0;height:auto;margin:0;font-size:10px;line-height:1.2;text-align:center;pointer-events:none}
+ #game .gamehead #exit{min-height:29px;padding:5px 11px;font-size:11px}
+ #game .gamehead b{font-size:12px;letter-spacing:1.4px}
+ #setup:has(#matchmakingPanel:not(.hidden)){height:100dvh;min-height:0;overflow:auto}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #game .gamehead{flex-basis:32px;min-height:32px}
+ #game #board{width:min(calc(100dvh - 62px),calc(100vw - 24px));max-height:calc(100dvh - 62px)}
+ #game .layout>aside{bottom:calc(env(safe-area-inset-bottom) + 3px)}
+}
