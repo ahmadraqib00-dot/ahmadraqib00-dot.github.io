@@ -70,8 +70,40 @@ $('accountApple')?.addEventListener('click',async()=>{accountStatus('دەچیت�
 
 const status=(s)=>{const el=$('authStatus');if(el)el.textContent=s};
 const balance=(n)=>{const value=Number.isFinite(Number(n))?Number(n).toLocaleString('en-US')+' 🪙':'—';const el=document.querySelector('.coin-wallet strong');if(el)el.textContent=value;const head=document.getElementById('headerCoinBalance');if(head)head.textContent=value};
+async function loadRoyalIq(user){
+ const statusEl=$('royalIqStatus');
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};
+ try{
+  if(user){
+   const {data,error}=await supabase.from('royal_chess_ratings').select('rating,games_played,wins,draws,losses').eq('user_id',user.id).maybeSingle();
+   if(error)throw error;
+   const row=data||{rating:1000,games_played:0,wins:0,draws:0,losses:0};
+   set('royalIqRating',row.rating);
+   set('royalIqGames',row.games_played);
+   set('royalIqWins',row.wins);
+   set('royalIqDraws',row.draws);
+   set('royalIqLosses',row.losses);
+   if(statusEl)statusEl.textContent='پلەی ROYAL IQ ـت تەنها بە یارییە ئۆنلاینە پشتڕاستکراوەکان دەگۆڕێت.';
+  }else{
+   set('royalIqRating','1000');set('royalIqGames','0');set('royalIqWins','0');set('royalIqDraws','0');set('royalIqLosses','0');
+   if(statusEl)statusEl.textContent='بۆ بینینی پلە و ئەنجامەکانی خۆت بچۆ ژوورەوە.';
+  }
+  const {data:leaders,error:leaderError}=await supabase.from('royal_chess_leaderboard').select('user_id,display_name,rating,games_played').order('rating',{ascending:false}).order('games_played',{ascending:false}).limit(10);
+  if(leaderError)throw leaderError;
+  const list=$('royalIqLeaderboard');
+  if(list){
+   list.replaceChildren();
+   if(!leaders?.length){const li=document.createElement('li');li.textContent='هێشتا هیچ یاریزانێک تۆماری یاری نییە.';list.append(li)}
+   (leaders||[]).forEach((p,i)=>{const li=document.createElement('li');const name=document.createElement('b');name.textContent=(p.display_name||'ROYAL Player');const score=document.createElement('span');score.textContent=Number(p.rating).toLocaleString('en-US')+' IQ';li.append(name,score);list.append(li)});
+  }
+ }catch(e){
+  if(statusEl)statusEl.textContent='بۆ چالاککردنی ROYAL IQ، SQL ـی فایلەکەی ROYAL IQ لە Supabase جێبەجێ بکە.';
+  const list=$('royalIqLeaderboard');if(list){list.replaceChildren();const li=document.createElement('li');li.textContent='لیستی یاریزانان دوای دامەزراندنی بنکەدراوە دەردەکەوێت.';list.append(li)}
+ }
+}
 async function refresh(){
  const {data:{session}}=await supabase.auth.getSession();
+ await loadRoyalIq(session?.user||null);
  const box=$('royalAuth'); if(!box)return;
  if(!session){$('authIdentity').textContent='بۆ بینینی جزدان بچۆ ژوورەوە';balance('— — —');return}
  const u=session.user;
