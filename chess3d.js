@@ -3,7 +3,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.188.0/exampl
 
 export function initRoyalChess3D(container,onSquareClick){
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x101821);
- const camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(7.4,9.6,10.6);
+ const camera=new THREE.PerspectiveCamera(29,1,.1,100);camera.position.set(6.9,8.95,9.9);
  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||Math.min(innerWidth,innerHeight)<700;
  const qualityCaps={high:isMobile?2.25:2.75,balanced:isMobile?1.75:2,low:isMobile?1.2:1.5};let pixelRatioCap=qualityCaps.high;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance',precision:'highp'});
@@ -14,12 +14,28 @@ export function initRoyalChess3D(container,onSquareClick){
  const sun=new THREE.DirectionalLight(0xffe2b5,3);sun.position.set(-5,12,7);sun.castShadow=true;sun.shadow.mapSize.set(isMobile?2048:3072,isMobile?2048:3072);sun.shadow.camera.left=-7;sun.shadow.camera.right=7;sun.shadow.camera.top=7;sun.shadow.camera.bottom=-7;scene.add(sun);
  const fill=new THREE.PointLight(0x9bbde0,38,24);fill.position.set(7,7,-6);scene.add(fill);
  function texture(base,grain){const c=document.createElement('canvas');c.width=c.height=2048;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,2048,2048);for(let i=0;i<1400;i++){const y=Math.random()*2048;x.strokeStyle=grain+(0.018+Math.random()*.065)+')';x.lineWidth=.5+Math.random()*2.2;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(480,y+Math.random()*24-12,1440,y+Math.random()*28-14,2048,y+Math.random()*24-12);x.stroke()}for(let i=0;i<7;i++){const kx=180+Math.random()*1680,ky=140+Math.random()*1760;x.save();x.translate(kx,ky);x.rotate((Math.random()-.5)*.18);for(let j=0;j<5;j++){x.beginPath();x.ellipse(0,0,18+j*11,5+j*3,0,0,Math.PI*2);x.strokeStyle='rgba(20,8,2,'+(.055-j*.006)+')';x.lineWidth=2;x.stroke()}x.restore()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
- const walnutMap=texture('#684126','rgba(25,10,3,'),ivoryMap=texture('#eee0bf','rgba(255,248,226,'),darkMap=texture('#285640','rgba(175,225,190,');
+ const walnutMap=texture('#684126','rgba(25,10,3,'),ivoryMap=texture('#eee0bf','rgba(255,248,226,'),darkMap=texture('#20242b','rgba(150,160,175,');
  const walnut=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.075,roughness:.3,clearcoat:.48,clearcoatRoughness:.22});
  const ivoryTile=new THREE.MeshPhysicalMaterial({map:ivoryMap,bumpMap:ivoryMap,bumpScale:.035,roughness:.48,clearcoat:.12});
  const darkTile=new THREE.MeshPhysicalMaterial({map:darkMap,bumpMap:darkMap,bumpScale:.045,roughness:.43,clearcoat:.18,clearcoatRoughness:.3});
  const gold=new THREE.MeshStandardMaterial({color:0xc69b55,metalness:.82,roughness:.23});
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x101821,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.52;floor.receiveShadow=true;scene.add(floor);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x17191e,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.52;floor.receiveShadow=true;scene.add(floor);
+ // A solid, premium table beneath the existing chessboard; the board design itself stays untouched.
+ const tableTopMat=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.055,roughness:.28,clearcoat:.5,clearcoatRoughness:.2});
+ const tableTrimMat=new THREE.MeshStandardMaterial({color:0x9a7542,metalness:.78,roughness:.26});
+ const tableTop=new THREE.Mesh(new THREE.BoxGeometry(10.7,.18,10.7),tableTopMat);
+ tableTop.position.set(0,-.59,0);tableTop.castShadow=true;tableTop.receiveShadow=true;scene.add(tableTop);
+ const tableApronMat=new THREE.MeshPhysicalMaterial({color:0x302219,roughness:.3,clearcoat:.38});
+ const tableApron=new THREE.Mesh(new THREE.BoxGeometry(9.75,.48,9.75),tableApronMat);
+ tableApron.position.set(0,-.91,0);tableApron.castShadow=true;tableApron.receiveShadow=true;scene.add(tableApron);
+ const tableApronBand=new THREE.Mesh(new THREE.BoxGeometry(9.82,.045,9.82),tableTrimMat);
+ tableApronBand.position.set(0,-.72,0);tableApronBand.castShadow=true;scene.add(tableApronBand);
+ for(const x of [-4.72,4.72])for(const z of [-4.72,4.72]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.42,2.55,.42),tableApronMat);
+  leg.position.set(x,-2.23,z);leg.castShadow=true;leg.receiveShadow=true;scene.add(leg);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.48,.09,.48),tableTrimMat);
+  foot.position.set(x,-3.48,z);foot.castShadow=true;scene.add(foot);
+ }
  const base=new THREE.Mesh(new THREE.BoxGeometry(8.8,.42,8.8),walnut);base.position.y=-.27;base.castShadow=true;base.receiveShadow=true;scene.add(base);
  const lowerBand=new THREE.Mesh(new THREE.BoxGeometry(8.84,.055,8.84),gold);lowerBand.position.y=-.405;lowerBand.castShadow=true;scene.add(lowerBand);
  const trim=new THREE.Mesh(new THREE.BoxGeometry(8.86,.07,8.86),gold);trim.position.y=-.045;trim.castShadow=true;scene.add(trim);
@@ -90,12 +106,12 @@ export function initRoyalChess3D(container,onSquareClick){
   const justMoved=!!(key&&key!==lastKey);
   if(justMoved){const moving=pieces.get(last.from),captured=pieces.get(last.to);if(captured){pieces.delete(last.to);captureAnim(captured)}if(moving){pieces.delete(last.from);pieces.set(last.to,moving);moveAnim(moving,pos(last.to,flipped))}sound(!!captured)}
   lastKey=key;const present=new Set();
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=board[r][c];if(!p)continue;const sq=String.fromCharCode(97+c)+(8-r);present.add(sq);let m=pieces.get(sq);if(m&&(m.userData.type!==p.type||m.userData.color!==p.color)){disposePiece(m);pieces.delete(sq);m=null}if(!m){m=makePiece(p.type,p.color);m.position.copy(pos(sq,flipped));scene.add(m);pieces.set(sq,m)}else if(!(justMoved&&last&&sq===last.to))m.position.copy(pos(sq,flipped))}
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=board[r][c];if(!p)continue;const sq=String.fromCharCode(97+c)+(8-r);present.add(sq);let m=pieces.get(sq);if(m&&(m.userData.type!==p.type||m.userData.color!==p.color)){disposePiece(m);pieces.delete(sq);m=null}if(!m){m=makePiece(p.type,p.color);m.position.copy(pos(sq,flipped));m.scale.setScalar(1.08);scene.add(m);pieces.set(sq,m)}else if(!(justMoved&&last&&sq===last.to))m.position.copy(pos(sq,flipped))}
   for(const [sq,m] of [...pieces])if(!present.has(sq)){disposePiece(m);pieces.delete(sq)}
   for(const [sq,m] of highlights){scene.remove(m);highlights.delete(sq)}
   const legalSet=new Set(legal||[]),marks=new Set([...legalSet,...(selected?[selected]:[]),...(last?[last.from,last.to]:[])]);
   for(const sq of marks){const r=8-Number(sq[1]),c=sq.charCodeAt(0)-97;const mat=sq===selected?highlightMaterials.selected:(legalSet.has(sq)?(board[r][c]?highlightMaterials.capture:highlightMaterials.legal):highlightMaterials.last);const h=new THREE.Mesh(highlightGeo,mat);h.rotation.x=-Math.PI/2;const p=pos(sq,flipped);h.position.set(p.x,.17,p.z);scene.add(h);highlights.set(sq,h)}
-  if(flipped!==cameraFlipped){camera.position.set(flipped?-7.4:7.4,9.6,flipped?-10.6:10.6);cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
+  if(flipped!==cameraFlipped){camera.position.set(flipped?-6.9:6.9,8.95,flipped?-9.9:9.9);cameraFlipped=flipped;controls.target.set(0,.3,0);controls.update()}
  }
  let frame;function render(){frame=requestAnimationFrame(render);controls.update();renderer.render(scene,camera)}render();
  const resize=()=>{const w=Math.max(1,container.clientWidth||320),h=Math.max(1,container.clientHeight||w);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,pixelRatioCap))};const observer=new ResizeObserver(resize);observer.observe(container);resize();
