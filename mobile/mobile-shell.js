@@ -36,6 +36,7 @@ async function bootRoyalMobile(){
     document.body.dataset.graphics=quality.value;
     quality.addEventListener('change',()=>{localStorage.setItem('royal-mobile-graphics',quality.value);window.royalChess3D?.setQuality?.(quality.value);});
   }
+  document.body.classList.add('royal-mobile-ready');
   const signedIn=await window.ROYAL_HAS_SESSION?.().catch(()=>false);
   if(signedIn)showHome();else showGate();
   window.addEventListener('royal-auth-changed',event=>{
