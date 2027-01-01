@@ -1002,7 +1002,7 @@ body[data-graphics="low"] .account-panel,body[data-graphics="low"] .settings-ove
 
 
 /* ROYAL KURDISTAN — dramatic centered game-world landing */
-/*{isolation:isolate}
+.royal-stage{isolation:isolate}
 .royal-stage{position:relative;min-height:calc(100vh - 76px);padding:34px 12px 30px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 45%,#1d4937 0%,#10291f 36%,#090f13 74%);border-bottom:1px solid #d5ad6640}
 .royal-stage:before,.royal-stage:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #d9b36c2b;border-radius:50%;width:min(86vw,760px);aspect-ratio:1;box-shadow:0 0 0 14px #d9b36c08,0 0 0 38px #d9b36c05,0 0 100px #d9b36c10}
 .royal-stage:after{width:min(64vw,560px);transform:rotate(45deg);border-style:dashed;opacity:.55}
