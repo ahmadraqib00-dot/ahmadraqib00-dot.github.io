@@ -62,7 +62,7 @@ jobs:
               if tag not in s:
                   app=s.find('<application')
                   if app<0: raise SystemExit('Application tag not found in generated manifest')
-                  s=s[:app]+tag+'\\n    '+s[app:]
+                  s=s[:app]+tag+'\n    '+s[app:]
           marker='<activity'
           start=s.find(marker)
           if start<0: raise SystemExit('Main activity not found in generated manifest')
