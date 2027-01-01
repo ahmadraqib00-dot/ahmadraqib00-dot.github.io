@@ -66,12 +66,12 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1 from public.game_room_players p
     where p.room_id = p_room_id and p.user_id = auth.uid()
   );
-$;
+$$;
 
 revoke all on function public.royal_game_is_room_member(uuid) from public;
 grant execute on function public.royal_game_is_room_member(uuid) to authenticated;
