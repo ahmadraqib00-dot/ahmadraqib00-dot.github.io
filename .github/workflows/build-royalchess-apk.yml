@@ -45,16 +45,43 @@ jobs:
         run: |
           test -n "$KEYSTORE_B64" || { echo "::error::Add repository secret ROYALCHESS_KEYSTORE_BASE64"; exit 1; }
           test -n "$KEYSTORE_PASSWORD" || { echo "::error::Add repository secret ROYALCHESS_KEYSTORE_PASSWORD"; exit 1; }
+          echo "Both signing secrets are present."
 
-      - name: Restore private release key
+      - name: Restore and diagnose private release key
         working-directory: android
         env:
           KEYSTORE_B64: ${{ secrets.ROYALCHESS_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ROYALCHESS_KEYSTORE_PASSWORD }}
+        shell: bash
         run: |
-          printf '%s' "$KEYSTORE_B64" | base64 --decode > royalchess-upload-key.keystore
+          set -euo pipefail
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > royalchess-upload-key.keystore || {
+            echo "::error::The Base64 secret is not valid Base64. Re-copy the complete ROYALCHESS_KEYSTORE_BASE64 value."
+            exit 1
+          }
           chmod 600 royalchess-upload-key.keystore
-          keytool -list -keystore royalchess-upload-key.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess >/dev/null
+          KEY_BYTES=$(wc -c < royalchess-upload-key.keystore | tr -d ' ')
+          echo "Decoded keystore size: ${KEY_BYTES} bytes."
+          if [ "$KEY_BYTES" -lt 1000 ]; then
+            echo "::error::Decoded keystore is unexpectedly small; the Base64 value was likely truncated."
+            exit 1
+          fi
+          if ! keytool -list -keystore royalchess-upload-key.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess > key-check.txt 2>&1; then
+            echo "::error::The keystore file was decoded, but Java could not open alias 'royalchess'."
+            echo "Safe diagnostic from keytool (no secret values are printed):"
+            sed -E 's/([Pp]assword|[Kk]ey[Pp]assword)[^:]*:.*/\1: [REDACTED]/' key-check.txt | tail -n 8
+            echo "Check that BASE64 is the complete one-line keystore content and PASSWORD is the matching password."
+            exit 1
+          fi
+          rm -f key-check.txt
+          ACTUAL_FP=$(keytool -list -v -keystore royalchess-upload-key.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess | awk -F': ' '/SHA256:/{print $2; exit}')
+          EXPECTED_FP="51:5F:B0:1D:65:0C:A5:0D:03:B1:79:DB:47:2C:C3:20:3C:24:D5:8A:2D:71:64:E2:9C:10:6C:40:7A:BE:43:02"
+          if [ "$ACTUAL_FP" != "$EXPECTED_FP" ]; then
+            echo "::error::The keystore opens, but its SHA-256 fingerprint does not match the website signing fingerprint."
+            echo "Actual fingerprint: $ACTUAL_FP"
+            exit 1
+          fi
+          echo "Signing key verified successfully; fingerprint matches the website."
 
       - name: Install Bubblewrap
         run: npm install --global @bubblewrap/cli
