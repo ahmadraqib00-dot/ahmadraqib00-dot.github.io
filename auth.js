@@ -101,6 +101,14 @@ async function loadRoyalIq(user){
   const list=$('royalIqLeaderboard');if(list){list.replaceChildren();const li=document.createElement('li');li.textContent='لیستی یاریزانان دوای دامەزراندنی بنکەدراوە دەردەکەوێت.';list.append(li)}
  }
 }
+window.ROYAL_ONLINE_REQUEST=async(payload)=>{
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session?.access_token)throw new Error('بۆ یاری ئۆنلاین بچۆ ژوورەوە.');
+ const {data,error}=await supabase.functions.invoke('royal-chess-online',{body:payload});
+ if(error)throw new Error(error.message||'پەیوەندی بە سێرڤەر سەرکەوتوو نەبوو.');
+ if(data?.error)throw new Error(data.error);
+ return data;
+};
 async function refresh(){
  const {data:{session}}=await supabase.auth.getSession();
  await loadRoyalIq(session?.user||null);
@@ -149,3 +157,5 @@ $('saveProfile')?.addEventListener('click',async()=>{
 
 supabase.auth.onAuthStateChange((event,session)=>{setTimeout(refresh,0);if(event==='PASSWORD_RECOVERY'){$('accountPanel')?.classList.remove('hidden');$('recoveryBox')?.classList.remove('hidden');accountStatus('وشەی نهێنیی نوێ بنووسە و پاشەکەوتی بکە.');}else if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
 refresh();
+
+window.ROYAL_REFRESH=refresh;
