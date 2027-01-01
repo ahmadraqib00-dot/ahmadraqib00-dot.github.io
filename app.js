@@ -57,6 +57,11 @@ $('cancelRandomMatch').onclick=async()=>{
 
 $('createRoom').onclick=async()=>{try{resetOnline();onlineStatus('ژوور لە سێرڤەر دروست دەکرێت...');const d=await onlineRequest({action:'create'});onlineRoomId=d.room.id;onlineColor='w';roomCode=d.room.code;$('roomCode').textContent=roomCode;$('joinCode').value=roomCode;onlineStatus('ژوور دروست بوو. کۆدەکە بۆ هاوڕێکەت بنێرە.');startOnlinePolling()}catch(e){onlineStatus(e.message||'دروستکردنی ژوور سەرکەوتوو نەبوو.')}}
 $('joinRoom').onclick=async()=>{const code=$('joinCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){onlineStatus('کۆدی ٦ پیت/ژمارەی ژوور بنووسە.');return}try{resetOnline();onlineStatus('بە سێرڤەرەوە پەیوەست دەبیت...');const d=await onlineRequest({action:'join',code});onlineRoomId=d.room.id;onlineColor='b';beginOnline('b');startOnlinePolling()}catch(e){onlineStatus(e.message||'چوونە ژوورەوە سەرکەوتوو نەبوو.')}}
+window.addEventListener('royal-start-friend-game',e=>{
+ const room=e.detail;if(!room?.room?.id)return;
+ resetOnline();onlineRoomId=room.room.id;onlineColor=room.color;mode='online';
+ beginOnline(room.color);startOnlinePolling();
+});
 $('shopOpen').onclick=()=>{stopTimer();$('gamehub').classList.add('hidden');$('royalShop').classList.remove('hidden');document.querySelector('.ad-home').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})};$('accountOpen').onclick=()=>{$('accountPanel')?.classList.remove('hidden');$('accountEmail')?.focus()};$('shopBack').onclick=()=>{ $('royalShop').classList.add('hidden'); screen('welcome'); };
 let selectedPack=null;
 document.querySelectorAll('[data-pack]').forEach(btn=>btn.addEventListener('click',()=>{
