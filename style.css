@@ -928,3 +928,11 @@
 .account-card>#accountGoogle,.account-card>#accountApple{width:100%;margin-top:8px}
 .account-separator{color:#8e9ba4;margin:12px 0 2px;font-size:12px}
 #accountStatus{min-height:28px;color:#f0d49c;overflow-wrap:anywhere}
+
+/* Profile photo directly in account creation/login */
+.account-profile-pick{display:grid;justify-items:center;gap:7px;margin:14px 0 12px}
+.account-profile-pick img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #d9b36c;background:#17231f}
+.account-profile-pick label{display:inline-block!important;margin:0!important;padding:8px 13px;border:1px solid #a9874d;border-radius:10px;background:#18251f;color:#f0d49c!important;cursor:pointer}
+.account-profile-pick input{display:none}
+.account-profile-pick small{color:#9eabb1;font-size:11px}
+#accountDisplayName{direction:rtl!important;text-align:right!important}
