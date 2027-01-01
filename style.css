@@ -887,3 +887,9 @@
 .payment-brand.korek{background:linear-gradient(145deg,#f2c94c,#bb7b20);color:#172016;font-size:20px}
 .payment-status{font-size:10px;color:#e5c98f;text-align:end;max-width:105px;line-height:1.5}
 @media(max-width:390px){.payment-method{gap:8px;padding:10px}.payment-status{font-size:9px;max-width:88px}}
+
+/* Royal account and wallet */
+.royal-auth{margin:18px 0 26px;padding:20px;border:1px solid rgba(205,165,75,.35);border-radius:18px;background:linear-gradient(135deg,rgba(20,35,31,.96),rgba(10,16,21,.98));color:#f7f0dc}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.auth-head h3{margin:5px 0}.auth-head p,.royal-auth #authStatus{font-size:13px;color:#c9b98f}.auth-head small{color:#d8b45c;letter-spacing:2px}
+.auth-actions,.auth-row{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}.royal-auth button{border:1px solid rgba(218,181,91,.5);border-radius:10px;padding:11px 13px;background:#18251f;color:#f7edcf;cursor:pointer}.royal-auth button:hover{background:#34452f}.royal-auth input{flex:1;min-width:145px;padding:11px;border-radius:10px;border:1px solid #6e6244;background:#0c1215;color:#fff;direction:ltr;text-align:left}.coin-wallet strong{display:block}
+@media(max-width:520px){.auth-row>*{width:100%}.auth-actions>*{flex:1}}
