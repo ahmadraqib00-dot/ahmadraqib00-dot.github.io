@@ -162,10 +162,8 @@ async function royalFriendsRefresh(){
  try{
   const {data:{user}}=await supabase.auth.getUser();
   if(!user){say('سەرەتا بچۆ ژوورەوە.');return}
-  const {data:profile,error:profileError}=await supabase.from('royal_player_profiles').select('username').eq('user_id',user.id).maybeSingle();
-  if(profileError)throw profileError;
-  if($('royalUsername')&&profile?.username)$('royalUsername').value=profile.username;
   const data=await royalFriendsAction({action:'friends_list'});
+  if($('royalUsername')&&data.my_username)$('royalUsername').value=data.my_username;
   const list=$('royalFriendsList');if(list)list.replaceChildren();
   (data.friends||[]).forEach(item=>{
    const row=document.createElement('div');row.className='royal-friend-row';
