@@ -207,3 +207,85 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
  #damaScreen .dama-board{width:min(100%,calc(100dvh - 160px));max-height:calc(100dvh - 160px)}
 }
 @media(prefers-reduced-motion:reduce){.dama-piece-land,.dama-cell.dama-capture-flash:after{animation:none!important}}
+
+
+/* Final native phone fit: no vertical page scrolling during either board game. */
+@media(max-width:760px){
+ html:has(body.royal-mobile-ready #game:not(.hidden)),
+ body.royal-mobile-ready:has(#game:not(.hidden)),
+ body.royal-mobile-ready:has(#damaScreen:not(.hidden)){
+  width:100%;height:100dvh;min-height:0;overflow:hidden!important;overscroll-behavior:none;
+ }
+ body.royal-mobile-ready:has(#game:not(.hidden)) main,
+ body.royal-mobile-ready:has(#damaScreen:not(.hidden)) main{
+  width:100vw;height:100dvh;max-height:100dvh;margin:0;overflow:hidden!important;
+ }
+ body.royal-mobile-ready:has(#game:not(.hidden)) footer,
+ body.royal-mobile-ready:has(#damaScreen:not(.hidden)) footer{display:none!important}
+ #game.screen:not(.hidden){
+  height:100dvh;max-height:100dvh;min-height:0;overflow:hidden!important;
+  padding:calc(env(safe-area-inset-top) + 3px) 5px calc(env(safe-area-inset-bottom) + 3px);
+ }
+ #game .gamehead{flex:0 0 29px;min-height:29px}
+ #game .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 25px;gap:3px}
+ #game .playarea{min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:22px minmax(0,1fr) 22px 25px;gap:2px;padding:3px}
+ #game .player{min-height:22px;flex:none;font-size:10px}
+ #game .player b{font-size:10px;padding:3px 7px}
+ #board{
+  width:min(calc(100vw - 18px),calc(100dvh - 142px))!important;
+  height:auto!important;max-width:100%!important;max-height:100%!important;
+  aspect-ratio:1/1;min-height:0!important;justify-self:center;align-self:center;
+  flex:none!important;
+ }
+ #board canvas{display:block;width:100%!important;height:100%!important;min-height:0!important}
+ #game .actions{min-height:25px;height:25px;flex:none;margin:0}
+ #game .actions button{min-height:24px;padding:3px 7px;font-size:9px}
+ #game .layout aside{min-height:25px;height:25px}
+ #game .layout aside .panel:last-child{min-height:24px;height:24px;padding:1px 5px}
+ #radiohead{font-size:9px!important}
+ #listen,#stop{min-height:20px!important;padding:2px 7px!important;font-size:8px!important}
+ #game #status{min-height:13px;height:13px;line-height:13px;font-size:9px}
+}
+
+/* Dama: a true full-screen portrait table, with a real wooden frame and polished coins. */
+@media(max-width:760px){
+ #damaScreen.dama-screen:not(.hidden){
+  position:fixed!important;inset:0!important;z-index:100!important;
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  min-height:0!important;margin:0!important;padding:calc(env(safe-area-inset-top) + 4px) 6px calc(env(safe-area-inset-bottom) + 4px)!important;
+  display:flex!important;flex-direction:column!important;gap:4px!important;overflow:hidden!important;
+  background:radial-gradient(ellipse at 50% 42%,#153d2c,#07110f 76%)!important;
+ }
+ #damaScreen .dama-heading{flex:0 0 27px;min-height:27px;gap:5px;margin:0}
+ #damaScreen .dama-heading button{min-height:24px;padding:3px 7px;font-size:9px}
+ #damaScreen .dama-heading small,#damaScreen .dama-heading p{display:none}
+ #damaScreen .dama-heading h2{font-size:17px;line-height:1;margin:0}
+ #damaScreen .dama-toolbar{flex:0 0 27px;min-height:27px;gap:5px;justify-content:center;flex-wrap:nowrap;margin:0}
+ #damaScreen .dama-toolbar button{min-width:0;min-height:24px;padding:3px 8px;font-size:9px;white-space:nowrap}
+ #damaScreen .dama-layout{display:flex;flex:1;min-height:0;overflow:hidden;align-items:stretch}
+ #damaScreen .dama-board-frame{
+  width:100%;min-width:0;min-height:0;padding:6px!important;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+  border:7px solid #704522!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#3c2617,#171c17 35%,#24170f)!important;
+  box-shadow:inset 0 0 0 2px #e4c184,inset 0 0 0 5px #4b2c18,0 12px 30px #000b!important;
+  overflow:hidden;
+ }
+ #damaScreen .dama-player{flex:0 0 20px;min-height:20px;padding:0 3px;font-size:9px}
+ #damaScreen .dama-board{
+  width:min(100%,calc(100dvh - 125px))!important;
+  max-width:100%!important;max-height:calc(100dvh - 125px)!important;
+  height:auto!important;aspect-ratio:1;flex:0 1 auto;margin:auto;
+  border:5px solid #bd9252!important;border-radius:4px!important;
+  box-shadow:0 9px 22px #000c,inset 0 0 0 2px #f3d79c!important;
+ }
+ #damaScreen .dama-info{display:none!important}
+ #damaScreen #damaStatus{font-size:9px;min-height:14px;line-height:14px;margin:0;overflow:hidden}
+}
+@media(max-width:390px){
+ #damaScreen .dama-toolbar button{font-size:8px;padding:3px 5px}
+ #damaScreen .dama-board{width:min(100%,calc(100dvh - 118px))!important;max-height:calc(100dvh - 118px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #damaScreen .dama-piece,#damaScreen .dama-cell{transition:none!important}
+}
