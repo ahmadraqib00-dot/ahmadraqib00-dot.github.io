@@ -24,7 +24,7 @@ function syncOnlineState(room){
 }
 async function pollOnlineRoom(){if(!onlineRoomId)return;try{const d=await onlineRequest({action:'state',room_id:onlineRoomId});syncOnlineState(d.room)}catch(e){onlineStatus(e.message||'پەیوەندی بە سێرڤەر پچڕا.')}}
 function startOnlinePolling(){if(onlinePoll)clearInterval(onlinePoll);pollOnlineRoom();onlinePoll=setInterval(pollOnlineRoom,1200)}
-async function submitOnlineMove(from,to){if(!active||!onlineRoomId||game.turn()!==onlineColor)return;try{await onlineRequest({action:'move',room_id:onlineRoomId,from,to,promotion:'q'});selected=null;beep();await pollOnlineRoom()}catch(e){selected=null;onlineStatus(e.message||'جوڵەکە لە سێرڤەر قبوڵ نەکرا.');await pollOnlineRoom();draw()}}
+async function submitOnlineMove(from,to){if(!active||!onlineRoomId||game.turn()!==onlineColor)return;try{await onlineRequest({action:'move',room_id:onlineRoomId,from,to,promotion:'q'});selected=null;await pollOnlineRoom()}catch(e){selected=null;onlineStatus(e.message||'جوڵەکە لە سێرڤەر قبوڵ نەکرا.');await pollOnlineRoom();draw()}}
 
 function matchmakingStatus(s){const el=$('matchmakingStatus');if(el)el.textContent=s}
 async function checkRandomMatch(){
