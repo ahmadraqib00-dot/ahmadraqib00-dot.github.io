@@ -1,0 +1,91 @@
+name: Build ROYALCHESS Native Android
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-royalchess-native.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Install dependencies
+        run: npm install
+      - name: Bundle standalone chess app
+        run: npm run build
+      - name: Generate Capacitor Android project
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Configure deep link and release signing
+        working-directory: mobile
+        env:
+          KEYSTORE_B64: ${{ secrets.ROYALCHESS_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ROYALCHESS_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" || { echo "::error::Missing ROYALCHESS_KEYSTORE_BASE64"; exit 1; }
+          test -n "$KEYSTORE_PASSWORD" || { echo "::error::Missing ROYALCHESS_KEYSTORE_PASSWORD"; exit 1; }
+          mkdir -p android/app
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > android/app/royalchess-release.keystore
+          keytool -list -keystore android/app/royalchess-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess >/dev/null
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('android/app/src/main/AndroidManifest.xml')
+          s=p.read_text()
+          marker='<activity'
+          start=s.find(marker)
+          if start<0: raise SystemExit('Main activity not found in generated manifest')
+          end=s.find('>',start)
+          activity=s[start:end+1]
+          if 'royalchess://auth/callback' not in s:
+              s=s[:end]+'''\n            <intent-filter android:autoVerify="false">\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="royalchess" android:host="auth" android:path="/callback" />\n            </intent-filter>'''+s[end+1:]
+          p.write_text(s)
+          p=Path('android/app/build.gradle')
+          s=p.read_text()
+          if 'signingConfigs {' not in s:
+              s=s.replace('android {','''android {\n    signingConfigs {\n        release {\n            storeFile file("royalchess-release.keystore")\n            storePassword System.getenv("ROYALCHESS_KEYSTORE_PASSWORD")\n            keyAlias "royalchess"\n            keyPassword System.getenv("ROYALCHESS_KEYSTORE_PASSWORD")\n        }\n    }''',1)
+          if 'signingConfig signingConfigs.release' not in s:
+              s=s.replace('buildTypes {','buildTypes {\n        release { signingConfig signingConfigs.release }',1)
+          p.write_text(s)
+          PY
+      - name: Build signed APK and AAB
+        env:
+          ROYALCHESS_KEYSTORE_PASSWORD: ${{ secrets.ROYALCHESS_KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          ./gradlew --no-daemon assembleRelease bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ROYALCHESS-Native-Android
+          path: |
+            mobile/android/app/build/outputs/apk/release/*.apk
+            mobile/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove private signing key
+        if: always()
+        run: rm -f android/app/royalchess-release.keystore
