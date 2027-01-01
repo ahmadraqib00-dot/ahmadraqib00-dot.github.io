@@ -25,7 +25,19 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const action = String(body.action || "");
 
-    if (action === "matchmake") {\n      const { data, error } = await admin.rpc("royal_matchmake_chess", { p_user_id: user.id });\n      if (error) throw error;\n      return json(data);\n    }\n\n    if (action === "cancel_matchmaking") {\n      const { data, error } = await admin.rpc("royal_cancel_chess_matchmaking", { p_user_id: user.id });\n      if (error) throw error;\n      return json({ ok: true, cancelled: data });\n    }\n\n    if (action === "create") {
+    if (action === "matchmake") {
+      const { data, error } = await admin.rpc("royal_matchmake_chess", { p_user_id: user.id });
+      if (error) throw error;
+      return json(data);
+    }
+
+    if (action === "cancel_matchmaking") {
+      const { data, error } = await admin.rpc("royal_cancel_chess_matchmaking", { p_user_id: user.id });
+      if (error) throw error;
+      return json({ ok: true, cancelled: data });
+    }
+
+    if (action === "create") {
       const code = crypto.randomUUID().replaceAll("-", "").slice(0, 6).toUpperCase();
       const { data, error } = await admin.from("royal_chess_rooms").insert({
         code, white_player: user.id, status: "waiting"
