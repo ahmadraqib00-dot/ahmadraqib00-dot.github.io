@@ -49,13 +49,23 @@ export function initRoyalChess3D(container,onSquareClick){
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.userData={type,color};return g
  }
  function pos(sq,flip){let x=sq.charCodeAt(0)-97-3.5,z=4.5-Number(sq[1]);if(flip){x=-x;z=-z}return new THREE.Vector3(x,.16,z)}
- const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let flipped=false,lastKey='',audio=null,down=null;
+ const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let flipped=false,lastKey='',audio=null,down=null,previousBoard=null;
  renderer.domElement.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
  renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const delta=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(delta>8)return;const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(tiles,false)[0];if(hit?.object?.userData?.square)onSquareClick(hit.object.userData.square)});
  function sound(capture){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio ||=new C();if(audio.state==='suspended')audio.resume();const now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain(),f=audio.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(capture?110:160,now);o.frequency.exponentialRampToValueAtTime(65,now+.13);f.type='lowpass';f.frequency.value=430;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(capture?.18:.12,now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+.19);o.connect(f);f.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+.2)}catch(e){}}
  function moveAnim(mesh,target){const from=mesh.position.clone(),start=performance.now(),duration=260;function tick(now){const t=Math.min(1,(now-start)/duration),ease=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;mesh.position.x=THREE.MathUtils.lerp(from.x,target.x,ease);mesh.position.z=THREE.MathUtils.lerp(from.z,target.z,ease);mesh.position.y=.16+Math.sin(Math.PI*t)*.42;if(t<1)requestAnimationFrame(tick);else mesh.position.copy(target)}requestAnimationFrame(tick)}
  function update(board,selected,legal,last,flip){
-  flipped=!!flip;const key=last?last.from+'-'+last.to:'';
+  flipped=!!flip;
+  if(!last&&previousBoard){
+   const froms=[],tos=[];let changes=0;
+   for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const before=previousBoard[r][c],after=board[r][c];
+    if((before?.type!==after?.type)||(before?.color!==after?.color)){changes++;const sq=String.fromCharCode(97+c)+(8-r);if(before)froms.push({sq,p:before});if(after)tos.push({sq,p:after});}
+   }
+   if(changes>=2&&changes<=4){outer:for(const f of froms)for(const t of tos)if(f.sq!==t.sq&&f.p.color===t.p.color){last={from:f.sq,to:t.sq};break outer;}}
+  }
+  previousBoard=board.map(row=>row.map(p=>p?{type:p.type,color:p.color}:null));
+  const key=last?last.from+'-'+last.to:'';
   const justMoved=!!(key&&key!==lastKey);
   if(justMoved){const moving=pieces.get(last.from),captured=pieces.get(last.to);if(captured){scene.remove(captured);pieces.delete(last.to)}if(moving){pieces.delete(last.from);pieces.set(last.to,moving);moveAnim(moving,pos(last.to,flipped))}sound(!!captured)}
   lastKey=key;const present=new Set();
