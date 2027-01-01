@@ -57,7 +57,7 @@ let auth=await fs.readFile(path.join(root,'auth.js'),'utf8');
 auth=auth.replace("https://esm.sh/@supabase/supabase-js@2","@supabase/supabase-js")
  .replace("const redirectTo='https://ahmadraqib00-dot.github.io/';","const redirectTo=window.ROYAL_AUTH_REDIRECT;")
  .replaceAll('location.origin+location.pathname','window.ROYAL_AUTH_REDIRECT')
- .replace('detectSessionInUrl:true','detectSessionInUrl:false');
+ .replace('detectSessionInUrl:true','detectSessionInUrl:false')
  .replace("const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo,queryParams:{prompt:'select_account'}}});",
  "const native=!!window.ROYAL_OPEN_OAUTH;const {data,error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo,queryParams:{prompt:'select_account'},...(native?{skipBrowserRedirect:true}:{})}});if(!error&&native&&data?.url)await window.ROYAL_OPEN_OAUTH(data.url);");
 if(auth.includes('location.origin')||auth.includes('ahmadraqib00-dot.github.io'))throw new Error('Native auth still contains a website redirect; refusing to build.');
