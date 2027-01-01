@@ -170,7 +170,7 @@ function play(m){
   if(nextCaps.length){
    chain={from:[nr,nc],captured:[...capSet],visited:[...visited],lastDir:m.dir};
    const max=bestCaptureDepth(board,nr,nc,capSet,m.dir,visited);
-   chainMoves=nextCaps.filter(x=>1+bestCaptureDepth(applyCaptureState(board,x),x.to[0],x.to[1],new Set([...capSet,...x.cap.map(([a,b])=>a+','+b])),x.dir,new Set([...visited,x.to[0]+','+x.to[1]]))===max);
+   chainMoves=nextCaps.filter(x=>1+bestCaptureDepth(applyCaptureState(board,x),x.to[0],x.to[1],new Set([...capSet,...x.cap.map(([a,b])=>a+','+b)]),x.dir,new Set([...visited,x.to[0]+','+x.to[1]]))===max);
    selected=[nr,nc];render();status('خواردنی زنجیرەیی ناچارییە؛ هەمان مۆرە بەکاربهێنە.');if(mode==='ai'&&turn==='b')aiTimer=setTimeout(aiTurn,500);return;
   }
  }
