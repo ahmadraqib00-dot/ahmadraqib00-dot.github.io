@@ -11,6 +11,8 @@ async function refresh(){
  if(!session){$('authIdentity').textContent='بۆ بینینی جزدان بچۆ ژوورەوە';balance('— — —');return}
  const u=session.user;
  $('authIdentity').textContent=u.email||u.phone||u.user_metadata?.full_name||'هەژماری Royal';
+ $('profileName').value=u.user_metadata?.display_name||u.user_metadata?.full_name||'';
+ $('profileAvatar').src=u.user_metadata?.avatar_url||$('profileAvatar').src;
  const {data,error}=await supabase.from('royal_wallets').select('balance').eq('user_id',u.id).maybeSingle();
  if(error){status('هەژمارەکەت پەیوەستە؛ بۆ دروستبوونی جزدان SQL ـی ROYAL GAME پێویستە.');balance('—');}
  else balance(data?.balance??0);
@@ -21,5 +23,30 @@ $('emailSignIn')?.addEventListener('click',async()=>{const email=$('authEmail').
 $('phoneSend')?.addEventListener('click',async()=>{const phone=$('authPhone').value.trim();if(!/^\+[1-9]\d{7,14}$/.test(phone)){status('ژمارەکە بە کۆدی وڵات بنووسە، وەک +964...');return}const {error}=await supabase.auth.signInWithOtp({phone});status(error?error.message:'کۆدی SMS نێردرا.')});
 $('phoneVerify')?.addEventListener('click',async()=>{const phone=$('authPhone').value.trim(),token=$('authOtp').value.trim();const {error}=await supabase.auth.verifyOtp({phone,token,type:'sms'});status(error?error.message:'چوونەژوورەوە سەرکەوتوو بوو.');if(!error)refresh()});
 $('signOut')?.addEventListener('click',async()=>{await supabase.auth.signOut();status('لە هەژمارەکەت دەرچوویت.');refresh()});
+
+$('profilePhoto')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>5*1024*1024){status('وێنەکە دەبێت لە ٥ مێگابایت کەمتر بێت.');e.target.value='';return}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){status('تەنها JPG، PNG یان WEBP قبوڵە.');e.target.value='';return}$('profileAvatar').src=URL.createObjectURL(f)});
+$('saveProfile')?.addEventListener('click',async()=>{
+ const {data:{user}}=await supabase.auth.getUser();
+ if(!user){status('سەرەتا بچۆ ژوورەوە.');return}
+ const name=$('profileName').value.trim();
+ if(!name){status('ناوی یاریزان بنووسە.');return}
+ let avatar=user.user_metadata?.avatar_url||null;
+ const file=$('profilePhoto').files?.[0];
+ if(file){
+   status('وێنەکە بار دەکرێت...');
+   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const path=user.id+'/avatar.'+ext;
+   const {error:upErr}=await supabase.storage.from('royal-avatars').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});
+   if(upErr){status('بارکردنی وێنە سەرکەوتوو نەبوو: '+upErr.message+' — SQL ـی profile setup جێبەجێ بکە.');return}
+   const {data}=supabase.storage.from('royal-avatars').getPublicUrl(path);
+   avatar=data.publicUrl+'?v='+Date.now();
+ }
+ const {error}=await supabase.auth.updateUser({data:{display_name:name,avatar_url:avatar}});
+ if(error){status('پڕۆفایل نوێ نەکرایەوە: '+error.message);return}
+ $('authIdentity').textContent=name;
+ if(avatar)$('profileAvatar').src=avatar;
+ status('پڕۆفایلەکەت پاشەکەوت کرا.');$('profilePhoto').value='';
+});
+
 supabase.auth.onAuthStateChange(()=>setTimeout(refresh,0));
 refresh();
