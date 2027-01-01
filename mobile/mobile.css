@@ -84,7 +84,7 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 
 
 /* ROYALCHESS native mobile: the complete match stays inside one viewport. */
-@media(max-width:760px){
+@media(max-width:760px), (max-height:520px) and (orientation:landscape){
   body.royal-mobile-ready:has(#game:not(.hidden)){height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
   body.royal-mobile-ready:has(#game:not(.hidden)) main{width:100vw;height:100dvh;max-height:100dvh;margin:0;overflow:hidden}
   body.royal-mobile-ready:has(#game:not(.hidden)) footer{display:none!important}
@@ -122,7 +122,7 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
   #matchmakingStatus{min-height:45px;padding:9px;border-radius:9px;background:#07130f;color:#f0d69f!important;font-size:12px}
   #cancelRandomMatch{padding:6px 10px;font-size:10px;min-height:28px}
 }
-@media(max-width:760px) and (orientation:landscape){
+@media(max-width:760px) and (orientation:landscape), (max-height:520px) and (orientation:landscape){
   #game.screen:not(.hidden){padding:4px 7px}
   #game .gamehead{flex-basis:29px;min-height:29px}
   #game .layout{grid-template-columns:minmax(0,1fr) 108px;grid-template-rows:minmax(0,1fr);gap:5px}
