@@ -19,17 +19,14 @@ async function copyTree(src,dst,rel=''){
   }
 }
 await copyTree(root,out);
+await fs.copyFile(path.join(root,'dama.js'),path.join(out,'dama.js'));
 let html=await fs.readFile(path.join(root,'index.html'),'utf8');
 html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<script type="importmap">[\s\S]*?<\/script>/i,'')
  .replace(/<script[^>]+peerjs[^>]*><\/script>/gi,'')
- .replace(/<script[^>]+dama\.js[^>]*><\/script>/gi,'')
  .replace(/<script>\s*\(adsbygoogle[\s\S]*?<\/script>/gi,'')
- .replace(/<section id="damaScreen"[\s\S]*?<\/section>/i,'')
  .replace(/<article class="game-card">[\s\S]*?ROYAL DOMINOS[\s\S]*?<\/article>/i,'')
- .replace(/<article class="game-card dama-card">[\s\S]*?<\/article>/i,'')
  .replace(/<article class="orbit-game orbit-domino">[\s\S]*?<\/article>/i,'')
- .replace(/<article class="orbit-game orbit-dama">[\s\S]*?<\/article>/i,'')
  .replace(/<div class="stage-kicker">[^<]*<\/div>/,'<div class="stage-kicker">♛ ROYALCHESS · KURDISH CHESS ♛</div>')
  .replace(/<p id="intro" class="stage-subtitle">[\s\S]*?<\/p>/,'<p id="intro" class="stage-subtitle">شەترەنجی پاشایان؛ یاریی ئۆنلاین و هاوڕێکان</p>')
  .replace(/<div class="stage-footer">[\s\S]*?<\/div>/,'<div class="stage-footer">✦ شەترەنجی پاشایان • بە ڕۆحی کوردی ✦</div>')
