@@ -57,6 +57,12 @@ jobs:
           from pathlib import Path
           p=Path('android/app/src/main/AndroidManifest.xml')
           s=p.read_text()
+          for permission in ('android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS'):
+              tag=f'<uses-permission android:name="{permission}" />'
+              if tag not in s:
+                  app=s.find('<application')
+                  if app<0: raise SystemExit('Application tag not found in generated manifest')
+                  s=s[:app]+tag+'\\n    '+s[app:]
           marker='<activity'
           start=s.find(marker)
           if start<0: raise SystemExit('Main activity not found in generated manifest')
