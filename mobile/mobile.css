@@ -369,3 +369,19 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 /* Build revision: board edge initialization fix for realistic set. */
 
 /* Native build revision: adaptive 3D performance, shared highlight resources, and GPU cleanup. */
+
+
+/* FINAL PHONE GAME VIEW: true edge-to-edge board; controls float above it. */
+@media(max-width:900px){
+ html:has(body.royal-mobile-ready #game:not(.hidden)),body.royal-mobile-ready:has(#game:not(.hidden)),body.royal-mobile-ready:has(#game:not(.hidden)) main,body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden){width:100vw!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ body.royal-mobile-ready:has(#game:not(.hidden)) #game.screen:not(.hidden){position:fixed!important;inset:0!important;z-index:100!important;display:flex!important;flex-direction:column!important;background:#080f0d!important}
+ #game .gamehead{position:absolute!important;inset:0 0 auto!important;height:0!important;min-height:0!important;flex:none!important;padding:0!important;margin:0!important;z-index:20!important;pointer-events:none}
+ #game .gamehead b{display:none!important}
+ #game .gamehead #exit{position:absolute!important;top:calc(env(safe-area-inset-top) + 8px)!important;right:10px!important;z-index:22!important;pointer-events:auto!important;background:#07130fdd!important;border:1px solid #d7b66f!important;box-shadow:0 3px 15px #0009!important}
+ #game .layout{position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;flex:1!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+ #game .playarea{width:100vw!important;height:100dvh!important;min-height:0!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#080f0d!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+ #game #board{width:min(100vw,100dvh)!important;height:min(100vw,100dvh)!important;max-width:100vw!important;max-height:100dvh!important;min-height:0!important;aspect-ratio:1/1!important;flex:0 0 auto!important;margin:auto!important;border:2px solid #d7b66f!important;border-radius:3px!important;box-shadow:0 0 0 3px #cba65b25,0 10px 38px #000c!important}
+ #game #board canvas{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important}
+ #game .layout>aside{position:absolute!important;left:50%!important;bottom:calc(env(safe-area-inset-bottom) + 5px)!important;transform:translateX(-50%)!important;z-index:21!important}
+ #game #status{top:calc(env(safe-area-inset-top) + 8px)!important;left:12px!important;transform:none!important;z-index:21!important;text-shadow:0 2px 5px #000!important}
+}
