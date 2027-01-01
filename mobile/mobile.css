@@ -367,3 +367,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 /* Build revision: realistic walnut board and sculpted chess set 2027-01-01. */
 
 /* Build revision: board edge initialization fix for realistic set. */
+
+/* Native build revision: adaptive 3D performance, shared highlight resources, and GPU cleanup. */
