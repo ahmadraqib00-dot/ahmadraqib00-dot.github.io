@@ -547,3 +547,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
   #game #status{flex:0 0 16px!important;min-height:16px!important;height:16px!important;margin:0!important;font-size:11px!important}
   footer{display:none!important}
 }
+
+/* Native camera rotation compatibility rebuild trigger. */
