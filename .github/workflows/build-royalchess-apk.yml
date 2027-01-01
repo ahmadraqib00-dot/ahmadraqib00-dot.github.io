@@ -88,7 +88,7 @@ jobs:
 
       - name: Generate Android project
         working-directory: android
-        run: bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
+        run: printf 'n\n' | bubblewrap update --skipVersionUpgrade --manifest=./twa-manifest.json
 
       - name: Build signed APK and App Bundle
         working-directory: android
@@ -110,4 +110,3 @@ jobs:
       - name: Remove private signing key
         if: always()
         run: rm -f android/royalchess-upload-key.keystore
-# Recheck release signing secrets after refresh
