@@ -12,8 +12,8 @@ const sideName=c=>c==='r'?'سوور':'ڕەش';
 function initial(){
  if(aiTimer){clearTimeout(aiTimer);aiTimer=null}
  board=Array.from({length:N},()=>Array(N).fill(null));
- for(let r=0;r<2;r++)for(let c=0;c<N;c++)board[r][c]={c:'b',k:false};
- for(let r=6;r<8;r++)for(let c=0;c<N;c++)board[r][c]={c:'r',k:false};
+ for(let r=1;r<3;r++)for(let c=0;c<N;c++)board[r][c]={c:'b',k:false};
+ for(let r=5;r<7;r++)for(let c=0;c<N;c++)board[r][c]={c:'r',k:false};
  turn='r';selected=null;over=false;history=[];thinking=false;chain=null;chainMoves=[];
  status('نۆرەی سوورە؛ مۆرەیەک هەڵبژێرە.');
  render();
