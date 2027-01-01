@@ -289,3 +289,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 @media(prefers-reduced-motion:reduce){
  #damaScreen .dama-piece,#damaScreen .dama-cell{transition:none!important}
 }
+
+/* Build revision: 2027-01-01 royal dama polish + full-screen boards. */
