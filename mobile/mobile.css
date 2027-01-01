@@ -363,3 +363,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 /* Dama is not part of the ROYALCHESS app UI. */
 #damaScreen{display:none!important}
 /* Trigger native rebuild with final call cleanup and chess board styling. */
+
+/* Build revision: realistic walnut board and sculpted chess set 2027-01-01. */
