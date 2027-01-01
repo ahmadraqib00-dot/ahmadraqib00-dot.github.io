@@ -50,6 +50,9 @@ jobs:
           mkdir -p android/app
           printf '%s' "$KEYSTORE_B64" | base64 --decode > android/app/royalchess-release.keystore
           keytool -list -keystore android/app/royalchess-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess >/dev/null
+          ACTUAL_FP=$(keytool -list -v -keystore android/app/royalchess-release.keystore -storepass "$KEYSTORE_PASSWORD" -alias royalchess | awk -F': ' '/SHA256:/{print $2; exit}')
+          EXPECTED_FP="9C:2A:98:DE:96:14:42:DE:E5:3F:6F:9B:E5:EB:5A:54:61:2C:29:DE:C7:5F:7C:D4:C8:9A:A6:19:20:70:3D:4A"
+          test "$ACTUAL_FP" = "$EXPECTED_FP" || { echo "::error::Signing key fingerprint mismatch"; exit 1; }
           python3 - <<'PY'
           from pathlib import Path
           p=Path('android/app/src/main/AndroidManifest.xml')
@@ -60,7 +63,7 @@ jobs:
           end=s.find('>',start)
           activity=s[start:end+1]
           if 'royalchess://auth/callback' not in s:
-              s=s[:end]+'''\n            <intent-filter android:autoVerify="false">\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="royalchess" android:host="auth" android:path="/callback" />\n            </intent-filter>'''+s[end+1:]
+              s=s[:end+1]+'''\n            <intent-filter android:autoVerify="false">\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="royalchess" android:host="auth" android:path="/callback" />\n            </intent-filter>'''+s[end+1:]
           p.write_text(s)
           p=Path('android/app/build.gradle')
           s=p.read_text()
