@@ -21,8 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: mobile/package-lock.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -69,7 +67,13 @@ jobs:
           if 'signingConfigs {' not in s:
               s=s.replace('android {','''android {\n    signingConfigs {\n        release {\n            storeFile file("royalchess-release.keystore")\n            storePassword System.getenv("ROYALCHESS_KEYSTORE_PASSWORD")\n            keyAlias "royalchess"\n            keyPassword System.getenv("ROYALCHESS_KEYSTORE_PASSWORD")\n        }\n    }''',1)
           if 'signingConfig signingConfigs.release' not in s:
-              s=s.replace('buildTypes {','buildTypes {\n        release { signingConfig signingConfigs.release }',1)
+              import re
+              match=re.search(r'(buildTypes\\s*\\{[\\s\\S]*?release\\s*\\{)',s)
+              if match:
+                  pos=match.end()
+                  s=s[:pos]+'\\n            signingConfig signingConfigs.release'+s[pos:]
+              else:
+                  s=s.replace('buildTypes {','buildTypes {\\n        release { signingConfig signingConfigs.release }',1)
           p.write_text(s)
           PY
       - name: Build signed APK and AAB
