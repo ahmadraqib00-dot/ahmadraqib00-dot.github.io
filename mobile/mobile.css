@@ -359,3 +359,7 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 /* Native Android build trigger: ROYAL voice-call and premium chess piece updates 2027-01-01. */
 
 /* Build trigger: final voice session cleanup and secure mic lifecycle. */
+
+/* Dama is not part of the ROYALCHESS app UI. */
+#damaScreen{display:none!important}
+/* Trigger native rebuild with final call cleanup and chess board styling. */
