@@ -321,3 +321,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
  #game #board{width:min(calc(100dvh - 62px),calc(100vw - 24px));max-height:calc(100dvh - 62px)}
  #game .layout>aside{bottom:calc(env(safe-area-inset-bottom) + 3px)}
 }
+
+/* Native build revision: chess 8K rendering update 2027-01-01 */
