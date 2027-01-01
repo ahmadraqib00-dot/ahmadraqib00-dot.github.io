@@ -1136,3 +1136,59 @@ footer span:first-child{color:#a51429!important}
 .dama-info ul{padding-inline-start:20px}.dama-info small{display:block;color:#a9b4bd;font-size:11px;line-height:1.8;border-top:1px solid #ffffff18;padding-top:12px}
 #damaStatus{color:var(--gold);font-weight:700;min-height:35px}
 @media(max-width:700px){.dama-layout{grid-template-columns:1fr}.dama-heading{align-items:flex-start}.dama-heading h2{font-size:27px}.dama-board-frame{padding:8px}.dama-piece{font-size:clamp(18px,7vw,32px)}}
+
+
+/* ROYAL CHESS — sculpted 3D piece finish */
+.piece{
+  display:inline-block;
+  position:relative;
+  z-index:1;
+  line-height:1;
+  transform:translateY(-2px) perspective(180px) rotateX(7deg);
+  transform-origin:50% 85%;
+  -webkit-font-smoothing:antialiased;
+  transition:transform .16s ease,filter .16s ease;
+  user-select:none;
+}
+.piece.white{
+  color:#fff4d5;
+  -webkit-text-stroke:1.05px #6f5734;
+  background:linear-gradient(145deg,#ffffff 5%,#fff0c8 34%,#d8b878 72%,#fff5d9 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 1px 0 #a78a55,
+    0 2px 0 #8c7145,
+    0 3px 0 #6d5738,
+    0 4px 1px #302719,
+    0 5px 7px #000b;
+  filter:drop-shadow(0 2px 1px #0008);
+}
+.piece.black{
+  color:#252b30;
+  -webkit-text-stroke:1px #d8c18e;
+  background:linear-gradient(145deg,#8b969a 0%,#303a40 28%,#11191f 66%,#53616a 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:
+    0 1px 0 #59636a,
+    0 2px 0 #303a40,
+    0 3px 0 #1a2228,
+    0 4px 1px #090d10,
+    0 5px 7px #000c;
+  filter:drop-shadow(0 2px 1px #0009);
+}
+.square:has(.piece):hover .piece{
+  transform:translateY(-4px) perspective(180px) rotateX(7deg) scale(1.04);
+}
+.square.selected .piece{
+  transform:translateY(-4px) perspective(180px) rotateX(7deg) scale(1.06);
+  filter:drop-shadow(0 0 5px #f2c56d);
+}
+@media(max-width:740px){
+  .piece.white,.piece.black{
+    text-shadow:0 1px 0 #76613e,0 2px 0 #51432d,0 3px 1px #17130d,0 4px 5px #0009;
+  }
+}
