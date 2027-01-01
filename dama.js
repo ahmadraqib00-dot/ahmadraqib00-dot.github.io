@@ -4,7 +4,7 @@ const screen=$('damaScreen');if(!screen)return;
 
 const N=8, ORTHO=[[1,0],[-1,0],[0,1],[0,-1]];
 let board=[],turn='r',selected=null,mode='ai',over=false,history=[],thinking=false;
-let chain=null,chainMoves=[],aiTimer=null;
+let chain=null,chainMoves=[],aiTimer=null,lastMove=null;
 const inside=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
 const enemy=(a,b)=>a&&b&&a.c!==b.c;
 const copyBoard=b=>b.map(row=>row.map(p=>p?{c:p.c,k:p.k}:null));
@@ -14,7 +14,7 @@ function initial(){
  board=Array.from({length:N},()=>Array(N).fill(null));
  for(let r=1;r<3;r++)for(let c=0;c<N;c++)board[r][c]={c:'b',k:false};
  for(let r=5;r<7;r++)for(let c=0;c<N;c++)board[r][c]={c:'r',k:false};
- turn='r';selected=null;over=false;history=[];thinking=false;chain=null;chainMoves=[];
+ turn='r';selected=null;over=false;history=[];thinking=false;chain=null;chainMoves=[];lastMove=null;
  status('نۆرەی سوورە؛ مۆرەیەک هەڵبژێرە.');
  render();
 }
@@ -129,15 +129,18 @@ function render(){
   const cell=document.createElement('button');cell.type='button';cell.className='dama-cell '+((r+c)%2?'dama-dark':'dama-light');
   cell.setAttribute('aria-label',(r+1)+','+(c+1));
   const p=board[r][c];
+  if(lastMove&&lastMove.to[0]===r&&lastMove.to[1]===c)cell.classList.add('dama-last-move');
+  if(lastMove&&lastMove.cap.some(([a,b])=>a===r&&b===c))cell.classList.add('dama-capture-flash');
   if(selected&&selected[0]===r&&selected[1]===c)cell.classList.add('chosen');
   if(p){if(p.c===turn&&legal.some(m=>m.from[0]===r&&m.from[1]===c))cell.classList.add('dama-selectable');
    const piece=document.createElement('span');piece.className='dama-piece '+(p.c==='r'?'red-piece':'black-piece')+(p.k?' king-piece':'');
-   piece.textContent=p.k?'ئ':'●';cell.append(piece)}
+   piece.textContent=p.k?'♛':'';if(lastMove&&lastMove.to[0]===r&&lastMove.to[1]===c)piece.classList.add('dama-piece-land');cell.append(piece)}
   if(selected&&legal.some(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]&&m.to[0]===r&&m.to[1]===c))cell.classList.add('dama-target');
   cell.onclick=()=>tap(r,c);root.append(cell);
  }
  $('damaTurn').textContent='نۆرەی '+sideName(turn);
  $('damaMoves').textContent=chain?'خواردنی زنجیرەیی · '+history.length+' جوڵە':history.length?history.length+' جوڵە':'هێشتا جوڵە نییە';
+ if(lastMove){const marker=lastMove;requestAnimationFrame(()=>{if(lastMove===marker)lastMove=null})}
 }
 function tap(r,c){
  if(over||thinking||(mode==='ai'&&turn==='b'))return;
@@ -154,6 +157,7 @@ function tap(r,c){
 }
 function play(m){
  const [r,c]=m.from,[nr,nc]=m.to,p=board[r][c];
+ lastMove={to:[nr,nc],cap:m.cap.map(([a,b])=>[a,b])};
  board[nr][nc]=p;board[r][c]=null;
  if(m.cap.length)for(const [cr,cc] of m.cap)board[cr][cc]=null;
  const wasKing=p.k;
@@ -199,7 +203,7 @@ function aiTurn(){
 $('damaModeAI').onclick=()=>{mode='ai';$('damaModeAI').classList.add('active');$('damaModeLocal').classList.remove('active');initial()};
 $('damaModeLocal').onclick=()=>{mode='local';$('damaModeLocal').classList.add('active');$('damaModeAI').classList.remove('active');initial()};
 $('damaNew').onclick=initial;
-$('damaBack').onclick=()=>{if(aiTimer)clearTimeout(aiTimer);screen.classList.add('hidden');$('gamehub').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
-$('openDama').onclick=async()=>{if(window.ROYAL_REQUIRE_AUTH&&!await window.ROYAL_REQUIRE_AUTH())return;$('gamehub').classList.add('hidden');screen.classList.remove('hidden');initial();window.scrollTo({top:0,behavior:'smooth'})};
+$('damaBack').onclick=()=>{if(aiTimer)clearTimeout(aiTimer);screen.classList.add('hidden');if(document.body.classList.contains('royal-mobile-ready'))$('welcome')?.classList.remove('hidden');else $('gamehub').classList.remove('hidden');if(!document.body.classList.contains('royal-mobile-ready'))window.scrollTo({top:0,behavior:'smooth'})};
+$('openDama').onclick=async()=>{if(window.ROYAL_REQUIRE_AUTH&&!await window.ROYAL_REQUIRE_AUTH())return;$('welcome')?.classList.add('hidden');$('gamehub').classList.add('hidden');screen.classList.remove('hidden');initial();if(!document.body.classList.contains('royal-mobile-ready'))window.scrollTo({top:0,behavior:'smooth'})};
 initial();
 })();
