@@ -1192,3 +1192,8 @@ footer span:first-child{color:#a51429!important}
     text-shadow:0 1px 0 #76613e,0 2px 0 #51432d,0 3px 1px #17130d,0 4px 5px #0009;
   }
 }
+
+
+/* Real 3D chess canvas layout */
+#board{display:block!important;grid-template-columns:none!important;grid-template-rows:none!important;aspect-ratio:1/1;width:100%;height:auto;min-height:280px;background:#111923;border:1px solid var(--gold);border-radius:8px;overflow:hidden;box-shadow:0 16px 42px #0008}
+#board canvas{display:block;width:100%!important;height:100%!important;min-height:280px;outline:none}
