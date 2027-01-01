@@ -52,8 +52,10 @@ chess3d=chess3d.replace('return{update,dispose(){cancelAnimationFrame(frame);obs
 await fs.writeFile(path.join(mobile,'chess3d.js'),chess3d);
 let auth=await fs.readFile(path.join(root,'auth.js'),'utf8');
 auth=auth.replace("https://esm.sh/@supabase/supabase-js@2","@supabase/supabase-js")
- .replace("const redirectTo='https://ahmadraqib00-dot.github.io/';","const redirectTo=window.ROYAL_AUTH_REDIRECT||'https://ahmadraqib00-dot.github.io/';")
- .replaceAll('location.origin+location.pathname','(window.ROYAL_AUTH_REDIRECT||location.origin+location.pathname)');
+ .replace("const redirectTo='https://ahmadraqib00-dot.github.io/';","const redirectTo=window.ROYAL_AUTH_REDIRECT;")
+ .replaceAll('location.origin+location.pathname','window.ROYAL_AUTH_REDIRECT')
+ .replace('detectSessionInUrl:true','detectSessionInUrl:false');
+if(auth.includes('location.origin')||auth.includes('ahmadraqib00-dot.github.io'))throw new Error('Native auth still contains a website redirect; refusing to build.');
 auth += `
 window.addEventListener('royal-native-auth-url', async (event) => {
   try {
