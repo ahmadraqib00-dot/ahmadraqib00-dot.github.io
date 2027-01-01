@@ -1053,3 +1053,41 @@ body[data-graphics="low"] .account-panel,body[data-graphics="low"] .settings-ove
  .stage-ornament-one{top:4%;left:2%}.stage-ornament-two{bottom:7%;right:2%}
 }
 @media(prefers-reduced-motion:reduce){.orbit-game{animation:none}}
+
+
+/* ROYAL KURDISTAN — bright white & royal red visual refresh */
+:root{--bg:#f5f5f6;--panel:#ffffff;--gold:#c51f35;--txt:#202027;--muted:#666873}
+body{background:radial-gradient(ellipse at 50% 0%,#ffe6e9 0%,#f5f5f6 55%,#ececef 100%);color:#202027}
+header,.royal-header{background:#fff!important;border-bottom:2px solid #c51f35!important;box-shadow:0 5px 22px #5b101414}
+.brand{color:#26232a!important}.brand b{color:#c51f35!important}
+button,select{background:#fff;color:#28232a;border:1px solid #d8a0a8}
+button:hover{border-color:#c51f35;color:#a51429}
+.gold,.play-main{background:linear-gradient(135deg,#e33b50,#a90f27)!important;color:#fff!important;border:0!important;box-shadow:0 7px 20px #b5122c30}
+.royal-stage{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fff5f6 48%,#f1e9eb 100%)!important;border-bottom:1px solid #c51f3540!important}
+.royal-stage:before,.royal-stage:after{border-color:#c51f3525!important;box-shadow:0 0 0 14px #c51f3508,0 0 0 38px #c51f3505,0 0 100px #c51f3510!important}
+.stage-kicker,.stage-footer,.stage-subtitle{color:#7a2635!important}
+.stage-title-wrap h1{color:#25232a!important;text-shadow:none!important}
+.stage-title-wrap h1 b{color:#c51f35!important}
+.title-rule{background:linear-gradient(90deg,transparent,#c51f35)!important}
+.orbit-game{background:linear-gradient(150deg,#fff,#fff0f2)!important;border:1px solid #c51f3570!important;color:#28232a!important;box-shadow:0 12px 34px #7d17201c!important}
+.orbit-game small,.orbit-symbol,.center-crown{color:#c51f35!important}
+.orbit-center{background:radial-gradient(circle,#fff 0%,#ffe5e9 68%,#c51f35 100%)!important;border-color:#c51f35!important;color:#a51429!important;box-shadow:0 0 35px #c51f3530!important}
+.center-monogram{color:#a51429!important}
+.settings-main,.hero-help{background:#fff!important;color:#a51429!important;border:1px solid #c51f35!important}
+.gamehub,.screen,.royal-shop{color:#24232a}
+.game-card,.settings-card,.account-card,.royal-gate-card,.panel,.shop-section,.coin-pack,.store-item{background:linear-gradient(145deg,#fff,#fff5f6)!important;color:#28232a!important;border:1px solid #d98c98!important;box-shadow:0 12px 34px #67111b12!important}
+.game-card h3,.hub-heading h2,.settings-card h2,.account-card h2,.shop-hero h2{color:#a51429!important}
+.game-card p,.settings-card small,.account-card p,.setting-row small{color:#5d5960!important}
+.account-panel{background:#f4e9ebed!important;backdrop-filter:blur(10px)}
+.account-panel{align-items:flex-start!important;overflow-y:auto!important;padding:12px!important}
+.account-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;width:min(440px,100%);margin:auto;padding:20px 20px!important}
+.account-card label{color:#8f1a2c!important}
+.account-card input,.settings-card select{background:#fff!important;color:#24232a!important;border:1px solid #d8a0a8!important}
+.forgot-password{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;margin:12px 0 4px!important;padding:13px 10px!important;background:#c51f35!important;border:1px solid #a51429!important;border-radius:10px!important;color:#fff!important;text-decoration:none!important;font-size:14px!important;font-weight:800!important;min-height:46px}
+.forgot-password:hover{background:#a51429!important;color:#fff!important}
+.recovery-box{background:#fff0f2!important;border:1px solid #c51f3566!important}
+.recovery-box label{color:#8f1a2c!important}
+#accountStatus{color:#a51429!important}
+footer{background:#fff!important;color:#5d5960!important;border-top:1px solid #c51f3540!important}
+footer span:first-child{color:#a51429!important}
+@media(max-width:600px){.account-panel{align-items:flex-start!important}.account-card{margin:6px auto!important;max-height:calc(100dvh - 24px);padding:18px 15px!important}.forgot-password{font-size:13px!important}}
