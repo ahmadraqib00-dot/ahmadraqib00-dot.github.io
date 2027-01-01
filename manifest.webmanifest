@@ -1,7 +1,7 @@
 {
-  "name": "ROYAL CHESS",
-  "short_name": "ROYAL CHESS",
-  "description": "ROYAL CHESS — Kurdish chess, dominoes and dama games.",
+  "name": "ROYALCHESS",
+  "short_name": "ROYALCHESS",
+  "description": "ROYALCHESS — Kurdish chess, dominoes and dama games.",
   "lang": "ku",
   "dir": "rtl",
   "start_url": "./",
