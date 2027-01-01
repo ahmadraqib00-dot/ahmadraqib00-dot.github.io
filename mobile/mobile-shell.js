@@ -23,6 +23,7 @@ async function bootRoyalMobile(){
   $('accountClose')?.remove();
   const showGate=()=>{ $('welcome')?.classList.add('hidden'); $('gamehub')?.classList.add('hidden'); $('accountPanel')?.classList.remove('hidden'); };
   const showHome=()=>{ $('accountPanel')?.classList.add('hidden'); $('welcome')?.classList.remove('hidden'); };
+  window.ROYAL_REQUIRE_AUTH=async()=>{const ok=await window.ROYAL_HAS_SESSION?.();if(!ok)showGate();return !!ok;};
   document.querySelectorAll('[data-native-mode]').forEach(button=>button.addEventListener('click',()=>{
     document.querySelector('[data-quick="'+button.dataset.nativeMode+'"]')?.click();
   }));
