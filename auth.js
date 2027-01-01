@@ -104,7 +104,7 @@ async function loadRoyalIq(user){
 window.ROYAL_ONLINE_REQUEST=async(payload)=>{
  const {data:{session}}=await supabase.auth.getSession();
  if(!session?.access_token)throw new Error('بۆ یاری ئۆنلاین بچۆ ژوورەوە.');
- const {data,error}=await supabase.functions.invoke('royal-chess-online',{body:payload});
+ const {data,error}=await supabase.functions.invoke('clever-handler',{body:payload});
  if(error)throw new Error(error.message||'پەیوەندی بە سێرڤەر سەرکەوتوو نەبوو.');
  if(data?.error)throw new Error(data.error);
  return data;
