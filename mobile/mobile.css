@@ -501,3 +501,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 #game #board canvas{background:transparent!important}
 
 /* Native Android rebuild: expanded immersive room geometry in chess3d.js. */
+
+/* Native build trigger: centered room update 2027-01-01 */
