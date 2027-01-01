@@ -357,3 +357,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 /* Native package revision: live voice calling + mic mute + remote volume. */
 
 /* Native Android build trigger: ROYAL voice-call and premium chess piece updates 2027-01-01. */
+
+/* Build trigger: final voice session cleanup and secure mic lifecycle. */
