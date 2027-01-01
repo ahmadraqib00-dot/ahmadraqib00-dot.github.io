@@ -355,3 +355,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 .royal-voice-panel audio{display:none}
 @media(max-width:480px){.royal-voice-panel{bottom:calc(8px + env(safe-area-inset-bottom));padding:10px 11px;border-radius:13px}.royal-voice-controls{gap:6px}.royal-voice-panel button{font-size:11px;padding:7px 9px}}
 /* Native package revision: live voice calling + mic mute + remote volume. */
+
+/* Native Android build trigger: ROYAL voice-call and premium chess piece updates 2027-01-01. */
