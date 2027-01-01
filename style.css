@@ -893,3 +893,9 @@
 .auth-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.auth-head h3{margin:5px 0}.auth-head p,.royal-auth #authStatus{font-size:13px;color:#c9b98f}.auth-head small{color:#d8b45c;letter-spacing:2px}
 .auth-actions,.auth-row{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}.royal-auth button{border:1px solid rgba(218,181,91,.5);border-radius:10px;padding:11px 13px;background:#18251f;color:#f7edcf;cursor:pointer}.royal-auth button:hover{background:#34452f}.royal-auth input{flex:1;min-width:145px;padding:11px;border-radius:10px;border:1px solid #6e6244;background:#0c1215;color:#fff;direction:ltr;text-align:left}.coin-wallet strong{display:block}
 @media(max-width:520px){.auth-row>*{width:100%}.auth-actions>*{flex:1}}
+
+/* Player profile */
+.player-profile{display:flex;align-items:center;gap:20px;padding:18px;margin:16px 0;border:1px solid #d8b45c44;border-radius:16px;background:#0b1413}
+.profile-avatar-wrap{width:116px;flex:0 0 116px;text-align:center}.profile-avatar-wrap img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #d8b45c;display:block;margin:0 auto 9px;background:#18251f}.profile-avatar-wrap label{display:inline-block;color:#e5c77e;font-size:12px;cursor:pointer}.profile-avatar-wrap input{display:none}
+.profile-fields{flex:1;display:grid;gap:8px}.profile-fields label{font-size:13px;color:#d8c99e}.profile-fields input{width:100%;min-width:0;padding:11px;border-radius:9px;border:1px solid #6e6244;background:#0c1215;color:white}
+@media(max-width:480px){.player-profile{gap:12px;padding:12px}.profile-avatar-wrap{width:96px;flex-basis:96px}.profile-avatar-wrap img{width:82px;height:82px}}
