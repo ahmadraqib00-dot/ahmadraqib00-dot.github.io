@@ -499,3 +499,5 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 #game .playarea{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #game #board{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
 #game #board canvas{background:transparent!important}
+
+/* Native Android rebuild: expanded immersive room geometry in chess3d.js. */
