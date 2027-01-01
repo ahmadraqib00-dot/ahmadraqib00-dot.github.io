@@ -494,3 +494,8 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 }
 
 /* Build trigger for the updated native 3D chess scene in ../chess3d.js. */
+
+/* Remove the colored UI frame; the 3D room itself surrounds the table. */
+#game .playarea{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#game #board{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+#game #board canvas{background:transparent!important}

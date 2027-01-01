@@ -19,7 +19,22 @@ export function initRoyalChess3D(container,onSquareClick){
  const ivoryTile=new THREE.MeshPhysicalMaterial({map:ivoryMap,bumpMap:ivoryMap,bumpScale:.035,roughness:.48,clearcoat:.12});
  const darkTile=new THREE.MeshPhysicalMaterial({map:darkMap,bumpMap:darkMap,bumpScale:.045,roughness:.43,clearcoat:.18,clearcoatRoughness:.3});
  const gold=new THREE.MeshStandardMaterial({color:0xc69b55,metalness:.82,roughness:.23});
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x17191e,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.52;floor.receiveShadow=true;scene.add(floor);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x242326,roughness:.94}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.52;floor.receiveShadow=true;scene.add(floor);
+ // Open-front royal interior: the chess table sits naturally inside a room.
+ const wallMat=new THREE.MeshStandardMaterial({color:0x343239,roughness:.92});
+ const panelMat=new THREE.MeshStandardMaterial({color:0x242329,roughness:.78});
+ const roomTrim=new THREE.MeshStandardMaterial({color:0x806344,metalness:.28,roughness:.42});
+ const backWall=new THREE.Mesh(new THREE.PlaneGeometry(18,11),wallMat);backWall.position.set(0,1.98,-8.6);backWall.receiveShadow=true;scene.add(backWall);
+ const leftWall=new THREE.Mesh(new THREE.PlaneGeometry(17,11),wallMat);leftWall.rotation.y=Math.PI/2;leftWall.position.set(-8.6,1.98,0);leftWall.receiveShadow=true;scene.add(leftWall);
+ const rightWall=new THREE.Mesh(new THREE.PlaneGeometry(17,11),wallMat);rightWall.rotation.y=-Math.PI/2;rightWall.position.set(8.6,1.98,0);rightWall.receiveShadow=true;scene.add(rightWall);
+ const backPanel=new THREE.Mesh(new THREE.PlaneGeometry(15.8,3.2),panelMat);backPanel.position.set(0,-1.05,-8.53);scene.add(backPanel);
+ const leftPanel=new THREE.Mesh(new THREE.PlaneGeometry(14.2,3.2),panelMat);leftPanel.rotation.y=Math.PI/2;leftPanel.position.set(-8.53,-1.05,0);scene.add(leftPanel);
+ const rightPanel=new THREE.Mesh(new THREE.PlaneGeometry(14.2,3.2),panelMat);rightPanel.rotation.y=-Math.PI/2;rightPanel.position.set(8.53,-1.05,0);scene.add(rightPanel);
+ const backRail=new THREE.Mesh(new THREE.BoxGeometry(17.2,.12,.12),roomTrim);backRail.position.set(0,-2.62,-8.48);scene.add(backRail);
+ for(const x of [-8.48,8.48]){const sideRail=new THREE.Mesh(new THREE.BoxGeometry(.12,.12,17.2),roomTrim);sideRail.position.set(x,-2.62,0);scene.add(sideRail)}
+ const sconceMat=new THREE.MeshStandardMaterial({color:0xd2a76c,emissive:0x9c5f24,emissiveIntensity:.65,roughness:.35});
+ for(const x of [-6.4,6.4]){const sconce=new THREE.Mesh(new THREE.SphereGeometry(.16,24,18),sconceMat);sconce.position.set(x,2.5,-8.35);scene.add(sconce);const glow=new THREE.PointLight(0xffc987,18,8);glow.position.set(x,2.5,-7.7);scene.add(glow)}
+
  // A solid, premium table beneath the existing chessboard; the board design itself stays untouched.
  const tableTopMat=new THREE.MeshPhysicalMaterial({map:walnutMap,bumpMap:walnutMap,bumpScale:.055,roughness:.28,clearcoat:.5,clearcoatRoughness:.2});
  const tableTrimMat=new THREE.MeshStandardMaterial({color:0x9a7542,metalness:.78,roughness:.26});
@@ -41,13 +56,7 @@ export function initRoyalChess3D(container,onSquareClick){
  const trim=new THREE.Mesh(new THREE.BoxGeometry(8.86,.07,8.86),gold);trim.position.y=-.045;trim.castShadow=true;scene.add(trim);
  const surface=new THREE.Mesh(new THREE.BoxGeometry(8.55,.1,8.55),walnut);surface.position.y=.015;surface.castShadow=true;surface.receiveShadow=true;scene.add(surface);
  const edgeBead=new THREE.Mesh(new THREE.BoxGeometry(8.68,.025,8.68),walnut);edgeBead.position.y=.065;scene.add(edgeBead);
- const frameWood=new THREE.MeshPhysicalMaterial({map:texture('#3b2416','rgba(230,175,100,'),roughness:.24,clearcoat:.72,clearcoatRoughness:.18});
- const frameGold=new THREE.MeshStandardMaterial({color:0xe0bd78,metalness:.88,roughness:.2});
- const boardFrame=new THREE.Group();
- for(const z of [-4.16,4.16]){const rail=new THREE.Mesh(new THREE.BoxGeometry(8.36,.095,.16),frameWood);rail.position.set(0,.135,z);boardFrame.add(rail);const inlay=new THREE.Mesh(new THREE.BoxGeometry(8.28,.018,.018),frameGold);inlay.position.set(0,.188,z);boardFrame.add(inlay)}
- for(const x of [-4.16,4.16]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.16,.095,8.36),frameWood);rail.position.set(x,.135,0);boardFrame.add(rail);const inlay=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,8.28),frameGold);inlay.position.set(x,.188,0);boardFrame.add(inlay)}
- for(const x of [-4.16,4.16])for(const z of [-4.16,4.16]){const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,18,14),frameGold);stud.position.set(x,.205,z);boardFrame.add(stud);const rosette=new THREE.Mesh(new THREE.TorusGeometry(.085,.012,10,40),frameGold);rosette.rotation.x=Math.PI/2;rosette.position.set(x,.195,z);boardFrame.add(rosette)}
- boardFrame.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(boardFrame);
+ // Removed the four decorative rails and colored inlays around the chessboard.
  const tiles=[],tileGeo=new THREE.BoxGeometry(1,.085,1);
  for(let rank=1;rank<=8;rank++)for(let file=0;file<8;file++){const tile=new THREE.Mesh(tileGeo,(file+rank)%2===0?ivoryTile:darkTile);tile.position.set(file-3.5,.105,4.5-rank);tile.receiveShadow=true;tile.userData.square=String.fromCharCode(97+file)+rank;scene.add(tile);tiles.push(tile)}
  const ivory=new THREE.MeshPhysicalMaterial({color:0xf4e6c8,metalness:.06,roughness:.19,clearcoat:1,clearcoatRoughness:.12,ior:1.48});
