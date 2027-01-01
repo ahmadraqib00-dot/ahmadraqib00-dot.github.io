@@ -73,6 +73,26 @@ jobs:
           if 'android:screenOrientation=' not in activity:
               s=s.replace('<activity', '<activity android:screenOrientation="landscape"', 1)
           p.write_text(s)
+          # Native immersive mode hides Android status and navigation bars.
+          java_dir=Path('android/app/src/main/java/io/github/ahmadraqib00dot/royalchess')
+          java_dir.mkdir(parents=True,exist_ok=True)
+          (java_dir/'MainActivity.java').write_text('''package io.github.ahmadraqib00dot.royalchess;
+import android.os.Bundle;
+import android.view.View;
+import com.getcapacitor.BridgeActivity;
+public class MainActivity extends BridgeActivity {
+  private void enterImmersiveMode() {
+    getWindow().getDecorView().setSystemUiVisibility(
+      View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+      | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+      | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+    );
+  }
+  @Override public void onCreate(Bundle state) { super.onCreate(state); enterImmersiveMode(); }
+  @Override public void onWindowFocusChanged(boolean focused) { super.onWindowFocusChanged(focused); if (focused) enterImmersiveMode(); }
+  @Override protected void onResume() { super.onResume(); enterImmersiveMode(); }
+}
+''')
           p=Path('android/app/build.gradle')
           s=p.read_text()
           if 'signingConfigs {' not in s:
