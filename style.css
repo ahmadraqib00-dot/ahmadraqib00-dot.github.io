@@ -1097,3 +1097,10 @@ footer span:first-child{color:#a51429!important}
 .domino-symbol{display:grid!important;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center;gap:2px;width:42px!important;height:68px!important;padding:7px 6px!important;border:2px solid #a51b30!important;border-radius:8px!important;background:linear-gradient(145deg,#fff 0%,#f8e9eb 100%)!important;box-shadow:0 5px 14px #65111c25,inset 0 0 0 1px #fff!important}
 .domino-symbol i{display:block;width:7px;height:7px;border-radius:50%;background:#c51f35;box-shadow:0 1px 2px #600b18}
 @media(max-width:600px){.domino-symbol{width:29px!important;height:49px!important;padding:5px 4px!important;gap:1px}.domino-symbol i{width:5px;height:5px}}
+
+
+/* Live coin balance in the top navigation */
+.header-shop{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.header-shop #headerCoinBalance{display:inline-flex;align-items:center;justify-content:center;min-width:42px;padding:4px 8px;border-radius:999px;background:#c51f35;color:#fff;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.royal-header{gap:12px}
+@media(max-width:520px){.royal-header{padding-left:10px!important;padding-right:10px!important;gap:6px}.header-account,.header-shop{padding:8px 9px!important;font-size:12px}.header-shop #headerCoinBalance{min-width:34px;padding:3px 5px;font-size:10px}.brand{font-size:11px;letter-spacing:0!important}}
