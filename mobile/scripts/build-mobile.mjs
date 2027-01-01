@@ -19,7 +19,7 @@ async function copyTree(src,dst,rel=''){
   }
 }
 await copyTree(root,out);
-await fs.copyFile(path.join(root,'dama.js'),path.join(out,'dama.js'));
+
 let html=await fs.readFile(path.join(root,'index.html'),'utf8');
 html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<script type="importmap">[\s\S]*?<\/script>/i,'')
@@ -32,6 +32,7 @@ html=html.replace(/<script[^>]+pagead2\.googlesyndication[^>]*><\/script>/gi,'')
  .replace(/<div class="stage-footer">[\s\S]*?<\/div>/,'<div class="stage-footer">✦ شەترەنجی پاشایان • بە ڕۆحی کوردی ✦</div>')
  .replace(/<script type="module" src="\.\/app\.js[^>]*><\/script>/,'<script type="module" src="./peer.bundle.js"></script><script type="module" src="./app.bundle.js"></script>')
  .replace(/<script type="module" src="\.\/auth\.js[^>]*><\/script>/,'<script type="module" src="./bridge.bundle.js"></script><script type="module" src="./auth.bundle.js"></script>')
+ .replace(/<script src="\\.\\/dama\\.js[^"]*"><\\/script>/,'<script src="./dama.bundle.js"></script>')
  .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="ROYALCHESS — ئەپی سەربەخۆی شەترەنجی ئۆنلاین">')
  .replace(/<title>[^<]*<\/title>/,'<title>ROYALCHESS KURDSTAN</title>');
 html=html.replace('</head>','<link rel="stylesheet" href="./mobile.css"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head>');
@@ -42,6 +43,7 @@ await fs.copyFile(path.join(mobile,'assets','royalchess-icon.svg'),path.join(out
 html=html.replace('</head>','<link rel="icon" type="image/svg+xml" href="./assets/royalchess-icon.svg"><link rel="apple-touch-icon" href="./assets/royalchess-icon.svg"></head>');
 await fs.copyFile(path.join(mobile,'mobile-shell.js'),path.join(out,'mobile-shell.js'));
 await fs.writeFile(path.join(out,'index.html'),html);
+await build({entryPoints:[path.join(root,'dama.js')],outfile:path.join(out,'dama.bundle.js'),bundle:true,format:'iife',target:'es2022',minify:true});
 let app=await fs.readFile(path.join(root,'app.js'),'utf8');
 app=app.replace("https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js","chess.js");
 app=app.replace("if(!window.royalChess3D)window.royalChess3D=initRoyalChess3D($('board'),tap);","if(!window.royalChess3D)window.royalChess3D=initRoyalChess3D($('board'),tap);window.royalChess3D.setQuality?.($('graphicsQuality')?.value||'high');");
