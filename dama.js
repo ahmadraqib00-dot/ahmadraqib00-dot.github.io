@@ -130,7 +130,7 @@ function render(){
   cell.setAttribute('aria-label',(r+1)+','+(c+1));
   const p=board[r][c];
   if(selected&&selected[0]===r&&selected[1]===c)cell.classList.add('chosen');
-  if(p){if(p.c===turn&&legalFor(r,c).length)cell.classList.add('dama-selectable');
+  if(p){if(p.c===turn&&legal.some(m=>m.from[0]===r&&m.from[1]===c))cell.classList.add('dama-selectable');
    const piece=document.createElement('span');piece.className='dama-piece '+(p.c==='r'?'red-piece':'black-piece')+(p.k?' king-piece':'');
    piece.textContent=p.k?'♛':'●';cell.append(piece)}
   if(selected&&legal.some(m=>m.from[0]===selected[0]&&m.from[1]===selected[1]&&m.to[0]===r&&m.to[1]===c))cell.classList.add('dama-target');
