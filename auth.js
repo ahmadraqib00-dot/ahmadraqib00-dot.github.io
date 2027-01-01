@@ -15,7 +15,7 @@ $('accountCreate')?.addEventListener('click',async()=>{
  accountStatus('هەژمارەکەت دروست دەکرێت...');
  const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
  if(error){accountStatus('هەڵە: '+error.message);return}
- if(data.session){accountStatus('هەژمارەکەت دروست بوو و چوویتە ژوورەوە.');$('accountPanel').classList.add('hidden');setGameLock(false);refresh()}
+ if(data.session){accountStatus('هەژمارەکەت دروست بوو و چوویتە ژوورەوە.');$('accountPanel').classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:true}}));refresh()}
  else accountStatus('هەژمارەکەت دروست بوو. ئیمەیڵەکەت بپشکنە بۆ پشتڕاستکردنەوە، پاشان بچۆ ژوورەوە.');
 });
 $('accountLogin')?.addEventListener('click',async()=>{
@@ -24,7 +24,7 @@ $('accountLogin')?.addEventListener('click',async()=>{
  accountStatus('چوونەژوورەوە...');
  const {data,error}=await supabase.auth.signInWithPassword({email,password});
  if(error){accountStatus('چوونەژوورەوە سەرکەوتوو نەبوو: '+error.message);return}
- accountStatus('بە سەرکەوتوویی چوویتە ژوورەوە.');$('accountPanel').classList.add('hidden');setGameLock(false);refresh();
+ accountStatus('بە سەرکەوتوویی چوویتە ژوورەوە.');$('accountPanel').classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:true}}));refresh();
 });
 $('accountGoogle')?.addEventListener('click',async()=>{accountStatus('دەچیتە Google...');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
 $('accountApple')?.addEventListener('click',async()=>{accountStatus('دەچیتە Apple...');const {error}=await supabase.auth.signInWithOAuth({provider:'apple',options:{redirectTo:location.origin+location.pathname}});if(error)accountStatus(error.message)});
@@ -74,5 +74,5 @@ $('saveProfile')?.addEventListener('click',async()=>{
  status('پڕۆفایلەکەت پاشەکەوت کرا.');$('profilePhoto').value='';
 });
 
-supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(refresh,0);window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
+supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(refresh,0);if(session?.user)$('accountPanel')?.classList.add('hidden');window.dispatchEvent(new CustomEvent('royal-auth-changed',{detail:{signedIn:!!session?.user}}))});
 refresh();
