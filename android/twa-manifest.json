@@ -1,0 +1,30 @@
+{
+  "packageId": "io.github.ahmadraqib00dot.royalchess",
+  "host": "ahmadraqib00-dot.github.io",
+  "name": "ROYALCHESS",
+  "launcherName": "ROYALCHESS",
+  "display": "fullscreen",
+  "orientation": "any",
+  "startUrl": "/",
+  "webManifestUrl": "https://ahmadraqib00-dot.github.io/manifest.webmanifest",
+  "iconUrl": "https://ahmadraqib00-dot.github.io/royalchess-icon.svg",
+  "maskableIconUrl": "https://ahmadraqib00-dot.github.io/royalchess-icon.svg",
+  "themeColor": "#090d13",
+  "themeColorDark": "#090d13",
+  "navigationColor": "#090d13",
+  "navigationColorDark": "#090d13",
+  "navigationDividerColor": "#090d13",
+  "navigationDividerColorDark": "#090d13",
+  "backgroundColor": "#090d13",
+  "splashScreenFadeOutDuration": 300,
+  "enableNotifications": false,
+  "fallbackType": "customtabs",
+  "minSdkVersion": 24,
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": {
+    "path": "./royalchess-upload-key.keystore",
+    "alias": "royalchess"
+  },
+  "fingerprints": []
+}
