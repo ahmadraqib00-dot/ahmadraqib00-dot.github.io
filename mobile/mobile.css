@@ -81,3 +81,59 @@ body:not(.royal-mobile-ready) #welcome,body:not(.royal-mobile-ready) #gamehub{vi
 @keyframes rk-menu-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes rk-light-sweep{0%,65%,100%{left:-55%}78%{left:130%}}
 @media(prefers-reduced-motion:reduce){.mobile-brand-mark,.account-brand-crown,.mobile-menu button{animation:none!important}}
+
+
+/* ROYALCHESS native mobile: the complete match stays inside one viewport. */
+@media(max-width:760px){
+  body.royal-mobile-ready:has(#game:not(.hidden)){height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+  body.royal-mobile-ready:has(#game:not(.hidden)) main{width:100vw;height:100dvh;max-height:100dvh;margin:0;overflow:hidden}
+  body.royal-mobile-ready:has(#game:not(.hidden)) footer{display:none!important}
+  #game.screen:not(.hidden){height:100dvh;min-height:0;width:100%;padding:calc(env(safe-area-inset-top) + 5px) 7px calc(env(safe-area-inset-bottom) + 5px);margin:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  #game .gamehead{flex:0 0 34px;min-height:34px;margin:0;gap:6px}
+  #game .gamehead b{font-size:12px;letter-spacing:1px}
+  #game .gamehead button{padding:5px 9px;font-size:11px;min-height:29px}
+  #game .layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:4px;flex:1;min-height:0;overflow:hidden}
+  #game .playarea{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;min-width:0;min-height:0;padding:4px;background:linear-gradient(145deg,#10271f,#09151a);border:1px solid #c9a56877;border-radius:10px;overflow:hidden}
+  #game .player{flex:0 0 25px;min-height:25px;padding:1px 4px;font-size:11px}
+  #game .player b{padding:4px 8px;font-size:11px}
+  #board{width:min(100%,calc(100dvh - 142px));max-width:100%;height:auto;max-height:calc(100dvh - 142px);min-height:0!important;aspect-ratio:1/1;flex:0 1 auto;margin:0 auto;border:2px solid #d4b274;border-radius:7px;box-shadow:0 8px 25px #000b}
+  #board canvas{width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;touch-action:none!important}
+  #game .actions{flex:0 0 31px;min-height:31px;margin:1px 0 0;gap:5px}
+  #game .actions button{padding:5px 7px;font-size:10px;min-height:28px}
+  #game .layout aside{display:flex;flex-direction:row;align-items:center;gap:4px;min-width:0;min-height:31px;padding:0;background:transparent;border:0;overflow:hidden}
+  #game .layout aside .panel:first-child{display:none!important}
+  #game .layout aside .panel:last-child{display:flex;align-items:center;justify-content:flex-start;gap:5px;width:100%;min-width:0;min-height:30px;margin:0;padding:3px 7px;border-radius:8px;background:#0c191d;border:1px solid #b58c4d66;overflow:hidden}
+  #radiohead{font-size:10px;white-space:nowrap;margin:0 3px 0 0!important;color:#e8ca8b!important}
+  #radionote,#stream,#audio{display:none!important}
+  #listen,#stop{margin:0!important;padding:4px 8px!important;min-height:23px;font-size:9px;border-radius:6px}
+  #game #status{flex:0 0 auto;min-height:15px;height:15px;margin:0;font-size:10px;line-height:15px;overflow:hidden}
+  #game .panel{padding:5px}
+  #game aside{min-height:0}
+  #setup:has(#matchmakingPanel:not(.hidden)){height:100dvh;min-height:0;width:100%;margin:0;padding:18px 14px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  #setup:has(#matchmakingPanel:not(.hidden)) .mode-grid,
+  #setup:has(#matchmakingPanel:not(.hidden)) #clocktitle,
+  #setup:has(#matchmakingPanel:not(.hidden)) .times,
+  #setup:has(#matchmakingPanel:not(.hidden)) #start{display:none!important}
+  #setup:has(#matchmakingPanel:not(.hidden)) h2{font-size:23px;margin:8px 0}
+  #setup:has(#matchmakingPanel:not(.hidden)) #back{align-self:flex-start;padding:6px 10px;font-size:11px}
+  #matchmakingPanel{width:100%;margin:14px auto;padding:18px 14px;border-color:#d7b36c;background:linear-gradient(145deg,#10291f,#0a1418);box-shadow:0 18px 45px #0008}
+  #matchmakingPanel h3{font-size:17px;margin:0 0 8px}
+  #matchmakingPanel p{font-size:12px;line-height:1.8}
+  #matchmakingStatus{min-height:45px;padding:9px;border-radius:9px;background:#07130f;color:#f0d69f!important;font-size:12px}
+  #cancelRandomMatch{padding:6px 10px;font-size:10px;min-height:28px}
+}
+@media(max-width:760px) and (orientation:landscape){
+  #game.screen:not(.hidden){padding:4px 7px}
+  #game .gamehead{flex-basis:29px;min-height:29px}
+  #game .layout{grid-template-columns:minmax(0,1fr) 108px;grid-template-rows:minmax(0,1fr);gap:5px}
+  #game .playarea{grid-column:1;grid-row:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:22px minmax(0,1fr) 25px;gap:2px}
+  #game .playarea .player:first-child{grid-column:1;grid-row:1}
+  #game .playarea #board{grid-column:1 / -1;grid-row:2;width:min(100%,calc(100dvh - 94px));height:auto;max-height:calc(100dvh - 94px)}
+  #game .playarea .player:nth-of-type(2){grid-column:2;grid-row:1;justify-content:flex-end}
+  #game .playarea .actions{grid-column:1 / -1;grid-row:3}
+  #game .layout aside{grid-column:2;grid-row:1;flex-direction:column;justify-content:flex-end;align-items:stretch}
+  #game .layout aside .panel:last-child{flex-direction:column;align-items:center;justify-content:center;min-height:0;height:auto;padding:6px}
+  #radiohead{white-space:normal;text-align:center}
+  #game .actions button{font-size:9px;padding:4px}
+}
+@media(prefers-reduced-motion:reduce){#board canvas{scroll-behavior:auto}}
